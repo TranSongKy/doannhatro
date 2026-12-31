@@ -63,3 +63,26 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 - 01/01/2027 [TỰ QUYẾT, Kỳ xem lại được]: hoãn 9 FR hiếm gặp sang "Làm sau" (tự động đổi cách thu, đánh dấu đã hoàn ngoài app, hỏi lại khi điện tăng gấp đôi) để SRS vừa sức giải thích khi vấn đáp. Trong lúc chưa có: kết thúc hợp đồng rồi lập hợp đồng mới bằng tay. Giữ việc sửa tay tiền phòng tính theo ngày vì Kỳ đã duyệt.
 - 01/01/2027: Mọi agent viết code (UI Designer, Builder frontend/backend, viết test) mặc định effort = high khi mở thread (Kỳ).
 - 01/01/2027 [TỰ QUYẾT, Kỳ xem lại được]: duyệt Bước 3 (SRS.md, review lần 3 PASS): 79 FR lõi, 11 cải tiến, 9 làm sau, 12 NFR. Tiếp theo gộp .docx Chương 1–2 nháp.
+- 01/01/2027: Kỳ mở phạm vi thành 3 actor: Admin, Chủ trọ, Người thuê (tin "CẬP NHẬT PHẠM VI: THÊM 2 ACTOR"). ĐANG CHỜ Kỳ chọn phương án A (offline, phân quyền trên một máy) hay B (đồng bộ Firebase). Chưa chọn thì không sửa SRS, schema, code. Việc này KHÔNG tự quyết thay Kỳ.
+## Kỳ quyết định 01/01/2027 01:43 (đè lên mọi dòng cũ trái với phần này)
+1. Phương án A: offline, 3 vai trò Admin, Chủ trọ, Người thuê trên cùng một app và một CSDL SQLite. Firebase ghi vào hướng phát triển. Lý do khi vấn đáp: đúng kiến thức SQLite, giải thích được hết, ít rủi ro trễ hạn, không lo đồng bộ sai làm lệch tiền.
+2. Khóa phạm vi: MVP tối đa 15–16 màn hình, khoảng 40–50 FR. CT1–CT3 và nhóm LS chuyển sang "làm thêm nếu còn thời gian", chỉ làm khi Kỳ duyệt từng cái. Phải gửi Kỳ danh sách cắt/gộp TRƯỚC khi sửa SRS.
+3. HỦY quyền tự quyết: mọi PASS cuối của một bước và mọi chức năng mới phải hỏi Kỳ. Các mục [TỰ QUYẾT] ở trên giờ là đề xuất, chờ Kỳ duyệt.
+4. Không dùng giá điện 2.400đ. Dùng mức trần theo quy định hiện hành, xác minh văn bản gốc, có nguồn, để là giá trị cấu hình.
+5. Đổi Gradle sang Groovy (build.gradle) ngay khi chưa có code.
+6. Cho build thử trên laptop, trong C:\Users\ASUS\AndroidStudioProjects\NhaTroDoAn (Kỳ tự liên kết thư mục).
+7. Xong thì đồng bộ DECISIONS.md, SRS (actor), PROGRESS.md cho khớp.
+## Kỳ quyết định 01/01/2027 01:46
+- DUYỆT HẾT danh sách cắt/gộp SRS: 47 FR (34 lõi, 13 cho phân quyền, Admin, Người thuê), 16 màn hình, và 5 đề xuất: sửa sai bằng xóa rồi lập lại; không nhận tiền trả dư, bỏ cấn trừ khỏi MVP; người đứng tên thấy hợp đồng, hóa đơn, nợ, người ở ghép chỉ thấy phòng và sự cố mình gửi; bỏ cấu hình "đơn vị tiền", ngày chốt chỉ để nhắc; danh sách 47 FR và quy tắc kỹ thuật nhỏ.
+- TỰ DUYỆT CÓ GIỚI HẠN tới khi Kỳ quay lại (thay quyền tự quyết cũ đã hủy). ĐƯỢC tự duyệt: (1) cắt/gộp SRS đúng khung 15–16 màn hình, 40–50 FR, không thêm FR mới, CT1–CT3 và LS ở "làm thêm", rồi sửa SRS, đồng bộ DECISIONS, PROGRESS, actor theo phương án A; (2) xác minh trần giá điện từ văn bản gốc, dùng làm giá trị mặc định kèm nguồn; (3) đổi Gradle sang Groovy; (4) PASS review từng bước khi 0 Blocker và 0 Major; (5) commit, push lên develop/feature.
+- VẪN CHỜ KỲ: thêm chức năng mới; mọi lựa chọn có 2 phương án ảnh hưởng điểm; đổi schema ngoài phạm vi A; merge main, force-push, xóa file/nhánh; tạo .docx/slide bản nộp; gửi gì cho thầy hoặc nhóm; build trên laptop (Kỳ tự thêm thư mục khi dậy).
+- 01/01/2027 [TỰ DUYỆT theo quyền 01:46]: đổi Gradle sang Groovy, thay activity-ktx bằng activity, commit 31f9e71 trên feature/khung-project-ky. Build thật trên cloud THÀNH CÔNG (debug, release, 1/1 JUnit mẫu). Chưa mở app trên máy hay emulator, chưa build trên laptop.
+- 01/01/2027 [TỰ DUYỆT theo quyền 01:46]: giá điện mặc định 2.091đ/kWh, gồm VAT 10% (bậc 1 là 1.901đ theo Quyết định 2892, làm tròn xuống), cấu hình được. Luật không có mức trần theo kWh, chỉ chặn tổng tiền theo hóa đơn điện lực. Phương án khác: 2.000đ, 2.260đ. REVIEWER: PASS_WITH_FIXES, 0 Blocker, 0 Major, đủ để đưa vào SRS. Trước khi in: mở PDF gốc Quyết định 2892.
+## Kỳ quyết định 01/01/2027 01:49
+- Đưa lại vào MVP những mục vừa cắt: tính lại hóa đơn khi sửa chỉ số, cấn trừ tiền cần hoàn, bắt đổi mật khẩu sau khi Admin đặt lại. Giữ khung tối đa 50 FR, 16 màn hình. (Cách hiểu của Orchestrator, đã báo Kỳ: CHƯA gồm CT1–CT3 và nhóm LS.)
+- Bản "portion": mỗi tuần chỉ trình bày một phần sản phẩm. Có một bản project tách riêng, chuyển dần từng module từ bản hoàn chỉnh sang theo giới hạn kiểm tra của tuần. Chưa có thông tin giới hạn từng tuần.
+
+## 01/01/2027 01:58, coordinator tự duyệt SRS lần 4 (quyền Kỳ cấp lúc 01:46, Kỳ xem lại được)
+- Reviewer: 0 Blocker, 0 Major, 1 Minor (S4-11, đã sửa và Reviewer PASS). 48 FR, 16 màn hình, 13 bảng, 3 vai trò.
+- UML vẽ trước theo 13 bảng. Đổi giá thuê từ lần hai: tạm giữ quy tắc chặn FR94.3, Kỳ chọn sau.
+- Bước 2 (SOURCES.md): Reviewer kiểm lại, 0 Blocker, 0 Major, Minor N2-15 đã sửa. Tự duyệt theo ủy quyền, Kỳ xem lại được.

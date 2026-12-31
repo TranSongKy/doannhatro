@@ -50,3 +50,10 @@ Notification nhắc lịch; sao lưu/khôi phục; xuất PDF; đồng bộ Fire
 - [Đã xong 01/01/2027] Đánh dấu hủy khao-sat-google-form.md trong repo (commit 5b33902).
 - [Lúc gộp Word] ho-so-case-va-mo-ta-bai-toan.md dòng 5: câu "Nhóm sẽ đối chiếu và điều chỉnh theo kết quả khảo sát chủ trọ và sinh viên ở trọ" không còn đúng; ANALYST viết câu thay thế nói về dữ liệu thứ cấp.
 - [Chờ Kỳ] README: phân công ai phụ trách phần dữ liệu thứ cấp.
+- [Khi Kỳ chọn A/B] 10 điểm bất hợp lý và cách xử lý: tin 2/2 "THÊM ADMIN VÀ NGƯỜI THUÊ" (cmsg_017rKhN89cxprW1ZeWDVwzWu7h12PwUn6krivVNqVZwfHc) trong thread ANALYST. Đáng chú ý: bỏ cấu hình "đơn vị tiền"; ngày chốt chỉ là ngày nhắc; quan hệ TaiKhoan–NguoiThue là 0..1–0..1; thêm bảng CauHinh.
+- [Khi vẽ use case] Hỏi thầy Thận: Đăng nhập là include hay điều kiện trước.
+- [Khi build lần đầu trên laptop] git pull trong NhaTroDoAn trước; kiểm JDK 25 mà project yêu cầu so với D:\Android\jbr. (Build trên cloud đã qua.)
+- [Portion] Khi bắt đầu code: tạo project riêng cho bản trình bày hằng tuần (đề xuất: thư mục NhaTroDoAn-portion, nhánh portion trong cùng repo), chuyển từng module sang khi module đó PASS. Builder phải viết module ít phụ thuộc nhau, thứ tự theo cột "Nhóm trình diễn" của SRS. Lịch sử commit giữ ngày thật. Chờ Kỳ đưa giới hạn từng tuần.
+- [Trước khi in báo cáo] Mở PDF gốc Quyết định 2892/QĐ-BCT; xem một hóa đơn điện thật kỳ 12/2026 để chắc VAT.
+- [Chờ Kỳ, đưa vào bản tóm tắt] Đổi giá thuê từ lần thứ hai trên cùng hợp đồng: (1) giữ quy tắc chặn xóa hóa đơn cũ FR94.3, không thêm bảng (đang áp dụng, khuyên chọn); (2) thêm bảng lịch sử giá thuê, thành 14 bảng.
+- [Chờ Kỳ, đưa vào bản tóm tắt] Tự khóa màn hình sau vài phút không dùng: chức năng mới, chưa làm.
