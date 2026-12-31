@@ -43,4 +43,7 @@ Chưa có.
 ## Mở rộng (chỉ khi MVP xong)
 Notification nhắc lịch; sao lưu/khôi phục; xuất PDF; đồng bộ Firebase.
 - [Trước khi code] Project NhaTroDoAn dùng file Gradle .kts (cú pháp Kotlin), code app vẫn là Java. Chưa rõ thầy Vĩnh có tính là "dùng Kotlin" không: Kỳ chọn đổi sang Groovy khi project còn trống, hoặc hỏi thầy.
-- [Trước khi chạy TEST RUNNER] repo_check 01/01/2027: NhaTroDoAn chưa phải git repo, chưa nối GitHub; có gradlew.bat; .gitignore mặc định thiếu *.apk, *.jks, *.keystore. Phải nối repo và có commit đầu tiên chứa khung project thì mới tạo được worktree NhaTroDoAn-test.
+- [Trước khi chạy TEST RUNNER] Đã nối repo và push khung project lên feature/khung-project-ky (01/01/2027). Còn lại: chờ Kỳ "ok" để kiểm tra môi trường và tạo worktree NhaTroDoAn-test.
+- [Git] docs/phan-tich/khao-sat-google-form.md trên feature/phan-tich-ky đã hủy: gỡ hoặc ghi "ĐÃ HỦY" ở lần commit sau.
+- [Bước 3] Mục "Mang sang" và các nhãn "chờ số liệu", "CÓ THỂ ĐỔI" theo mã câu Google Form: thay bằng nguồn thứ cấp hoặc giữ là giả định của case.
+- [Rủi ro] Chưa chắc thầy Thận chấp nhận dữ liệu thứ cấp thay khảo sát tại một cơ sở: hỏi chung với câu hỏi về case giả định.

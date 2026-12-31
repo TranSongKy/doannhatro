@@ -2,7 +2,7 @@
 Cập nhật: 01/01/2027. Điều phối: Orchestrator.
 
 ## Đang ở đâu
-Giai đoạn 0: Bước 1 XONG (review 3 lần, Kỳ duyệt 01/01/2027). Repo đã khởi tạo, tài liệu Bước 1 đang vào develop. Đang làm: Bước 2 (Google Form), review lần 1 PASS_WITH_FIXES (0 Blocker, 5 Major, 7 Minor), vòng sửa 1/3 đã xong, review lần 2 PASS_WITH_FIXES (1 Major, 2 Minor), vòng sửa 2/3 xong, review lần 3 PASS, KỲ ĐÃ DUYỆT. Đang: Git Manager nối NhaTroDoAn với GitHub rồi commit Bước 2; Prompt Engineer soạn prompt Bước 3 (SRS).
+Giai đoạn 0: Bước 1 XONG (review 3 lần, Kỳ duyệt 01/01/2027). Repo đã khởi tạo, tài liệu Bước 1 đang vào develop. Đang làm: Bước 2 (Google Form), review lần 1 PASS_WITH_FIXES (0 Blocker, 5 Major, 7 Minor), vòng sửa 1/3 đã xong, review lần 2 PASS_WITH_FIXES (1 Major, 2 Minor), vòng sửa 2/3 xong, review lần 3 PASS, KỲ ĐÃ DUYỆT. Đang: Git Manager nối NhaTroDoAn với GitHub rồi commit Bước 2; Prompt Engineer soạn prompt Bước 3 (SRS). CẬP NHẬT 01/01/2027: Bước 2 cũ (Google Form) ĐÃ HỦY, Bước 2 mới = nghiên cứu dữ liệu thứ cấp, RESEARCHER đang làm. SRS tạm dừng chờ nguồn. NhaTroDoAn đã sao lưu, chưa nối GitHub.
 
 | # | Việc | Agent | Trạng thái |
 |---|---|---|---|
@@ -29,6 +29,7 @@ Chưa có dữ liệu.
 - Repo: https://github.com/TranSongKy/doannhatro (private)
 - Nhánh: `main` (chỉ có LICENSE), `develop` (.gitignore, README, docs/), `feature/phan-tich-ky` (Bước 1 đã merge, Bước 2 chưa merge)
 - Nhánh hiện tại: `feature/phan-tich-ky`
-- Laptop: NhaTroDoAn đã sao lưu sang NhaTroDoAn-backup, chưa nối GitHub, chờ Kỳ nhắn xác nhận
+- `feature/khung-project-ky`: khung project Android Studio, chưa merge
+- Laptop: NhaTroDoAn đã nối GitHub, đang ở nhánh `feature/khung-project-ky`; bản sao lưu là NhaTroDoAn-backup
 - PR đang mở: PR #2 (`develop` → `main`), để mở tới khi xong GĐ0 rồi hỏi Kỳ merge và gắn tag v0.1-phan-tich. Đã merge: PR #1 (Bước 1 GĐ0) vào `develop`
 - Tag gần nhất: chưa có

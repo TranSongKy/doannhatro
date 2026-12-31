@@ -44,3 +44,11 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 - Chưa chạy test thật cho tới khi Kỳ trả lời "ok".
 - 01/01/2027: Kỳ duyệt hết Bước 2 GĐ0 (Google Form, bản "BẢN CUỐI (sửa lần 2)"): 29 câu, mỗi người trả lời 15 câu; mục tiêu từ 30 phản hồi, ít nhất 5 chủ trọ. Không sửa câu hỏi sau khi đã phát form.
 - 01/01/2027: Kỳ đồng ý nối NhaTroDoAn trên laptop với repo GitHub: sao lưu, nối, commit và push khung project lên feature/khung-project-ky.
+- 01/01/2027: BỎ khảo sát Google Form (Kỳ quyết định), thay cho quyết định duyệt Bước 2 cùng ngày. Thay bằng dữ liệu thứ cấp từ nguồn uy tín có trích dẫn. Lý do: tiết kiệm thời gian, và dữ liệu thứ cấp có nguồn rõ ràng vẫn đáp ứng yêu cầu "khảo sát và phát biểu bài toán" của đề cương. Áp dụng cho mọi agent, đè lên chữ "Google Form" còn trong instruction:
+  - GĐ0 Bước 2 = "Nghiên cứu dữ liệu thứ cấp": bảng nguồn, bảng so sánh app đối thủ, đoạn "Khảo sát thực trạng" 400–600 chữ có trích dẫn và danh mục tài liệu. Câu hỏi không có nguồn thì ghi "chưa có nguồn đáng tin".
+  - Bộ câu hỏi Google Form: HỦY, không đưa vào báo cáo.
+  - SRS, cột Nguồn: case giả định / nguồn thứ cấp [mã nguồn] / đối thủ.
+  - Báo cáo CNPM Chương 1: "khảo sát thực trạng từ dữ liệu thứ cấp và phân tích đối thủ"; ghi rõ nhóm không tự khảo sát.
+  - GĐ3: giữ usability test 5–10 người. done_criteria (4) = "có dữ liệu thứ cấp kèm nguồn trích dẫn + kết quả usability test".
+  - LUẬT CỨNG: không bao giờ tạo câu trả lời khảo sát, số liệu hay người tham gia giả rồi trình bày như thật. Dữ liệu mẫu để test, demo phải ghi rõ là dữ liệu mẫu.
+- 01/01/2027: Thêm agent 9 RESEARCHER (thẻ đầy đủ: tin "THÊM AGENT 9: RESEARCHER" trong chat dự án). Nguồn dùng chung ở SOURCES.md, mã S01, S02… REVIEWER kiểm ngẫu nhiên ít nhất 3 nguồn trước khi ANALYST dùng.
