@@ -2,7 +2,7 @@
 Cập nhật: 01/01/2027. Điều phối: Orchestrator.
 
 ## Đang ở đâu
-Giai đoạn 0: Bước 1 XONG (review 3 lần, Kỳ duyệt 01/01/2027). Repo đã khởi tạo, tài liệu Bước 1 đang vào develop. Đang làm: Bước 2 (Google Form), review lần 1 PASS_WITH_FIXES (0 Blocker, 5 Major, 7 Minor), vòng sửa 1/3 đã xong, review lần 2 PASS_WITH_FIXES (1 Major, 2 Minor), vòng sửa 2/3 xong, review lần 3 PASS, KỲ ĐÃ DUYỆT. Đang: Git Manager nối NhaTroDoAn với GitHub rồi commit Bước 2; Prompt Engineer soạn prompt Bước 3 (SRS). CẬP NHẬT 01/01/2027: Bước 2 cũ (Google Form) ĐÃ HỦY, Bước 2 mới = nghiên cứu dữ liệu thứ cấp, RESEARCHER đang làm. SRS tạm dừng chờ nguồn. NhaTroDoAn đã sao lưu, chưa nối GitHub.
+Giai đoạn 0: Bước 1 XONG (review 3 lần, Kỳ duyệt 01/01/2027). Repo đã khởi tạo, tài liệu Bước 1 đang vào develop. Đang làm: Bước 2 (Google Form), review lần 1 PASS_WITH_FIXES (0 Blocker, 5 Major, 7 Minor), vòng sửa 1/3 đã xong, review lần 2 PASS_WITH_FIXES (1 Major, 2 Minor), vòng sửa 2/3 xong, review lần 3 PASS, KỲ ĐÃ DUYỆT. Đang: Git Manager nối NhaTroDoAn với GitHub rồi commit Bước 2; Prompt Engineer soạn prompt Bước 3 (SRS). CẬP NHẬT 01/01/2027: Bước 2 cũ (Google Form) ĐÃ HỦY, Bước 2 mới = nghiên cứu dữ liệu thứ cấp, RESEARCHER đang làm. SRS tạm dừng chờ nguồn. NhaTroDoAn đã nối GitHub, khung project ở feature/khung-project-ky, chưa build. Chờ Kỳ: "ok" cho build thử, và chọn đổi .kts sang Groovy + bỏ activity-ktx (khuyên đổi).
 
 | # | Việc | Agent | Trạng thái |
 |---|---|---|---|

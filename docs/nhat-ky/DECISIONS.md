@@ -52,3 +52,4 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
   - GĐ3: giữ usability test 5–10 người. done_criteria (4) = "có dữ liệu thứ cấp kèm nguồn trích dẫn + kết quả usability test".
   - LUẬT CỨNG: không bao giờ tạo câu trả lời khảo sát, số liệu hay người tham gia giả rồi trình bày như thật. Dữ liệu mẫu để test, demo phải ghi rõ là dữ liệu mẫu.
 - 01/01/2027: Thêm agent 9 RESEARCHER (thẻ đầy đủ: tin "THÊM AGENT 9: RESEARCHER" trong chat dự án). Nguồn dùng chung ở SOURCES.md, mã S01, S02… REVIEWER kiểm ngẫu nhiên ít nhất 3 nguồn trước khi ANALYST dùng.
+- 01/01/2027 01:01: Kỳ giao Orchestrator tự làm, tự quyết trong lúc Kỳ ngủ. Từ đây mỗi quyết định tự duyệt ghi nhãn [TỰ QUYẾT, Kỳ xem lại được]. Vẫn chờ Kỳ: merge main, tag, xóa nhánh, build/test trên laptop, gửi gì cho thầy hay nhóm.
