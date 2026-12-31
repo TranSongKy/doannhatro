@@ -1,6 +1,6 @@
 # Ứng dụng Android quản lý nhà trọ
 
-Ứng dụng giúp chủ trọ quản lý phòng, người thuê, hợp đồng, điện nước, hóa đơn và công nợ trên điện thoại, thay cho sổ tay và Excel. Ứng dụng chạy offline, dành cho một người dùng là chủ trọ.
+Ứng dụng giúp chủ trọ quản lý phòng, người thuê, hợp đồng, điện nước, hóa đơn và công nợ trên điện thoại, thay cho sổ tay và Excel. Ứng dụng chạy offline trên một máy, có 3 vai trò: Admin, Chủ trọ, Người thuê.
 
 > "Nhà trọ Minh Khang" dùng trong tài liệu là **cơ sở giả định** do nhóm xây dựng, không phải cơ sở có thật.
 
