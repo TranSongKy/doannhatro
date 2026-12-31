@@ -3,7 +3,6 @@ package com.example.nhatrodoan.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
@@ -26,12 +25,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         // Android 15 trở lên luôn vẽ tràn viền, gọi hàm này để máy cũ cũng hiện giống vậy.
         EdgeToEdge.enable(this);
-    }
-
-    @Override
-    public void setContentView(int idLayout) {
-        super.setContentView(idLayout);
-        applyInsets(this.<ViewGroup>findViewById(android.R.id.content).getChildAt(0));
+        applyInsets(findViewById(android.R.id.content));
     }
 
     @Override
@@ -69,14 +63,19 @@ public abstract class BaseActivity extends AppCompatActivity {
         return edt.getText().toString();
     }
 
-    /** Đẩy nội dung vào trong, tránh thanh trạng thái, thanh điều hướng, tai thỏ và bàn phím. */
-    private static void applyInsets(View root) {
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+    /**
+     * Đẩy nội dung vào trong, tránh thanh trạng thái, thanh điều hướng, tai thỏ và bàn phím.
+     * Đặt lề ở khung chứa layout, không đặt thẳng vào ScrollView: ScrollView có lề lớn
+     * thì tính sai vùng cuộn, bàn phím hiện lên là không cuộn tới nút được.
+     */
+    private static void applyInsets(View khungChua) {
+        ViewCompat.setOnApplyWindowInsetsListener(khungChua, (v, insets) -> {
             Insets le = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout()
                     | WindowInsetsCompat.Type.ime());
             v.setPadding(le.left, le.top, le.right, le.bottom);
-            return insets;
+            // Đã chừa lề ở đây rồi, không báo tiếp cho View con để khỏi chừa hai lần.
+            return WindowInsetsCompat.CONSUMED;
         });
     }
 }
