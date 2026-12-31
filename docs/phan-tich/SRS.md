@@ -4,6 +4,26 @@
 > Đây là bản hiện hành duy nhất. Bản trước khi cắt gộp: SRS-v3-truoc-cat-gop.md.
 > Mọi nội dung là NHÁP cho tới khi thầy xác nhận, xem DU-PHONG.md.
 
+**Mục lục** (chỉ mở mục cần dùng: tìm dòng `## <tên mục>`, đọc tới `## ` kế tiếp)
+
+- 1. Mở đầu
+- 2. Ma trận phân quyền
+- 3. Yêu cầu chức năng (MVP, 48 FR)
+- 4. Yêu cầu phi chức năng
+- 5. Ràng buộc và mở rộng
+- 6. Bảng truy vết
+- 7. Yêu cầu có thể đổi
+- 8. Quy tắc nghiệp vụ
+- 9. Ca kiểm tra
+- 10. Danh sách màn hình
+- 11. Module trình diễn
+- 12. Thông tin CSDL cần có (gợi ý cho ERD, chưa phải thiết kế)
+- 13. Giới hạn đã biết
+- 14. Làm thêm nếu còn thời gian
+- 15. Câu thay cho hồ sơ case Bước 1 (áp dụng khi làm tiếp file Word)
+- 16. Mã bản lần 3 đi đâu
+- 17. Lịch sử
+
 ## 1. Mở đầu
 
 - **Phạm vi:** ứng dụng Android quản lý nhà trọ, chạy offline trên một máy, miễn phí. Bản bắt buộc (MVP) gồm 10 chức năng lõi, phân quyền, phần Admin và phần Người thuê.

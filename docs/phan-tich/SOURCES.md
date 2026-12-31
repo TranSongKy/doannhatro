@@ -4,6 +4,17 @@
 > Trạng thái: **mục 1–8 đã qua Reviewer (0 Blocker, 0 Major); N2-08 đến N2-15 đã sửa. Coordinator tự duyệt 01/01/2027 theo ủy quyền, chờ Kỳ xem lại**.
 > Mã nguồn S01–S39 dùng chung cho mọi tài liệu, không đánh số lại. Thêm nguồn mới thì đánh tiếp từ S40.
 
+**Mục lục** (chỉ mở mục cần dùng: tìm dòng `## <tên mục>`, đọc tới `## ` kế tiếp)
+
+- 1. Kết luận chính
+- 2. Bảng nguồn
+- 3. Nội dung theo câu hỏi
+- 4. Đoạn "Khảo sát thực trạng" (dùng cho Chương 1)
+- 5. Chưa tìm được, còn suy đoán, điều kiện làm kết luận đổi
+- 6. Tài liệu tham khảo
+- 7. Học từ đối thủ và đề xuất cải tiến
+- 8. Giá điện cho case: có mức trần không, dùng số nào
+
 **Quy ước**
 - Tầng: *Sơ cấp* = văn bản pháp luật, cơ quan thống kê, bài báo khoa học, trang chính chủ của sản phẩm. *Thứ cấp* = báo chí.
 - "Dùng cho": CN1–CN10 là 10 chức năng lõi (1 đăng nhập, 2 dãy/phòng, 3 người thuê, 4 hợp đồng, 5 bảng giá dịch vụ, 6 chốt điện nước, 7 hóa đơn, 8 thu tiền, 9 báo cáo, 10 sự cố); KK1–KK7 là khó khăn trong hồ sơ case. Khi SRS có mã FR thì ANALYST đổi sang FR.
