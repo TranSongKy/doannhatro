@@ -1,6 +1,6 @@
 # SRS RÚT GỌN – Ứng dụng Android quản lý nhà trọ
 
-> Giai đoạn 0, Bước 3. **Bản lần 4, sửa vòng 1, ngày 01/01/2027**, viết lại theo quyết định của Kỳ: phương án A, 3 vai trò, 48 FR, 16 màn hình. **Trạng thái:** coordinator tự duyệt 01/01/2027 theo ủy quyền, chờ Kỳ xem lại.
+> Giai đoạn 0, Bước 3. **Bản lần 4, sửa vòng 1, ngày 01/01/2027**, viết lại theo quyết định của Kỳ: phương án A, 3 vai trò, 48 FR, 16 màn hình. Bổ sung ngày lập hóa đơn cùng ngày (mục 17). **Trạng thái:** coordinator tự duyệt 01/01/2027 theo ủy quyền, chờ Kỳ xem lại.
 > Đây là bản hiện hành duy nhất. Bản trước khi cắt gộp: SRS-v3-truoc-cat-gop.md.
 > Mọi nội dung là NHÁP cho tới khi thầy xác nhận, xem DU-PHONG.md.
 
@@ -178,7 +178,7 @@ Tiêu chí chấp nhận:
 - FR35.3 Việc lưu, kể cả khi sửa, làm chỉ số mới nhỏ hơn chỉ số cũ ở bất kỳ kỳ nào thì bị từ chối, thông báo nêu chỉ số cũ. Giả định công tơ không bị thay hoặc quay về 0 (P13). (cũ FR37)
 - FR38.1 Chỉ số mới đã được hóa đơn khác dùng làm chỉ số cũ thì bị từ chối. (Q-01)
 - FR38.2 Chỉ số ban đầu chỉ sửa được khi hợp đồng có tối đa một hóa đơn có tiền điện nước. (cũ FR92, Q-01)
-- FR38.3 Chỉ số đã có trên hóa đơn thì hóa đơn đó được tính lại theo đơn giá đã lưu, giữ nguyên các lần thanh toán. Phần khách trả dư thành số cần hoàn (QT6). (cũ FR55, Q-01)
+- FR38.3 Chỉ số đã có trên hóa đơn thì hóa đơn đó được tính lại theo đơn giá đã lưu, giữ nguyên các lần thanh toán và ngày lập. Phần khách trả dư thành số cần hoàn (QT6). (cũ FR55, Q-01)
 
 ### CN7. Hóa đơn
 
@@ -201,6 +201,7 @@ Tiêu chí chấp nhận:
 - FR40.5 Tiền điện, tiền nước = (chỉ số mới − chỉ số cũ) × đơn giá, dòng hóa đơn ghi đủ chỉ số cũ, mới và đơn giá. (cũ FR43)
 - FR40.6 Internet, rác theo phòng và gửi xe theo số xe luôn thu trọn tháng. (cũ FR44)
 - FR40.7 Có bản xem trước đủ các dòng trước khi lưu. (cũ FR56)
+- FR40.8 Mọi loại hóa đơn có ngày lập là ngày hiện tại của máy lúc lưu, hệ thống tự ghi, không sửa được. Ngày lập hiện ở bản xem trước và chi tiết hóa đơn, không dùng để tính hạn đóng (FR63.1). Xóa rồi lập lại là hóa đơn mới, có ngày lập mới.
 - FR45.1 Giá thuê dùng để tính là giá có hiệu lực ở tháng của khoản tiền phòng, theo hợp đồng, không theo giá niêm yết. (cũ FR46)
 - FR45.2 Hóa đơn cuối của hợp đồng trả trước không có dòng tiền phòng.
 - FR47.1 Tiền phòng tính theo ngày sửa được trước khi lưu hóa đơn. (cũ FR48)
@@ -208,6 +209,7 @@ Tiêu chí chấp nhận:
 - FR51.2 Khoản giảm (QT5) được ghi vào đúng hóa đơn đó, kể cả hóa đơn nhận phòng. (cũ FR53)
 - FR51.3 Số cần hoàn (QT6) hiện tách riêng với khoản giảm. Việc hoàn làm ngoài ứng dụng. (cũ FR54)
 - FR57.1 Hóa đơn chia sẻ có tên nhà trọ lấy từ cấu hình chung; chưa cấu hình thì bỏ dòng này.
+- FR57.2 Hóa đơn chia sẻ có ngày lập.
 - FR94.1 Xóa hóa đơn cuối thì gỡ luôn ngày trả phòng, chỉ số cuối, tiền phòng những ngày còn lại và khoản giảm mà nó đã tạo. (cũ FR95, Q-17)
 - FR94.2 Hóa đơn nhận phòng không xóa riêng, chỉ bị xóa theo hợp đồng (FR30). (Q-17)
 - FR94.3 Nếu giá thuê đã dùng trên hóa đơn khác giá mà hợp đồng hiện cho ra ở đúng tháng đó thì không xóa được, vì lập lại sẽ sai giá. Hóa đơn lưu giá thuê đã dùng.
@@ -305,6 +307,7 @@ Tiêu chí chấp nhận:
 - FR109.1 Trang chính hiện họ tên, ngày vào, mã phòng và tên dãy, không hiện giá niêm yết của phòng. Người ở ghép không thấy hợp đồng. (Q-18)
 - FR109.2 Người đã rời vẫn thấy hợp đồng cũ mình đứng tên, cho tới khi Admin khóa tài khoản. (Q-18)
 - FR110.1 Người thuê không sửa, xóa, chia sẻ hóa đơn từ ứng dụng.
+- FR110.2 Người thuê thấy ngày lập của hóa đơn.
 - FR111.1 Tổng nợ tính giống FR63 cho cùng hợp đồng.
 - FR111.2 Hóa đơn có khoản giảm hoặc số cần hoàn thì hiện từng khoản riêng cạnh số còn lại, kèm tên "tiền phòng những ngày không ở" với khoản giảm.
 - FR112.1 Người gửi xem được trạng thái của sự cố mình gửi, không đổi được trạng thái.
@@ -416,7 +419,7 @@ Mọi con số là dữ liệu mẫu, đơn giá điện 2.091đ/kWh. T2, T3, T7
 
 | Ca | Tình huống | Đáp án | FR |
 |---|---|---|---|
-| T1 | B01 kỳ 12/2026, trả sau, 92 kWh, 8 m³, 2 xe | 2.692.372đ (điện 192.372đ) | 40 |
+| T1 | B01 kỳ 12/2026, trả sau, 92 kWh, 8 m³, 2 xe | 2.692.372đ (điện 192.372đ). Ngày lập là ngày lưu hóa đơn | 40 |
 | T2 | Trả sau, vào 10/3 | Số cũ là chỉ số ban đầu. 22 ngày: 1.277.000đ | 35, 47 |
 | T3 | Trả sau, khách cũ rời 15/3, khách mới vào 20/3 | 871.000đ và 697.000đ. Nợ cũ ở hợp đồng cũ. Khách cũ có ngày rời 15/3 | 27, 47, 50, 63 |
 | T4 | Đổi giá niêm yết khi đang thuê | Tiền phòng theo giá thuê trong hợp đồng | 45 |
@@ -433,7 +436,7 @@ Mọi con số là dữ liệu mẫu, đơn giá điện 2.091đ/kWh. T2, T3, T7
 | T14 | Đổi giá 1.800.000đ thành 2.000.000đ từ tháng 4 | Hóa đơn 1/4 và 1/5. Trả sau: 1.800.000đ rồi 2.000.000đ. Trả trước: 2.000.000đ cả hai | 22, 45 |
 | T15 | Trả trước, trả phòng 1/5 | 30 ngày còn lại: 1.742.000đ. Tiền phòng tháng 5 còn 58.000đ | 51 |
 | S1 | T8, rồi cấn trừ hóa đơn cuối bằng tiền cần hoàn | Cấn trừ 201.820đ: hóa đơn cuối hết nợ, còn hoàn 727.180đ, doanh thu không tăng. Cấn trừ quá số cần hoàn: bị từ chối | 65, 67 |
-| S2 | B01 gõ 1.432 thay vì 1.342, hóa đơn 2.880.562đ, sửa chỉ số | Hóa đơn thành 2.692.372đ. Chưa trả: còn 2.692.372đ. Đã trả 2.000.000đ: còn 692.372đ. Đã trả đủ: còn 0đ, cần hoàn 188.190đ. Kỳ 1/2027 đã có hóa đơn: bị từ chối, kỳ 1 tính ít đi 188.190đ nên tổng hai kỳ đúng | 38 |
+| S2 | B01 gõ 1.432 thay vì 1.342, hóa đơn 2.880.562đ, sửa chỉ số vào ngày hôm sau | Hóa đơn thành 2.692.372đ, ngày lập giữ nguyên. Chưa trả: còn 2.692.372đ. Đã trả 2.000.000đ: còn 692.372đ. Đã trả đủ: còn 0đ, cần hoàn 188.190đ. Kỳ 1/2027 đã có hóa đơn: bị từ chối, kỳ 1 tính ít đi 188.190đ nên tổng hai kỳ đúng | 38 |
 | S3 | Người đại diện dọn đi, 2 người ở lại | Đổi người đại diện, rồi ghi ngày rời cho người cũ. Hợp đồng, cọc, nợ giữ nguyên. Ghi ngày rời trước: bị từ chối | 11, 21 |
 | S4 | Đổi trả sau sang trả trước bằng tay | Kết thúc 31/3 với lý do "đổi cách thu", phòng tạm "trống", người ở vẫn "đang ở". Lập hợp đồng mới từ 1/4: phòng "đang thuê", hóa đơn nhận phòng 1.800.000đ | 09, 16, 27, 49 |
 | S5 | Xóa phòng đang thuê, phòng từng có hợp đồng, dãy còn phòng | Đều bị từ chối | 04, 05 |
@@ -538,7 +541,7 @@ Ghi chú khi trình diễn từng phần:
 - **CauHinh (mới):** tên nhà trọ, địa chỉ, số điện thoại, ngày chốt mặc định.
 - **SuCo:** trạng thái, tài khoản gửi.
 - **HopDong:** người đại diện, cách thu, ngày trả phòng, lý do kết thúc, giá trước, giá mới, tháng áp dụng (chỉ giữ lần đổi giá gần nhất, xem FR94.3).
-- **HoaDon:** loại hóa đơn, giá thuê đã dùng, tiền phòng những ngày còn lại, khoản giảm. **ChiTietHoaDon:** loại khoản, chỉ số cũ và mới, đơn giá.
+- **HoaDon:** loại hóa đơn, ngày lập, giá thuê đã dùng, tiền phòng những ngày còn lại, khoản giảm. **ChiTietHoaDon:** loại khoản, chỉ số cũ và mới, đơn giá.
 - **ThanhToan:** hình thức trả, gồm cả "trừ vào tiền cọc" và "cấn trừ tiền cần hoàn".
 - **NguoiThue:** phòng ở, ngày vào, ngày rời.
 - Không đổi so với trước: DayTro, Phong, DichVu, ChiSoDienNuoc.
@@ -589,7 +592,7 @@ Ghi chú khi trình diễn từng phần:
 | Đánh dấu đã hoàn (LS) | FR96 | Khi chủ trọ đánh dấu "đã hoàn ngoài ứng dụng", hệ thống phải lưu số tiền, tối đa bằng số cần hoàn còn lại (QT7), và ngày hoàn. | Case: C-1b |
 | Hỏi lại khi lượng dùng gấp đôi (LS) | FR39 | Nếu hợp đồng đã có ít nhất một kỳ trước và lượng dùng từ gấp đôi mức bình quân các kỳ trước, thì hệ thống phải hỏi xác nhận trước khi lưu. | ĐT [S40]; Case: KK1 |
 
-**Ý chờ Kỳ duyệt, chưa có mã FR:** tự khóa màn hình sau vài phút không thao tác.
+**Ý chưa làm, chưa có mã FR:** tự khóa màn hình sau vài phút không thao tác (Kỳ chốt 01/01/2027: chưa cần).
 
 Định nghĩa chỉ dùng ở phần này: KT8 là tổng tiền và tổng kWh trên hóa đơn điện lực lớn hơn 0. Nhóm kiểm tra tiền điện cần thêm bảng HoaDonDienLuc. Nhóm đổi cách thu tự động cần thêm cách sửa hợp đồng nối tiếp nhập sai, nới FR16.1, chặn FR30 và FR38 với hợp đồng nối tiếp, trừ tiền cọc đã chuyển ở QT8 và số đã hoàn ở QT7.
 
@@ -635,3 +638,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 1 đến 3, 01/01/2027 | Xem SRS-v3-truoc-cat-gop.md. Bản lần 3: 99 FR, 12 NFR, một actor |
 | Lần 4, 01/01/2027 | Phương án A, 3 actor. 48 FR, 14 NFR, 16 màn hình. Thêm ma trận quyền, tiêu chí chấp nhận, module trình diễn, ca P1–P13, M6–M9, S7. Chuyển ca E1–E3 theo phần làm thêm. Đơn giá điện đổi sang 2.091đ, tính lại mọi ca có tiền điện |
 | Lần 4, sửa vòng 1, 01/01/2027 | Sửa S4-01 đến S4-11. Thêm tiêu chí FR02.5, FR94.3, FR103.2, FR108.3, FR111.2, ca S8–S10, M10, P14, P15, giới hạn 14, 15. Không thêm FR, màn hình hay bảng |
+| Lần 4, bổ sung ngày lập, 01/01/2027 | Kỳ chọn thêm ngày lập hóa đơn: thêm FR40.8, FR57.2, FR110.2, sửa FR38.3, ca T1, S2 và mục 12. Kỳ chốt giữ quy tắc FR94.3, 13 bảng. Không thêm FR, màn hình hay bảng |

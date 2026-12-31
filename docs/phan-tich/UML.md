@@ -667,6 +667,7 @@ classDiagram
     -long idHopDong
     -String loaiHoaDon
     -String ky
+    -String ngayLap
     -Long giaThueDaDung
     -Long tienPhongNgayConLai
     -long khoanGiam
@@ -1275,6 +1276,7 @@ erDiagram
     INTEGER idHopDong FK, UK
     TEXT loaiHoaDon
     TEXT ky UK
+    TEXT ngayLap
     INTEGER giaThueDaDung
     INTEGER tienPhongNgayConLai
     INTEGER khoanGiam
@@ -1427,6 +1429,7 @@ Các ràng buộc ở điểm 1, điểm 3 và quy tắc mỗi phòng tối đa 
 | idHopDong | INTEGER | FK HopDong, NOT NULL, không xóa theo; hóa đơn nhận phòng do code xóa trước khi xóa hợp đồng (FR30); UNIQUE cùng với ky | FR30, FR40, FR49, FR50 |
 | loaiHoaDon | TEXT | NOT NULL, NHAN_PHONG / THEO_KY / CUOI; mỗi hợp đồng tối đa một NHAN_PHONG | FR40, FR49, FR50 |
 | ky | TEXT | yyyy-MM; NULL khi và chỉ khi loại là NHAN_PHONG | FR40, FR45 |
+| ngayLap | TEXT | NOT NULL, yyyy-MM-dd; ứng dụng tự ghi ngày lưu, không đổi khi tính lại | FR38, FR40, FR57, FR110 |
 | giaThueDaDung | INTEGER | Giá thuê tháng đã dùng để tính; NULL khi hóa đơn không có dòng tiền phòng | FR45, FR94 |
 | tienPhongNgayConLai | INTEGER | NULL khi không phát sinh; từ 0 đến tiền phòng trên hóa đơn này | FR51, FR66 |
 | khoanGiam | INTEGER | NOT NULL, từ 0, mặc định 0 | FR51, FR58, FR111 |
@@ -1555,7 +1558,7 @@ Kết quả script đối chiếu với SRS lần 4:
 | UC trong bảng và trên sơ đồ khớp hai chiều | Đạt | 35 UC |
 | Mỗi sơ đồ use case tối đa 12 use case | Đạt | nhiều nhất 12 |
 | ERD đúng 13 bảng | Đạt | 13 |
-| Cột ERD trùng thuộc tính CD1 | Đạt | 83 cột |
+| Cột ERD trùng thuộc tính CD1 | Đạt | 84 cột |
 | Từ điển dữ liệu trùng ERD | Đạt | 13 bảng |
 | Mỗi khóa ngoại có một quan hệ trên ERD và CD1 | Đạt | 11 khóa ngoại, 11 và 11 quan hệ |
 | Lớp và hàm trong SQ1 đến SQ3 có trong class diagram | Đạt | 44 lời gọi |
@@ -1570,16 +1573,16 @@ Kết quả script đối chiếu với SRS lần 4:
 
 **SRS chưa nói, đã vẽ theo cách ghi dưới đây, không tự thêm bảng hay chức năng:**
 
-1. **Ngày lập hóa đơn.** Không FR nào yêu cầu nên HoaDon chưa có cột này. Hóa đơn thật thường có ngày lập, nên cân nhắc thêm một cột trước khi viết code.
-2. **Người thuê quay lại hoặc chuyển phòng.** NguoiThue chỉ giữ một phòng, một ngày vào, một ngày rời. Đang vẽ theo cách: người đã rời quay lại thì thêm hồ sơ mới, nên số giấy tờ không đặt ràng buộc không trùng. Người chuyển phòng thì sửa idPhong, không còn dấu vết phòng cũ.
-3. **Hình thức trả thường.** FR58 không liệt kê. Đang dùng tiền mặt và chuyển khoản theo hồ sơ case mục 3.
-4. **Chỉ số điện nước là số nguyên.** SRS không nói có số lẻ hay không, mọi ca kiểm tra đều dùng số nguyên.
-5. **Ngày chốt khi Admin chưa lưu cấu hình.** SRS không nói. Đang hiểu là trang chính chủ trọ không hiện lời nhắc.
+1. **Người thuê quay lại hoặc chuyển phòng.** NguoiThue chỉ giữ một phòng, một ngày vào, một ngày rời. Đang vẽ theo cách: người đã rời quay lại thì thêm hồ sơ mới, nên số giấy tờ không đặt ràng buộc không trùng. Người chuyển phòng thì sửa idPhong, không còn dấu vết phòng cũ.
+2. **Hình thức trả thường.** FR58 không liệt kê. Đang dùng tiền mặt và chuyển khoản theo hồ sơ case mục 3.
+3. **Chỉ số điện nước là số nguyên.** SRS không nói có số lẻ hay không, mọi ca kiểm tra đều dùng số nguyên.
+4. **Ngày chốt khi Admin chưa lưu cấu hình.** SRS không nói. Đang hiểu là trang chính chủ trọ không hiện lời nhắc.
 
-**Chờ Kỳ chọn:**
+**Kỳ đã chốt 01/01/2027:**
 
-6. **Lịch sử giá thuê.** Đang vẽ theo 13 bảng và quy tắc chặn FR94.3. Nếu chọn thêm bảng lịch sử giá thì thành 14 bảng, sửa HopDong ở CD1, ERD và bỏ FR94.3.
-7. **Tên tiếng Việt không dấu cho bảng, lớp model, cột.** Hướng dẫn project vừa bảo đặt tên tiếng Anh, vừa bảo tên bảng và tên class phải khớp nhau. Đang ưu tiên khớp nhau. Đổi bây giờ rẻ, có code rồi thì tốn công.
+5. Tên bảng, lớp model và cột là tiếng Việt không dấu, giống nhau giữa sơ đồ, CSDL, code và báo cáo.
+6. HoaDon có cột `ngayLap` (FR40.8). `insertTheoKy()`, `insertCuoi()` và việc lập hóa đơn nhận phòng tự ghi ngày lưu. Tính lại do sửa chỉ số thì giữ nguyên `ngayLap` (FR38.3).
+7. Giữ 13 bảng và quy tắc chặn FR94.3, không thêm bảng lịch sử giá thuê.
 
 **Phỏng đoán:**
 

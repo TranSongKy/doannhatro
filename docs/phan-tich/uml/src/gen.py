@@ -503,16 +503,16 @@ w('''## 7. Chỗ SRS chưa đủ và điều đang phỏng đoán
 
 **SRS chưa nói, đã vẽ theo cách ghi dưới đây, không tự thêm bảng hay chức năng:**
 
-1. **Ngày lập hóa đơn.** Không FR nào yêu cầu nên HoaDon chưa có cột này. Hóa đơn thật thường có ngày lập, nên cân nhắc thêm một cột trước khi viết code.
-2. **Người thuê quay lại hoặc chuyển phòng.** NguoiThue chỉ giữ một phòng, một ngày vào, một ngày rời. Đang vẽ theo cách: người đã rời quay lại thì thêm hồ sơ mới, nên số giấy tờ không đặt ràng buộc không trùng. Người chuyển phòng thì sửa idPhong, không còn dấu vết phòng cũ.
-3. **Hình thức trả thường.** FR58 không liệt kê. Đang dùng tiền mặt và chuyển khoản theo hồ sơ case mục 3.
-4. **Chỉ số điện nước là số nguyên.** SRS không nói có số lẻ hay không, mọi ca kiểm tra đều dùng số nguyên.
-5. **Ngày chốt khi Admin chưa lưu cấu hình.** SRS không nói. Đang hiểu là trang chính chủ trọ không hiện lời nhắc.
+1. **Người thuê quay lại hoặc chuyển phòng.** NguoiThue chỉ giữ một phòng, một ngày vào, một ngày rời. Đang vẽ theo cách: người đã rời quay lại thì thêm hồ sơ mới, nên số giấy tờ không đặt ràng buộc không trùng. Người chuyển phòng thì sửa idPhong, không còn dấu vết phòng cũ.
+2. **Hình thức trả thường.** FR58 không liệt kê. Đang dùng tiền mặt và chuyển khoản theo hồ sơ case mục 3.
+3. **Chỉ số điện nước là số nguyên.** SRS không nói có số lẻ hay không, mọi ca kiểm tra đều dùng số nguyên.
+4. **Ngày chốt khi Admin chưa lưu cấu hình.** SRS không nói. Đang hiểu là trang chính chủ trọ không hiện lời nhắc.
 
-**Chờ Kỳ chọn:**
+**Kỳ đã chốt 01/01/2027:**
 
-6. **Lịch sử giá thuê.** Đang vẽ theo 13 bảng và quy tắc chặn FR94.3. Nếu chọn thêm bảng lịch sử giá thì thành 14 bảng, sửa HopDong ở CD1, ERD và bỏ FR94.3.
-7. **Tên tiếng Việt không dấu cho bảng, lớp model, cột.** Hướng dẫn project vừa bảo đặt tên tiếng Anh, vừa bảo tên bảng và tên class phải khớp nhau. Đang ưu tiên khớp nhau. Đổi bây giờ rẻ, có code rồi thì tốn công.
+5. Tên bảng, lớp model và cột là tiếng Việt không dấu, giống nhau giữa sơ đồ, CSDL, code và báo cáo.
+6. HoaDon có cột `ngayLap` (FR40.8). `insertTheoKy()`, `insertCuoi()` và việc lập hóa đơn nhận phòng tự ghi ngày lưu. Tính lại do sửa chỉ số thì giữ nguyên `ngayLap` (FR38.3).
+7. Giữ 13 bảng và quy tắc chặn FR94.3, không thêm bảng lịch sử giá thuê.
 
 **Phỏng đoán:**
 

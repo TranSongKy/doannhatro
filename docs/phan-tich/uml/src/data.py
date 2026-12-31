@@ -34,6 +34,7 @@ B['ChiSoDienNuoc']=[('id',I,'long','PK, tự tăng','FR35','PK'),('idHopDong',I,
 B['HoaDon']=[('id',I,'long','PK, tự tăng','FR40','PK'),('idHopDong',I,'long','FK HopDong, NOT NULL, không xóa theo; hóa đơn nhận phòng do code xóa trước khi xóa hợp đồng (FR30); UNIQUE cùng với ky','FR30, FR40, FR49, FR50','FK,UK'),
 ('loaiHoaDon',T,'String','NOT NULL, NHAN_PHONG / THEO_KY / CUOI; mỗi hợp đồng tối đa một NHAN_PHONG','FR40, FR49, FR50',''),
 ('ky',T,'String','yyyy-MM; NULL khi và chỉ khi loại là NHAN_PHONG','FR40, FR45','UK'),
+('ngayLap',T,'String','NOT NULL, yyyy-MM-dd; ứng dụng tự ghi ngày lưu, không đổi khi tính lại','FR38, FR40, FR57, FR110',''),
 ('giaThueDaDung',I,'Long','Giá thuê tháng đã dùng để tính; NULL khi hóa đơn không có dòng tiền phòng','FR45, FR94',''),
 ('tienPhongNgayConLai',I,'Long','NULL khi không phát sinh; từ 0 đến tiền phòng trên hóa đơn này','FR51, FR66',''),
 ('khoanGiam',I,'long','NOT NULL, từ 0, mặc định 0','FR51, FR58, FR111','')]
