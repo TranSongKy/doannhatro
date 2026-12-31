@@ -2,7 +2,7 @@
 Cập nhật: 01/01/2027. Điều phối: Orchestrator.
 
 ## Đang ở đâu
-**Hiện tại (01/01/2027 01:58):** Giai đoạn 0. Bước 1 Kỳ đã duyệt. Bước 2 (SOURCES.md) và Bước 3 (SRS.md lần 4: 48 FR, 16 màn hình, 13 bảng, 3 vai trò) coordinator tự duyệt theo ủy quyền, Kỳ xem lại được. Đang làm: bản nháp UML + ERD theo "Bước 3" của yêu cầu thêm 2 actor. Gradle Groovy đã build trên cloud, chưa chạy trên laptop; TEST RUNNER chờ Kỳ liên kết thư mục. File .docx tạm dừng.
+**Hiện tại (01/01/2027 02:18):** Giai đoạn 0. Bước 1 Kỳ đã duyệt; Bước 2 (SOURCES.md) và Bước 3 (SRS.md, 48 FR) tự duyệt theo ủy quyền, Kỳ xem lại được. UML.md và CASE.md PASS review, tự duyệt theo ủy quyền. Chờ Kỳ trả lời 5 câu trong bản tóm tắt 02:16 trước khi code. TEST RUNNER chờ Kỳ liên kết thư mục NhaTroDoAn. File .docx tạm dừng.
 
 | # | Việc | Agent | Trạng thái |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Chưa có dữ liệu.
 
 ## Git
 - Repo: https://github.com/TranSongKy/doannhatro (private)
-- Nhánh: `main` (chỉ có LICENSE), `develop` (.gitignore, README, docs/), `feature/phan-tich-ky` (Bước 1 đã merge; Bước 2 nguồn thứ cấp và Bước 3 SRS lần 4 đã push, chưa merge)
+- Nhánh: `main` (chỉ có LICENSE), `develop` (.gitignore, README, docs/), `feature/phan-tich-ky` (đã push, chưa merge: hồ sơ case đồng bộ, SOURCES, SRS lần 4, UML và ERD)
 - Nhánh hiện tại: `feature/phan-tich-ky`
 - `feature/khung-project-ky`: khung project Android Studio, Gradle Groovy (31f9e71), chưa merge
 - Laptop: NhaTroDoAn đã nối GitHub, đang ở nhánh `feature/khung-project-ky`; bản sao lưu là NhaTroDoAn-backup

@@ -86,3 +86,18 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 - Reviewer: 0 Blocker, 0 Major, 1 Minor (S4-11, đã sửa và Reviewer PASS). 48 FR, 16 màn hình, 13 bảng, 3 vai trò.
 - UML vẽ trước theo 13 bảng. Đổi giá thuê từ lần hai: tạm giữ quy tắc chặn FR94.3, Kỳ chọn sau.
 - Bước 2 (SOURCES.md): Reviewer kiểm lại, 0 Blocker, 0 Major, Minor N2-15 đã sửa. Tự duyệt theo ủy quyền, Kỳ xem lại được.
+
+## 01/01/2027 02:12, Kỳ duyệt: TIẾT KIỆM TOKEN, áp dụng cho mọi agent
+1. Skill caveman (sẽ được cài): CHỈ cho tin nội bộ giữa các agent. KHÔNG dùng cho SRS/UML/báo cáo/slide, code và giải thích code, câu vấn đáp, mọi tin gửi Kỳ. Code vẫn đưa trọn file.
+2. Reviewer chỉ đọc phần vừa sửa + bảng lỗi lần trước. Review toàn bộ chỉ khi chốt mốc.
+3. Mọi agent đọc SRS.md, SOURCES.md theo mục (có mục lục đầu file), không đọc trọn.
+4. UI Designer gộp vào Android Builder. Researcher nghỉ sau GĐ0, chỉ gọi khi cần nguồn mới. Viva Coach CHỈ chạy khi Kỳ gọi (Kỳ chốt lại lúc 02:14).
+5. PROGRESS.md chỉ ghi trạng thái hiện tại, lịch sử để ở git. SRS giữ 40–50 FR (đang 48).
+
+## 01/01/2027 02:16, Kỳ duyệt: EFFORT
+- Mặc định mọi thread: Opus 5.6 MEDIUM (Kỳ đã đổi trong cài đặt project, áp dụng cả thread cũ). Reviewer, Git Manager, Test Runner, Prompt Engineer, Analyst/Docs, Researcher giữ Medium.
+- HIGH chỉ cho thread viết code trực tiếp: Android Builder (gồm UI/layout XML), backend/CSDL (DatabaseHelper, DAO, logic tính tiền), sửa lỗi code. Đặt khi mở thread; không đặt được thì báo Kỳ một dòng.
+- Viva Coach KHÔNG tự chạy, kể cả cuối mốc; chỉ khi Kỳ gọi.
+
+## 01/01/2027 02:18, tự duyệt UML.md và CASE.md (0 lỗi sau vòng sửa 1, Kỳ xem lại được)
+- 35 use case, 3 sequence, class diagram, ERD 13 bảng. Tên tiếng Việt không dấu, cột ngày lập hóa đơn, lịch sử giá thuê: chờ Kỳ chọn trước khi code.
