@@ -55,9 +55,5 @@ Notification nhắc lịch; sao lưu/khôi phục; xuất PDF; đồng bộ Fire
 - [Khi build lần đầu trên laptop] git pull trong NhaTroDoAn trước; kiểm JDK 25 mà project yêu cầu so với D:\Android\jbr. (Build trên cloud đã qua.)
 - [Portion] Khi bắt đầu code: tạo project riêng cho bản trình bày hằng tuần (đề xuất: thư mục NhaTroDoAn-portion, nhánh portion trong cùng repo), chuyển từng module sang khi module đó PASS. Builder phải viết module ít phụ thuộc nhau, thứ tự theo cột "Nhóm trình diễn" của SRS. Lịch sử commit giữ ngày thật. Chờ Kỳ đưa giới hạn từng tuần.
 - [Trước khi in báo cáo] Mở PDF gốc Quyết định 2892/QĐ-BCT; xem một hóa đơn điện thật kỳ 12/2026 để chắc VAT.
-- [Chờ Kỳ, đưa vào bản tóm tắt] Đổi giá thuê từ lần thứ hai trên cùng hợp đồng: (1) giữ quy tắc chặn xóa hóa đơn cũ FR94.3, không thêm bảng (đang áp dụng, khuyên chọn); (2) thêm bảng lịch sử giá thuê, thành 14 bảng.
-- [Chờ Kỳ, đưa vào bản tóm tắt] Tự khóa màn hình sau vài phút không dùng: chức năng mới, chưa làm.
-- [Chờ Kỳ, đưa vào bản tóm tắt] CASE.md: bản đồng bộ hồ sơ case (3 actor, 2.091đ, dữ liệu thứ cấp). Còn 3 câu lệch nhỏ với SRS, câu thay ở SRS mục 15. Chưa review, chưa commit; gộp với UML khi giao REVIEWER.
-- [Chờ Kỳ, đưa vào bản tóm tắt] Tên bảng/class model: tiếng Việt không dấu (đang dùng, khớp hướng dẫn project) hay tiếng Anh. Chốt trước khi code.
-- [Chờ Kỳ, đưa vào bản tóm tắt] Thêm cột ngày lập hóa đơn vào HoaDon? Analyst khuyên thêm. Chưa thêm.
 - [UML còn thiếu, làm ở GĐ1] Đặc tả use case, activity/flowchart, sequence lập hóa đơn và trả phòng.
+- [Chưa cần, Kỳ nói 01/01] Tự khóa app sau vài phút không dùng.

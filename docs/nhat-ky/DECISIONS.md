@@ -101,3 +101,10 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 
 ## 01/01/2027 02:18, tự duyệt UML.md và CASE.md (0 lỗi sau vòng sửa 1, Kỳ xem lại được)
 - 35 use case, 3 sequence, class diagram, ERD 13 bảng. Tên tiếng Việt không dấu, cột ngày lập hóa đơn, lịch sử giá thuê: chờ Kỳ chọn trước khi code.
+
+## 01/01/2027 02:20, Kỳ trả lời 5 câu
+1. Tên bảng, class model: tiếng Việt không dấu.
+2. THÊM cột ngày lập hóa đơn vào HoaDon.
+3. Đổi giá thuê lần hai: giữ quy tắc chặn FR94.3, không thêm bảng (13 bảng).
+4. Tự khóa app: chưa cần.
+5. "Mấy cái vừa cắt" = 3 mục đã đưa lại. Cải tiến CT/LS làm sau nếu có thời gian; giờ làm phần nền trước.
