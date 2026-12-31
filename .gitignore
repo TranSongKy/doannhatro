@@ -1,0 +1,45 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# Cau hinh rieng tung may (duong dan SDK, mat khau)
+local.properties
+
+# File sinh ra khi build
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output-metadata.json
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ: chi chia se cau hinh dinh dang code
+*.iml
+.idea/*
+!.idea/codeStyles/
+
+# Khoa ky ung dung va file bi mat
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# File CSDL SQLite (co the chua du lieu that)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Log, profiling
+*.log
+*.hprof
+
+# He dieu hanh
+.DS_Store
+Thumbs.db
