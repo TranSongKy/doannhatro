@@ -59,7 +59,7 @@ doannhatro/
 | Thành viên | Phần việc |
 |---|---|
 | Kỳ (trưởng nhóm) | CSDL SQLite, module hóa đơn và tính tiền, ghép code |
-| Thành viên 2 | Giao diện, module phòng, người thuê, hợp đồng; khảo sát Google Form |
+| Thành viên 2 | Giao diện, module phòng, người thuê, hợp đồng |
 | Thành viên 3 | UML, báo cáo, slide, kiểm thử dùng thử; module báo hỏng hoặc thống kê |
 
 Bảng đóng góp cuối kỳ được lập theo phần việc thực tế của từng người.

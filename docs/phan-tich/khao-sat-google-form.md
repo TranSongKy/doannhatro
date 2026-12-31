@@ -1,3 +1,5 @@
+> **ĐÃ HỦY 01/01/2027, không dùng trong báo cáo.** Khảo sát Google Form được thay bằng nghiên cứu dữ liệu thứ cấp có trích dẫn. File giữ lại để lưu lịch sử.
+
 # Bộ câu hỏi khảo sát Google Form
 
 # PHẦN I. DÁN VÀO FORM
