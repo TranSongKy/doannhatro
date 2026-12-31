@@ -47,3 +47,6 @@ Notification nhắc lịch; sao lưu/khôi phục; xuất PDF; đồng bộ Fire
 - [Git] docs/phan-tich/khao-sat-google-form.md trên feature/phan-tich-ky đã hủy: gỡ hoặc ghi "ĐÃ HỦY" ở lần commit sau.
 - [Bước 3] Mục "Mang sang" và các nhãn "chờ số liệu", "CÓ THỂ ĐỔI" theo mã câu Google Form: thay bằng nguồn thứ cấp hoặc giữ là giả định của case.
 - [Rủi ro] Chưa chắc thầy Thận chấp nhận dữ liệu thứ cấp thay khảo sát tại một cơ sở: hỏi chung với câu hỏi về case giả định.
+- [Đã xong 01/01/2027] Đánh dấu hủy khao-sat-google-form.md trong repo (commit 5b33902).
+- [Lúc gộp Word] ho-so-case-va-mo-ta-bai-toan.md dòng 5: câu "Nhóm sẽ đối chiếu và điều chỉnh theo kết quả khảo sát chủ trọ và sinh viên ở trọ" không còn đúng; ANALYST viết câu thay thế nói về dữ liệu thứ cấp.
+- [Chờ Kỳ] README: phân công ai phụ trách phần dữ liệu thứ cấp.
