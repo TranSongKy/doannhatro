@@ -1,3 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">NhaTroDoAn</string>
+    <string name="app_name">Quản lý nhà trọ</string>
+
+    <!-- Vai trò, trạng thái tài khoản -->
+    <string name="vai_tro_admin">Admin</string>
+    <string name="vai_tro_chu_tro">Chủ trọ</string>
+    <string name="vai_tro_nguoi_thue">Người thuê</string>
+    <string name="trang_thai_hoat_dong">Đang hoạt động</string>
+    <string name="trang_thai_khoa">Đang bị khóa</string>
+
+    <!-- Lỗi dùng chung -->
+    <string name="loi_khong_co_quyen">Bạn không có quyền làm việc này.</string>
+    <string name="loi_he_thong">Có lỗi khi đọc hoặc ghi dữ liệu. Hãy thử lại.</string>
+
+    <!-- Lỗi tài khoản, mật khẩu -->
+    <string name="loi_thieu_ten_dang_nhap">Hãy nhập tên đăng nhập.</string>
+    <string name="loi_thieu_mat_khau">Hãy nhập mật khẩu.</string>
+    <string name="loi_mat_khau_ngan">Mật khẩu phải có ít nhất 6 ký tự.</string>
+    <string name="loi_sai_dang_nhap">Sai tên đăng nhập hoặc mật khẩu.</string>
+    <string name="loi_tai_khoan_bi_khoa">Tài khoản đang bị khóa. Hãy liên hệ Admin.</string>
+    <string name="loi_da_co_tai_khoan">Ứng dụng đã có tài khoản. Hãy đăng nhập.</string>
+    <string name="loi_sai_mat_khau_hien_tai">Mật khẩu hiện tại không đúng.</string>
+    <string name="loi_mat_khau_moi_trung_cu">Mật khẩu mới phải khác mật khẩu hiện tại.</string>
+    <string name="loi_trung_ten_dang_nhap">Tên đăng nhập này đã có người dùng.</string>
+    <string name="loi_thieu_vai_tro">Hãy chọn vai trò.</string>
+    <string name="loi_chua_co_nguoi_thue">Chưa có người thuê để gắn tài khoản.</string>
+    <string name="loi_vai_tro_khong_gan_nguoi_thue">Chỉ tài khoản Người thuê mới gắn với người thuê.</string>
+    <string name="loi_nguoi_thue_da_co_tai_khoan">Người thuê này đã có tài khoản.</string>
+    <string name="loi_da_gan_nguoi_thue">Tài khoản đã gắn với người thuê nên không đổi vai trò được.</string>
+    <string name="loi_admin_cuoi_cung">Đây là Admin cuối cùng đang hoạt động nên không đổi vai trò được.</string>
+    <string name="loi_khong_tim_thay_tai_khoan">Không tìm thấy tài khoản.</string>
 </resources>

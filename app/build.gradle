@@ -30,6 +30,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    testOptions {
+        // JUnit chạy trên máy tính, class của Android chỉ là vỏ rỗng. Dòng này cho vỏ trả
+        // giá trị mặc định thay vì ném lỗi, nhờ đó tạo được DatabaseHelper giả.
+        unitTests.returnDefaultValues = true
+    }
 }
 
 dependencies {
