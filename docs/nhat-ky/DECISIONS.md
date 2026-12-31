@@ -37,3 +37,10 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 - Tag: v0.1-phan-tich, v0.2-uml, v0.5-module-phong, v1.0-nop-do-an.
 - Review checklist thêm mục H (Git).
 - Commit mang tên tài khoản TranSongKy, không thêm dòng Co-Authored-By hay ghi tên Claude (Kỳ, 01/01/2027). Claude commit và push thẳng lên develop/feature; merge main, tag, xóa nhánh vẫn phải hỏi Kỳ. Hai thành viên kia không commit.
+- Bước 2: lỗi Minor của Google Form sửa luôn, không gom vào BACKLOG, vì form phát đi rồi thì sửa sẽ hỏng số liệu.
+- Thay thẻ BUILD & TEST RUNNER (Kỳ, 01/01/2027; bản đầy đủ: tin nhắn "CẬP NHẬT HỆ THỐNG AGENT" trong chat dự án). Trước đó chưa có thẻ nào như vậy nên đây là thẻ đầu tiên.
+- Vòng lặp, bước code: không nhờ Kỳ chạy trong Android Studio nữa; giao BUILD & TEST RUNNER chạy trên laptop của Kỳ, Reviewer review dựa trên BÁO CÁO CHẠY THỬ. Kỳ chỉ chạy thử lần cuối trước khi nộp. Lý do: Kỳ không phải tự chạy từng module, mà bằng chứng vẫn là output thật.
+- Runner chỉ chạy trong bản test riêng (git worktree NhaTroDoAn-test), không sửa project gốc, không chạy trên điện thoại thật, không commit/push.
+- Chưa chạy test thật cho tới khi Kỳ trả lời "ok".
+- 01/01/2027: Kỳ duyệt hết Bước 2 GĐ0 (Google Form, bản "BẢN CUỐI (sửa lần 2)"): 29 câu, mỗi người trả lời 15 câu; mục tiêu từ 30 phản hồi, ít nhất 5 chủ trọ. Không sửa câu hỏi sau khi đã phát form.
+- 01/01/2027: Kỳ đồng ý nối NhaTroDoAn trên laptop với repo GitHub: sao lưu, nối, commit và push khung project lên feature/khung-project-ky.

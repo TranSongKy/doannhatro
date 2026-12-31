@@ -42,3 +42,5 @@ Chưa có.
 
 ## Mở rộng (chỉ khi MVP xong)
 Notification nhắc lịch; sao lưu/khôi phục; xuất PDF; đồng bộ Firebase.
+- [Trước khi code] Project NhaTroDoAn dùng file Gradle .kts (cú pháp Kotlin), code app vẫn là Java. Chưa rõ thầy Vĩnh có tính là "dùng Kotlin" không: Kỳ chọn đổi sang Groovy khi project còn trống, hoặc hỏi thầy.
+- [Trước khi chạy TEST RUNNER] repo_check 01/01/2027: NhaTroDoAn chưa phải git repo, chưa nối GitHub; có gradlew.bat; .gitignore mặc định thiếu *.apk, *.jks, *.keystore. Phải nối repo và có commit đầu tiên chứa khung project thì mới tạo được worktree NhaTroDoAn-test.
