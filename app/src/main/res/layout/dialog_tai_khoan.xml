@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/cach_lon"
+        android:paddingBottom="@dimen/cach_vua">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/ten_dang_nhap">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtTen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMatKhau"
+            style="@style/Widget.NhaTro.TextInputLayout.MatKhau"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/mat_khau"
+            app:helperText="@string/mat_khau_toi_thieu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtMatKhau"
+                style="@style/Widget.NhaTro.EditText.MatKhau"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone|flagNoExtractUi" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/tvNhanVaiTro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:text="@string/vai_tro"
+            android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+        <RadioGroup
+            android:id="@+id/rgVaiTro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbChuTro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/vung_cham"
+                android:text="@string/vai_tro_chu_tro"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbNguoiThue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/vung_cham"
+                android:text="@string/vai_tro_nguoi_thue"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/vung_cham"
+                android:text="@string/vai_tro_admin"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvLuuY"
+            style="@style/Widget.NhaTro.LoiNhac"
+            android:text="@string/sua_vai_tro_minh_luu_y"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvLoi"
+            style="@style/Widget.NhaTro.Loi" />
+    </LinearLayout>
+</ScrollView>

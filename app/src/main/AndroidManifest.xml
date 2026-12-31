@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -11,8 +10,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.NhaTroDoAn">
+
+        <!-- Màn hình duy nhất ứng dụng khác mở được. adjustResize để bàn phím không che ô nhập. -->
         <activity
-            android:name=".MainActivity"
+            android:name=".activities.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -21,6 +22,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- exported="false": ứng dụng khác không mở thẳng được các màn hình sau đăng nhập. -->
+        <activity
+            android:name=".activities.ChuTroMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.NguoiThueMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.AdminMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.TaiKhoanActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
