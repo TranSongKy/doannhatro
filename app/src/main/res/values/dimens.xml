@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Khoảng cách theo bội số của 4dp -->
+    <dimen name="cach_nho">4dp</dimen>
+    <dimen name="cach_vua">8dp</dimen>
+    <dimen name="cach_thuong">16dp</dimen>
+    <dimen name="cach_lon">24dp</dimen>
+
+    <!-- Vùng chạm tối thiểu 48dp (NFR09) -->
+    <dimen name="vung_cham">48dp</dimen>
+    <dimen name="cao_dong_danh_sach">72dp</dimen>
+    <dimen name="bo_goc">12dp</dimen>
+    <!-- Màn hình rộng thì nội dung không kéo giãn hết bề ngang -->
+    <dimen name="be_rong_toi_da">560dp</dimen>
+    <!-- Chừa chỗ dưới danh sách để nút nổi không che dòng cuối -->
+    <dimen name="cho_nut_noi">96dp</dimen>
+
+    <!-- Chữ dùng sp để phóng theo cỡ chữ của máy (NFR10) -->
+    <dimen name="chu_nut">16sp</dimen>
+    <dimen name="chu_loi">14sp</dimen>
+</resources>

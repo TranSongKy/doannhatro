@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Chữ trên nút 16sp, lớn hơn mức 14sp mặc định, cho người lớn tuổi dễ đọc -->
+    <style name="TextAppearance.NhaTro.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">@dimen/chu_nut</item>
+    </style>
+
+    <style name="TextAppearance.NhaTro.Loi" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">@dimen/chu_loi</item>
+    </style>
+
+    <!-- Nút chính, mỗi màn hình chỉ nên có một -->
+    <style name="Widget.NhaTro.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/vung_cham</item>
+    </style>
+
+    <!-- Nút phụ -->
+    <style name="Widget.NhaTro.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/vung_cham</item>
+    </style>
+
+    <!-- Nút ít quan trọng -->
+    <style name="Widget.NhaTro.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/vung_cham</item>
+    </style>
+
+    <style name="Widget.NhaTro.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="errorTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
+        <item name="helperTextTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
+    </style>
+
+    <!-- Ô mật khẩu: có nút con mắt để xem lại chữ vừa gõ -->
+    <style name="Widget.NhaTro.TextInputLayout.MatKhau">
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconContentDescription">@string/hien_an_mat_khau</item>
+    </style>
+
+    <!--
+        Ô gõ mật khẩu. saveEnabled = false: xoay màn hình không lưu mật khẩu ra ngoài.
+        importantForAutofill = no: máy dùng chung nhiều người, không để điện thoại nhớ hộ mật khẩu.
+    -->
+    <style name="Widget.NhaTro.EditText.MatKhau" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:inputType">textPassword</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="android:importantForAutofill" tools:targetApi="26">no</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Widget.NhaTro.Card" parent="Widget.Material3.CardView.Filled" />
+
+    <style name="Widget.NhaTro.Toolbar" parent="Widget.Material3.Toolbar.Surface" />
+
+    <!-- Dòng báo lỗi chung của form. liveRegion: TalkBack tự đọc khi lỗi hiện ra -->
+    <style name="Widget.NhaTro.Loi" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/cach_thuong</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <!-- Khung lời nhắc quan trọng -->
+    <style name="Widget.NhaTro.LoiNhac" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/cach_thuong</item>
+        <item name="android:padding">@dimen/cach_thuong</item>
+        <item name="android:background">@drawable/bg_loi_nhac</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnTertiaryContainer</item>
+    </style>
+</resources>

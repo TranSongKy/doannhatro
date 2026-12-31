@@ -30,4 +30,47 @@
     <string name="loi_da_gan_nguoi_thue">Tài khoản đã gắn với người thuê nên không đổi vai trò được.</string>
     <string name="loi_admin_cuoi_cung">Đây là Admin cuối cùng đang hoạt động nên không đổi vai trò được.</string>
     <string name="loi_khong_tim_thay_tai_khoan">Không tìm thấy tài khoản.</string>
+
+    <!-- Nút, nhãn dùng chung -->
+    <string name="huy">Hủy</string>
+    <string name="luu">Lưu</string>
+    <string name="quay_lai">Quay lại</string>
+    <string name="hien_an_mat_khau">Hiện hoặc ẩn mật khẩu</string>
+    <string name="ten_dang_nhap">Tên đăng nhập</string>
+    <string name="mat_khau">Mật khẩu</string>
+    <string name="mat_khau_toi_thieu">Ít nhất 6 ký tự</string>
+    <string name="vai_tro">Vai trò</string>
+
+    <!-- MH01 Đăng nhập, tạo Admin lần đầu -->
+    <string name="dang_nhap">Đăng nhập</string>
+    <string name="tao_admin_tieu_de">Tạo tài khoản Admin đầu tiên</string>
+    <string name="tao_admin_luu_y">Hãy nhớ kỹ mật khẩu này. Admin quên mật khẩu thì không lấy lại được.</string>
+    <string name="tao_admin_nut">Tạo tài khoản Admin</string>
+    <string name="tao_admin_xong">Đã tạo tài khoản Admin. Hãy đăng nhập.</string>
+    <string name="nhap_lai_mat_khau">Nhập lại mật khẩu</string>
+    <string name="loi_nhap_lai_khong_khop">Hai lần nhập mật khẩu không giống nhau.</string>
+
+    <!-- Hộp đổi mật khẩu -->
+    <string name="doi_mat_khau">Đổi mật khẩu</string>
+    <string name="doi_mat_khau_bat_buoc">Mật khẩu hiện tại là mật khẩu tạm. Đổi xong mới dùng tiếp được. Bấm Hủy là đăng xuất.</string>
+    <string name="mat_khau_hien_tai">Mật khẩu hiện tại</string>
+    <string name="mat_khau_moi">Mật khẩu mới</string>
+    <string name="nhap_lai_mat_khau_moi">Nhập lại mật khẩu mới</string>
+    <string name="doi_mat_khau_xong">Đã đổi mật khẩu.</string>
+
+    <!-- Trang chính của ba vai trò -->
+    <string name="trang_chinh">Trang chính</string>
+    <string name="vai_tro_cua_ban">Vai trò: %1$s</string>
+    <string name="dang_xuat">Đăng xuất</string>
+
+    <!-- MH15 Tài khoản -->
+    <string name="tai_khoan">Tài khoản</string>
+    <string name="tai_khoan_cua_ban">%1$s (bạn)</string>
+    <string name="vai_tro_va_trang_thai">%1$s, %2$s</string>
+    <string name="tao_tai_khoan">Tạo tài khoản</string>
+    <string name="sua_vai_tro">Sửa vai trò</string>
+    <string name="sua_vai_tro_cua">Sửa vai trò của %1$s</string>
+    <string name="sua_vai_tro_minh_luu_y">Đây là tài khoản của bạn. Đổi vai trò xong, bạn sẽ bị đăng xuất ngay.</string>
+    <string name="tao_tai_khoan_xong">Đã tạo tài khoản.</string>
+    <string name="sua_vai_tro_xong">Đã đổi vai trò.</string>
 </resources>
