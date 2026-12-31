@@ -1,7 +1,7 @@
 # SOURCES – Nghiên cứu dữ liệu thứ cấp (Giai đoạn 0, bước 2)
 
 > **Đây là dữ liệu thứ cấp. Nhóm không tự khảo sát.** Mọi số liệu lấy từ nguồn đã công bố, ngày truy cập 01/01/2027.
-> Trạng thái: **đã sửa theo review lần 1 (N2-01 đến N2-07), chờ REVIEWER xác nhận**.
+> Trạng thái: **mục 1–8 đã qua Reviewer (0 Blocker, 0 Major); N2-08 đến N2-15 đã sửa. Coordinator tự duyệt 01/01/2027 theo ủy quyền, chờ Kỳ xem lại**.
 > Mã nguồn S01–S39 dùng chung cho mọi tài liệu, không đánh số lại. Thêm nguồn mới thì đánh tiếp từ S40.
 
 **Quy ước**
@@ -19,7 +19,7 @@
 4. **Nợ tiền phòng và thỏa thuận miệng có bằng chứng; tính nhầm tiền và quên hạn hợp đồng thì chưa.** 39,8% công nhân được khảo sát chỉ thỏa thuận thuê bằng miệng (2024, bài không nêu cỡ mẫu riêng của nhóm công nhân) [S18].
 5. **Thị trường đã có nhiều app, kể cả app miễn phí.** Không được viết "chưa có app nào". Điểm khác của nhóm là tổ hợp: chạy trên máy, không cần tài khoản, không phí, gọn cho một chủ khoảng 20 phòng.
 
-**[TỰ QUYẾT, Kỳ xem lại được]** Giữ giá điện 2.400đ/kWh của case làm số minh họa. Mức này **có thể vượt** mức được thu, nên phải kèm câu ghi chú ở mục 3.2.b.
+6. **Không có mức trần đồng/kWh cố định cho người thuê trọ.** Luật chặn tổng tiền chủ trọ thu theo hóa đơn điện lực [S28]. Giá 2.400đ cũ đã thay bằng mục 8. Giá mặc định của case là **2.091đ/kWh, đã gồm VAT 10%**, chủ trọ chỉnh được, xem **mục 8**. [TỰ DUYỆT theo ủy quyền của Kỳ, Kỳ xem lại được]
 
 ---
 
@@ -95,7 +95,7 @@
 | 40 người/18 phòng = 2,2 người/phòng | 2,2 người/phòng [S05] | Khớp |
 | Giá 1,8–2,5 triệu | 2–2,5 triệu ở phường Phú Hòa, đầu 2024 [S10] | Hợp lý, một nguồn |
 | Nước 15.000đ/m³ | 20.000–25.000đ/m³ ở vài nhà trọ TP.HCM, 2025 [S20] | Thấp hơn vài trường hợp đó, vẫn dùng được |
-| Điện 2.400đ/kWh | Bình quân tính ra 2.053–2.518đ tùy trường hợp, xem 3.2.b | **Số minh họa, có thể vượt mức được thu** |
+| Điện 2.091đ/kWh, gồm VAT 10% (thay 2.400đ) | Giá bậc 1 là 1.901đ chưa VAT [S02][S49] | Không vượt hóa đơn điện lực theo điều kiện ở mục 8.3 |
 
 ### 3.2. Chủ trọ và người thuê gặp khó gì?
 
@@ -111,29 +111,7 @@
 | KK6 | Không tổng hợp được số liệu | **Chưa có nguồn đáng tin** | – |
 | KK7 | Báo hỏng bị quên | **Chưa có nguồn đáng tin.** Các đối thủ có làm chức năng này (S29, S34, S35, S38), dùng làm lý do "đối thủ" | – |
 
-**b) Giá điện: 2.400đ/kWh của case có đúng luật không?**
-
-**Kết luận: có thể vượt mức được thu.** Luật giới hạn *tổng tiền điện thu* không vượt hóa đơn điện lực [S28], không cho sẵn một đơn giá cố định. Trong ba trường hợp dưới đây, 2.400đ chỉ không vượt khi chủ trọ không kê khai đủ người.
-
-| Trường hợp | Giá bình quân trước VAT | VAT 8% (đến 12/2026) | VAT 10% (từ 2027) | 2.400đ |
-|---|---|---|---|---|
-| Thuê dưới 12 tháng, không kê khai đủ người: toàn bộ tính bậc 2 [S01][S28] | 2.289đ | 2.472đ | 2.518đ | Không vượt |
-| Kê khai đủ 40 người = 10 định mức [S01][S28] | khoảng 2.055đ | khoảng 2.219đ | khoảng 2.260đ | **Vượt** |
-| Mỗi phòng là một hộ gia đình thuê = 18 định mức [S28, điểm b khoản 5 Điều 12] | 1.901đ | 2.053đ | 2.091đ | **Vượt** |
-
-- **Giả định của bảng:** cả 18 phòng đều dùng 92 kWh như ví dụ phòng B01, và không có điện dùng chung (hành lang, máy bơm, camera). Nhóm tự tính từ biểu giá S02, không phải số công bố.
-- Dòng 2: mỗi định mức dùng khoảng 165,6 kWh, gồm 100 kWh giá bậc 1 và 65,6 kWh giá bậc 2. Chỉ khi mỗi định mức dùng trên khoảng 238 kWh (VAT 8%) hoặc 225 kWh (VAT 10%) thì giá bình quân mới cao hơn 2.400đ.
-- Dòng 3: mỗi phòng dùng 92 kWh, dưới 100 kWh nên chỉ tính giá bậc 1.
-- **Không lấy dòng 1 để nói "2.400đ đúng luật"**, vì đó là trường hợp chủ trọ không kê khai đủ người.
-- VAT 10% cho điện từ 2027 là suy ra từ quy định chung [S25], chưa đọc được thông báo của EVN.
-- **Bậc 2 hay bậc 3?** Nhiều báo ghi bậc 3. Ở biểu giá 6 bậc cũ, mức 101–200 kWh là bậc 3; ở biểu 5 bậc hiện nay, mức đó là bậc 2. Bản gốc Thông tư 60 ghi bậc 2, từ 101 đến 200 kWh [S01]. Báo Văn Hóa ghép "bậc 3" cũ với giá bậc 3 mới nên ra 2.894đ [S27]. (Lý do nhầm là suy luận của nhóm.)
-- **Hiệu lực:** quy định cho nhóm không phải hộ gia đình (điểm c, dòng 1 và 2) áp dụng từ lần điều chỉnh giá bình quân kế tiếp [S28]. EVN đã điều chỉnh giá bình quân từ 01/11/2026 theo Quyết định 1305/QĐ-EVN [S39], nên có căn cứ để coi là đã áp dụng từ 01/11/2026. Quy định cho hộ gia đình (điểm b) có hiệu lực từ 02/12/2025.
-
-**Cách ghi trong hồ sơ case và báo cáo [TỰ QUYẾT, Kỳ xem lại được]:** giữ 2.400đ và kèm nguyên văn câu sau:
-
-> "Đơn giá điện 2.400đ/kWh là số giả định để minh họa cách tính, không phải mức giá được phép thu. Mức này có thể cao hơn giá bình quân trên hóa đơn điện lực nếu chủ trọ đã kê khai đủ người thuê. Khi dùng thật, chủ trọ phải cấu hình đơn giá sao cho tổng tiền điện thu không vượt hóa đơn của điện lực."
-
-Lý do giữ: không phải tính lại bộ ví dụ và T1–T15, và CN5 đã cho tự cấu hình giá nên không cần thêm chức năng. Phương án khác: hạ xuống khoảng 2.000đ, thấp hơn cả ba trường hợp, nhưng phải tính lại toàn bộ ví dụ.
+**b) Giá điện được thu bao nhiêu?** Xem **mục 8**. Kết luận cũ "giữ 2.400đ làm số minh họa" **ĐÃ HỦY, đã thay bằng mục 8**, theo quyết định của Kỳ ngày 01/01/2027.
 
 **c) Lưu ý khi viết báo cáo:** "3.500–5.000đ/kWh" là ghi nhận của phóng viên, không nêu cỡ mẫu. Viết "báo chí ghi nhận", không viết "khảo sát cho thấy".
 
@@ -190,7 +168,7 @@ Từ thực trạng trên, nhóm xây dựng một ứng dụng Android gọn nh
 
 **Một nguồn duy nhất:** S10, S11, S18, S26. S05 được nhiều báo đăng nhưng cùng gốc Sở Xây dựng. S13, S14, S15 là ba mẫu khác nhau của cùng một trường.
 
-**Suy luận của nhóm, không phải số công bố:** số phòng/chủ, người/phòng, toàn bộ bảng 2.400đ, lý do báo chí nhầm bậc 2 và bậc 3.
+**Suy luận của nhóm, không phải số công bố:** số phòng/chủ, người/phòng, toàn bộ bảng giá bình quân và giá 2.091đ ở mục 8, lý do báo chí nhầm bậc 2 và bậc 3.
 
 **Kết luận sẽ đổi nếu:** giá điện hoặc VAT thay đổi; Luật Nhà ở sửa đổi được thông qua; đối thủ đổi giá; Sở Xây dựng công bố số chính thức thay số ước tính.
 
@@ -249,7 +227,7 @@ Truy cập tất cả ngày 01/01/2027. URL đầy đủ ở mục 2 theo mã ng
 > Mục thêm sau review lần 2, REVIEWER đã kiểm (PASS_WITH_FIXES) và **đã sửa N2-08 đến N2-12**. Ngày kiểm tra tất cả trang: 01/01/2027.
 > Đây là dữ liệu thứ cấp: nhóm chỉ đọc trang giới thiệu, **chưa cài thử app nào**. "Chưa thấy" nghĩa là chưa thấy trên trang của 11 sản phẩm đã xem, không có nghĩa là chưa ai có.
 > App nhóm miễn phí hoàn toàn, nên phần thu phí dùng app của đối thủ (gói tháng, giới hạn phòng) bị loại khỏi phần học hỏi.
-> Mã tiếp theo: S49.
+> S49–S53 nằm ở mục 8. Mã tiếp theo: S54.
 
 ### 7.1. Nguồn thêm
 
@@ -296,17 +274,19 @@ Truy cập tất cả ngày 01/01/2027. URL đầy đủ ở mục 2 theo mã ng
   - Chênh lệch kWh = kWh trên hóa đơn điện lực − tổng kWh các phòng.
   - Đơn giá gợi ý = tiền hóa đơn điện lực ÷ **kWh trên hóa đơn điện lực**, làm tròn xuống đồng. Không chia cho kWh các phòng, vì như vậy người thuê gánh cả điện dùng chung.
   - Đơn giá gợi ý chỉ để **tham khảo cho kỳ sau, kỳ sau vẫn phải kiểm lại**, vì giá bình quân đổi theo lượng dùng.
-- **Ví dụ minh họa (số giả định; 10 định mức, VAT 8%):** 18 phòng × 92 kWh = 1.656 kWh, thu 2.400đ/kWh được 3.974.400đ.
+- **Ví dụ minh họa (số giả định; 10 định mức, VAT 10%, đơn giá 2.091đ):** 18 phòng × 92 kWh = 1.656 kWh, thu được 3.462.696đ.
 
   | | Không có điện chung | Có 122 kWh ngoài các phòng |
   |---|---|---|
-  | Hóa đơn điện lực | 1.656 kWh, 3.674.791đ | 1.778 kWh, 3.976.389đ |
-  | So tiền | **Vượt** 299.609đ | **Không vượt**, thấp hơn 1.989đ |
+  | Hóa đơn điện lực | 1.656 kWh, 3.742.842đ | 1.778 kWh, 4.050.026đ |
+  | So tiền | **Không vượt**, thấp hơn 280.146đ | **Không vượt**, thấp hơn 587.330đ |
   | Chênh kWh | 0 | 122 kWh |
-  | Đơn giá gợi ý | 2.219đ/kWh | 2.236đ/kWh |
+  | Đơn giá gợi ý | 2.260đ/kWh | 2.277đ/kWh |
 
-  Cột phải cho thấy vì sao phải hiện kWh chênh: tổng tiền không vượt, nhưng giá 2.400đ đang cao hơn giá bình quân 2.236đ vì người thuê gánh cả 122 kWh đó.
-- **Giải quyết:** KK1; quy định thu không vượt hóa đơn [S28], mức phạt 20–30 triệu [S04]. Xử lý luôn chỗ hở của giá 2.400đ trong case.
+  Ca "vượt" (giả định chủ trọ nhập sai đơn giá thành 2.500đ, không có điện chung): thu 4.140.000đ, **vượt 397.158đ**.
+
+  Vì sao phải hiện kWh chênh: ở cột phải, nếu đặt giá 2.300đ thì tổng thu 3.808.800đ vẫn không vượt, nhưng 2.300đ cao hơn giá bình quân 2.277đ, tức người thuê đang gánh một phần điện ngoài phòng.
+- **Giải quyết:** KK1; quy định thu không vượt hóa đơn [S28], mức phạt 20–30 triệu [S04].
 - **Hơn đối thủ ở đâu:** Hi Nhà Trọ đã so tiền thu với tiền trả, nhưng trình bày là lãi/lỗ; trang không nhắc quy định hay đơn giá gợi ý [S42]. Có công cụ web đã kết luận được "thu vượt" và tách kWh chưa gán cho phòng nào, nhưng phải nhập tay từng lần [S46]. **Chưa thấy ở các app đã xem** việc gộp sẵn số liệu các phòng, kết luận vượt hay không và gợi ý đơn giá.
 - **Công sức:** vừa. **CSDL:** thêm 1 bảng `HoaDonDienLuc` (thang, nam, soTien, **tongKwh**, ghiChu; mỗi kỳ một dòng). Cần cột loại khoản ở `ChiTietHoaDon` để cộng đúng dòng tiền điện; cột này có **ngay từ thiết kế lõi**, xem 7.5.
 - **Giới hạn phải ghi rõ:** ngày chốt của điện lực có thể lệch ngày 1; kỳ có phòng chưa chốt số thì không kết luận; app chỉ so số liệu, không thay tư vấn pháp lý. App không tự sửa hóa đơn đã lưu (giữ C-1b), việc trả lại tiền thu thừa làm ngoài app. S28 không nói về điện dùng chung: có được chia phần này cho người thuê không thì **CHƯA XÁC MINH**, nên app chỉ hiện số, không khẳng định là hợp lệ.
@@ -315,7 +295,7 @@ Truy cập tất cả ngày 01/01/2027. URL đầy đủ ở mục 2 theo mã ng
 #### CT2. Hóa đơn tự giải thích: vì sao khác tháng trước
 
 - **Làm gì:** dưới mỗi hóa đơn và trong tin gửi Zalo có thêm vài dòng so với kỳ trước của cùng hợp đồng.
-- **Ví dụ minh họa (dữ liệu mẫu):** "Điện: 92 kWh, tháng trước 80 kWh, tăng 12 kWh nên thêm 28.800đ. Nước: không đổi. Tổng tăng 28.800đ." Nếu đổi đơn giá thì ghi thêm giá cũ và giá mới.
+- **Ví dụ minh họa (dữ liệu mẫu):** "Điện: 92 kWh, tháng trước 80 kWh, tăng 12 kWh nên thêm 25.092đ. Nước: không đổi. Tổng tăng 25.092đ." Nếu đổi đơn giá thì ghi thêm giá cũ và giá mới.
 - **Giải quyết:** KK1 (tranh cãi về tiền); giá cả, có tính điện nước, là yếu tố tác động mạnh nhất tới quyết định thuê của sinh viên [S16].
 - **Hơn đối thủ ở đâu:** MONA House, Dormly đã ghi chỉ số hoặc công thức từng dòng [S34][S44]; hai app này cũng báo lượng dùng bất thường **cho chủ trọ** [S40][S44]. **Chưa thấy ở các app đã xem** phần so sánh với tháng trước viết sẵn **cho người thuê**.
 - **Công sức:** nhỏ. **CSDL:** không thêm bảng. Dùng cột loại khoản (điện, nước, phòng…) của `ChiTietHoaDon` để ghép đúng dòng giữa hai kỳ; cột này có ngay từ thiết kế lõi, xem 7.5.
@@ -354,8 +334,8 @@ Chỉ học ý tưởng nghiệp vụ. Không chép giao diện, câu chữ, hì
 ### 7.5. Nếu chọn thì phải sửa ở đâu
 
 - **SRS:** thêm FR cho từng cải tiến, nguồn ghi "đối thủ [mã]" và nguồn pháp lý nếu có.
-- **CSDL, ERD, class diagram:** đưa cột loại khoản vào `ChiTietHoaDon` **ngay từ thiết kế lõi**, vì CT1 và CT2 đều cần. CT1 thêm bảng `HoaDonDienLuc` có cột `tongKwh` (từ 11 thành 12 bảng).
-- **Use case, mockup:** CT1 thêm một use case và một màn hình (kiểm tra tổng số màn còn trong 12–15); CT2, CT3 nằm trong màn đã có.
+- **CSDL, ERD, class diagram:** đưa cột loại khoản vào `ChiTietHoaDon` **ngay từ thiết kế lõi**, vì CT1 và CT2 đều cần. CT1 thêm bảng `HoaDonDienLuc` có cột `tongKwh` (từ 13 thành 14 bảng).
+- **Use case, mockup:** CT1 thêm một use case và một màn hình (kiểm tra tổng số màn không quá 16); CT2, CT3 nằm trong màn đã có.
 
 ### 7.6. Chưa chắc
 
@@ -374,3 +354,130 @@ Chỉ học ý tưởng nghiệp vụ. Không chép giao diện, câu chữ, hì
 - [S46] CalculatorLib. *Tính tiền điện nhà trọ*.
 - [S47] VLMT. *Nhà trọ số*, trang chủ.
 - [S48] VinCDP. *Quản Lý Nhà Trọ – Chủ Trọ Số*. Google Play.
+
+---
+
+## 8. Giá điện cho case: có mức trần không, dùng số nào
+
+> Kiểm tra ngày 01/01/2027, thay kết luận 2.400đ cũ. REVIEWER đã kiểm (PASS_WITH_FIXES), đã sửa N2-13, N2-14. Giá 2.091đ ở 8.3: **[TỰ DUYỆT 01/01/2027, Kỳ xem lại được]**, Orchestrator chọn theo ủy quyền của Kỳ.
+>
+> **2.091đ là giá trị mặc định, chủ trọ cấu hình được. Luật không đặt mức trần theo kWh mà chặn tổng tiền điện thu theo hóa đơn điện lực.**
+
+### 8.1. Văn bản đã đối chiếu
+
+| Mã | Văn bản | Điều khoản dùng | Hiệu lực tại 01/2027 | Link đã đọc |
+|---|---|---|---|---|
+| S01, S28 | Thông tư 60/2025/TT-BCT, 02/12/2025 | Khoản 5 Điều 12; Điều 21 | Còn. Riêng điểm c khoản 5 Điều 12 áp dụng từ lần điều chỉnh giá bình quân kế tiếp, tức 01/11/2026 (nhóm suy ra từ Điều 21 và S49) | [Bản quét của Chính phủ](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/60-bct.pdf), [bản chữ](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html) |
+| **S49** | Quyết định 2892/QĐ-BCT, 31/10/2026 | Điều 1 và Phụ lục: biểu giá, chưa VAT. Điều 2: giá bình quân 2.159,9037đ/kWh, chưa VAT. Điều 3: áp dụng từ 01/11/2026 | Còn | [Bản chữ đăng lại](https://dulieuphapluat.vn/van-ban/thuong-mai-van-ban/quyet-dinh-2892qd-bct-nam-2026-quy-dinh-ve-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh-2689552.html); giá từng bậc khớp bảng của EVN [S02] |
+| S39 | Quyết định 1305/QĐ-EVN, 30/10/2026 | Giảm giá bình quân 2% | Còn | Chỉ đọc qua VietnamPlus; S49 có dẫn quyết định này và cùng con số 2.159,9037đ |
+| **S50** | Luật Thuế GTGT 48/2024/QH15, bản hợp nhất 02/2026 | Khoản 3 Điều 9: thuế 10% cho hàng hóa không thuộc nhóm 0% và 5%. Điện không có trong hai nhóm đó, cũng không thuộc Điều 5 (không chịu thuế) | Còn | [Bản hợp nhất](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/12-vbhn-vpqh.pdf) |
+| **S51** | Nghị quyết 204/2025/QH15, 17/6/2025 | Giảm 10% xuống 8%, từ 01/7/2025 đến hết 31/12/2026 | **Hết từ 01/01/2027**, về lại 10% | [Cổng Chính phủ](https://xaydungchinhsach.chinhphu.vn/tu-1-1-2027-ket-thuc-chinh-sach-giam-2-thue-gia-tri-gia-tang-119261228121252129.htm); chú thích trong S50 cũng ghi thời hạn này |
+| **S52** | Dự thảo sửa Thông tư 60, bản 18/11/2026 | Trang tóm tắt nêu sửa Điều 2, 7, 11 và Phụ lục (trung tâm dữ liệu, sạc xe điện). Không thấy sửa Điều 12 | **Chưa ban hành** tính đến 10/12/2026 | [LuatVietnam](https://luatvietnam.vn/dien-luc/du-thao-thong-tu-sua-doi-thong-tu-60-2025-tt-bct-ve-gia-ban-dien-cua-bo-cong-thuong-457513-d10.html), [Tạp chí Công Thương](https://tapchicongthuong.vn/bo-cong-thuong-hoan-thien-du-thao-quy-dinh-ve-thuc-hien-gia-ban-dien-573044.htm) |
+| **S53** | Nghị định 181/2025/NĐ-CP | Khoản 2 Điều 16: thời điểm tính thuế khi bán điện là lúc đối soát xong số điện, chậm nhất ngày 7 của tháng sau tháng cung cấp điện, hoặc 7 ngày sau khi kết thúc kỳ quy ước | Còn (chưa thấy bản thay thế) | **Chỉ đọc qua bài tóm tắt**, chưa đọc văn bản gốc: [Thư viện Pháp luật, 08/07/2025](https://thuvienphapluat.vn/ma-so-thue/bai-viet/thoi-diem-xac-dinh-thue-gia-tri-gia-tang-doi-voi-hoat-dong-ban-dien-la-khi-nao-376261-207292.html) |
+
+Mã nguồn tiếp theo: S54.
+
+### 8.2. Có "mức trần" theo đồng/kWh không?
+
+**Không.** Khoản 5 Điều 12 không ghi con số đồng/kWh nào cho người thuê. Quy định là: khi người thuê không ký hợp đồng trực tiếp với bên bán điện, **tổng tiền điện chủ trọ thu không được vượt tiền điện trên hóa đơn hằng tháng** [S28]. Mức thu tối đa tính theo kWh vì vậy thay đổi từng tháng, theo hóa đơn.
+
+**Điện lực tính cho chủ trọ theo bậc nào:**
+
+| Trường hợp | Cách áp bậc | Giá chưa VAT | Giá gồm VAT 10% |
+|---|---|---|---|
+| Hộ gia đình thuê (điểm b) | Mỗi hộ 1 định mức, tính bậc thang bình thường | Từ 1.901đ (bậc 1) đến 3.844đ (bậc 5) | 2.091,1đ đến 4.228,4đ |
+| Sinh viên, người lao động thuê, kê khai đủ người (điểm c) | 4 người = 1 định mức; 1, 2, 3 người = 1/4, 1/2, 3/4. Tính bậc thang theo tổng định mức | Như trên | Như trên |
+| Sinh viên, người lao động thuê dưới 12 tháng, chủ trọ không kê khai đủ người (điểm c) | Toàn bộ sản lượng tính bậc 2 (101–200 kWh) | 2.289đ | 2.517,9đ |
+
+Với hợp đồng từ 12 tháng trở lên, điểm c còn yêu cầu người thuê đăng ký tạm trú hoặc thường trú. Báo ghi "bậc 3, 2.894đ" là không khớp bản gốc [S27].
+
+**Giá bình quân trên hóa đơn của case (nhóm tự tính):** giả định 18 phòng × 92 kWh = 1.656 kWh, không có điện dùng chung.
+
+| Trường hợp | VAT 8% (đến 31/12/2026) | VAT 10% (từ 01/01/2027) |
+|---|---|---|
+| 40 người, kê khai đủ = 10 định mức | 3.674.791đ, bình quân 2.219đ | 3.742.842đ, bình quân 2.260đ |
+| 18 hộ gia đình = 18 định mức | 3.399.900đ, bình quân 2.053đ | 3.462.862đ, bình quân 2.091đ |
+| Không kê khai đủ, toàn bộ bậc 2 | 4.093.831đ, bình quân 2.472đ | 4.169.642đ, bình quân 2.518đ |
+
+Không lấy dòng cuối làm căn cứ đặt giá, vì đó là trường hợp chủ trọ không kê khai đủ người.
+
+### 8.3. Giá mặc định: 2.091đ/kWh, đã gồm VAT 10%
+
+- **Cách tính:** 1.901đ (giá bậc 1) × 1,10 = 2.091,1đ, **làm tròn xuống** đồng thành 2.091đ. Làm tròn lên 2.092đ thì có thể vượt.
+- **Vì sao không vượt:** bậc 1 là bậc rẻ nhất, nên giá bình quân trên hóa đơn điện sinh hoạt không bao giờ thấp hơn giá bậc 1. Thu mọi kWh theo giá bậc 1 thì tổng tiền không thể vượt hóa đơn, dù nhà trọ được tính bao nhiêu định mức và dùng nhiều hay ít. Đây là số nguyên cao nhất có tính chất đó.
+- **Đã thử:** 1 đến 40 định mức, từ 10 đến gần 6.000 kWh, VAT 10%: 2.091đ không vượt lần nào.
+- **Điều kiện:** (1) điện lực áp giá sinh hoạt; (2) tổng kWh các phòng không lớn hơn kWh trên hóa đơn, cùng kỳ chốt số; (3) hóa đơn tính VAT 10%; (4) không thu thêm khoản điện nào khác.
+- **Cách gọi đúng:** "mức an toàn do nhóm tính từ giá bậc 1". **Không viết "mức trần theo quy định"**, vì quy định không có con số đó.
+- **Đánh đổi:** chủ trọ có thể thu thấp hơn hóa đơn. Trong case kê khai đủ 40 người, thu 3.462.696đ, thấp hơn hóa đơn 280.146đ mỗi tháng. Không chọn 2.260đ vì số đó chỉ đúng khi dùng đúng 1.656 kWh; tháng dùng ít hơn sẽ vượt.
+- **Trong app:** là giá trị cấu hình ở bảng giá dịch vụ, chủ trọ nhập giá đã gồm VAT. Không thêm ô VAT.
+
+**Kỳ 12/2026 của B01 dùng VAT 10%, đây là giả định của case.** Thuế tính tại lúc đối soát xong số điện [S53]; case chốt số ngày 1/1/2027 nên hợp với 10%. Nếu điện lực đối soát xong trong tháng 12 thì có thể vẫn là 8%.
+
+**Nếu là 8%:** mức an toàn trong mọi trường hợp là 2.053đ (1.901 × 1,08), không phải 2.091đ. Với case kê khai đủ 40 người và dùng 1.656 kWh, 2.091đ vẫn không vượt (3.462.696đ so với 3.674.791đ). Nếu tính là 18 hộ thì vượt 62.796đ. Vì vậy hồ sơ case phải ghi: **"chủ trọ đã kê khai đủ 40 người, được tính 10 định mức"**. Với 10 định mức và VAT 8%, 2.091đ không vượt khi cả nhà trọ dùng từ 1.100 kWh.
+
+**Câu dùng cho hồ sơ case, SRS và báo cáo (thay câu 2.400đ cũ):**
+
+> "Đơn giá điện mặc định 2.091đ/kWh do nhóm tính từ giá điện sinh hoạt bậc 1 (1.901đ/kWh theo Quyết định 2892/QĐ-BCT) cộng thuế GTGT 10%, làm tròn xuống. Pháp luật không quy định giá tối đa theo kWh cho người thuê trọ, mà yêu cầu tổng tiền điện chủ trọ thu không vượt hóa đơn của điện lực (khoản 5 Điều 12 Thông tư 60/2025/TT-BCT). Trong hồ sơ giả định, chủ trọ đã kê khai đủ 40 người thuê, được tính 10 định mức, và hóa đơn điện lực kỳ 12/2026 tính thuế 10%. Chủ trọ phải chỉnh lại đơn giá khi giá điện hoặc thuế thay đổi."
+
+### 8.4. Số cũ và số mới
+
+Chỉ đơn giá điện đổi, từ 2.400đ thành 2.091đ. Chỉ số, tiền phòng, nước và dịch vụ giữ nguyên. Mã ca theo SRS.md mục 9.
+
+| Ca | Khoản | Số cũ | Số mới |
+|---|---|---|---|
+| B01, T1 | Điện 92 kWh | 220.800đ | **192.372đ** |
+| B01, T1 | Tổng hóa đơn | 2.720.800đ | **2.692.372đ** |
+| T7 | Điện 40 kWh | 96.000đ | **83.640đ** |
+| T7 | Hóa đơn 1/4 (nhận phòng 1.277.000đ không đổi) | 2.071.000đ | **2.058.640đ** |
+| T8 | Điện 20 kWh | 48.000đ | **41.820đ** |
+| T8 | Hóa đơn cuối (cần hoàn 929.000đ không đổi) | 208.000đ | **201.820đ** |
+| T13a | Hóa đơn 1/5 còn lại | 1.142.000đ | **1.129.640đ** |
+| T13a | Khách còn phải trả | 1.350.000đ | **1.331.460đ** |
+| T13b | Hóa đơn 1/5 còn lại trước khi giảm, đã trả 1.500.000đ | 571.000đ | **558.640đ** |
+| T13b | Cần hoàn | 358.000đ | **370.360đ** |
+| T13b | Hóa đơn cuối còn phải trả | 208.000đ | **201.820đ** |
+| S1 | Cấn trừ | 208.000đ | **201.820đ** |
+| S1 | Còn hoàn | 721.000đ | **727.180đ** |
+| S2 | Hóa đơn nhập sai (182 kWh) | 2.936.800đ | **2.880.562đ** |
+| S2 | Hóa đơn sửa đúng; chưa trả thì còn | 2.720.800đ | **2.692.372đ** |
+| S2 | Đã trả 2.000.000đ thì còn | 720.800đ | **692.372đ** |
+| S2 | Đã trả đủ thì cần hoàn; kỳ 1/2027 tính ít đi | 216.000đ | **188.190đ** |
+| M1 | 100 kWh gõ thiếu | 240.000đ | **209.100đ** |
+| M2 | Còn lại sau khi ghi lại 100.000đ | 108.000đ | **101.820đ** |
+
+- **Không đổi:** T2, T3, T4, T5, T6, T9, T10, T11, T12, T14, T15, S3, S4, S5, S6, M3, M4, M5. Các ca này không có số tiền điện, hoặc điện bằng 0đ.
+- **Kiểm chéo T13:** khách phải trả 258.640 + 871.000 + 201.820 = 1.331.460đ. T13a đúng số này. T13b: 1.500.000 + 201.820 − 370.360 = 1.331.460đ, cũng khớp.
+
+**Ca của CT1, CT2 (đang ở nhóm "làm thêm", chỉ cần sửa nếu Kỳ duyệt làm).** Dùng VAT 10%, 10 định mức:
+
+| Ca | Số cũ | Số mới |
+|---|---|---|
+| E1 | Thu 3.974.400đ, hóa đơn 3.674.791đ, vượt 299.609đ, gợi ý 2.219đ | Thu 3.462.696đ, hóa đơn 3.742.842đ, **không vượt**, thấp hơn 280.146đ, gợi ý 2.260đ |
+| E2 | Hóa đơn 3.976.389đ (1.778 kWh), thấp hơn 1.989đ, gợi ý 2.236đ | Hóa đơn 4.050.026đ, thấp hơn 587.330đ, gợi ý 2.277đ, chênh 122 kWh |
+| E3 | Tăng 12 kWh: 28.800đ | 25.092đ |
+
+E1 mới không còn thử nhánh "vượt". Nên thêm một ca dữ liệu mẫu nhập sai giá 2.500đ: thu 4.140.000đ, vượt 397.158đ.
+
+### 8.5. Chỗ khác còn ghi 2.400đ
+
+- SRS.md: câu ghi chú ở CN5, bảng mục 9, ví dụ định dạng tiền ở NFR08.
+- Hồ sơ case Bước 1: bảng đơn giá, ví dụ B01, bảng T.
+- DECISIONS.md: dòng "Giá điện 2.400đ/kWh" và dòng giữ 2.400đ. BACKLOG.md: việc đối chiếu giá điện.
+
+RESEARCHER không sửa các file này.
+
+### 8.6. Chưa chắc
+
+- **VAT của kỳ 12/2026:** đã có quy định chung về thời điểm tính thuế khi bán điện [S53], case dùng 10% theo giả định. Chưa thấy hướng dẫn của EVN cho đúng kỳ này; trước khi in báo cáo nên xem một hóa đơn điện thật của kỳ 12/2026.
+- **VAT 10% cho điện** là đọc từ Luật theo cách loại trừ. Chưa tìm được thông báo của EVN nêu đích danh tiền điện từ 01/01/2027.
+- **Bản quét Thông tư 60** đọc được phần bậc 2 và định mức; câu về tổng tiền thu lấy từ bản chữ S28. Bản đăng lại của Quyết định 2892 ghi "văn bản gốc đang được cập nhật". Trước khi in báo cáo nên mở hai file PDF gốc bằng mắt.
+- **Dự thảo sửa Thông tư 60:** không thấy tin ban hành sau 10/12/2026, chưa loại trừ hẳn.
+- **Điện dùng chung** (hành lang, máy bơm) có được chia cho người thuê không: chưa xác minh.
+
+### 8.7. Tài liệu tham khảo thêm (truy cập 01/01/2027)
+
+- [S49] Bộ Công Thương (2026). *Quyết định 2892/QĐ-BCT quy định về giá bán điện* (bản đăng lại, Dữ liệu pháp luật).
+- [S50] Quốc hội. *Luật Thuế giá trị gia tăng số 48/2024/QH15* (bản hợp nhất của Văn phòng Quốc hội, 02/2026).
+- [S51] Cổng Thông tin điện tử Chính phủ (2026). Bài về kết thúc giảm 2% thuế GTGT theo Nghị quyết 204/2025/QH15 từ 01/01/2027.
+- [S52] LuatVietnam (2026). *Dự thảo Thông tư sửa đổi Thông tư 60/2025/TT-BCT*; Tạp chí Công Thương (10/12/2026). *Bộ Công Thương hoàn thiện dự thảo quy định về thực hiện giá bán điện*.
+- [S53] Võ Minh Thư (2025). *Thời điểm xác định thuế giá trị gia tăng đối với hoạt động bán điện là khi nào?* Thư viện Pháp luật, 08/07/2025. (Bài tóm tắt Điều 16 Nghị định 181/2025/NĐ-CP.)
