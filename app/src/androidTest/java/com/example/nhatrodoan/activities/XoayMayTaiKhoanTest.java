@@ -8,14 +8,16 @@ import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withContentDescription;
+import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static com.example.nhatrodoan.activities.ManHinhHelper.closeAllScreens;
 import static com.example.nhatrodoan.activities.ManHinhHelper.getResumed;
 import static com.example.nhatrodoan.activities.ManHinhHelper.holdBackground;
 import static com.example.nhatrodoan.activities.ManHinhHelper.inDialog;
+import static com.example.nhatrodoan.activities.ManHinhHelper.resetRotation;
+import static com.example.nhatrodoan.activities.ManHinhHelper.rotateBackToPortrait;
 import static com.example.nhatrodoan.activities.ManHinhHelper.rotateToLandscape;
-import static com.example.nhatrodoan.activities.ManHinhHelper.rotateToPortrait;
 import static com.example.nhatrodoan.activities.ManHinhHelper.scrollClick;
 import static com.example.nhatrodoan.activities.ManHinhHelper.type;
 import static com.example.nhatrodoan.activities.ManHinhHelper.waitActivity;
@@ -29,9 +31,11 @@ import static org.junit.Assert.assertSame;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.os.SystemClock;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.matcher.ViewMatchers.Visibility;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.example.nhatrodoan.DuLieuMau;
@@ -74,7 +78,7 @@ public class XoayMayTaiKhoanTest {
         if (scenario != null) {
             scenario.close();
         }
-        rotateToPortrait();
+        resetRotation();
         mau.clearAll();
         SessionManager.getInstance().clear();
     }
@@ -98,9 +102,8 @@ public class XoayMayTaiKhoanTest {
         inDialog(R.id.edtTen).check(matches(withText("admin1")));
     }
 
-    /** Lệnh mở khóa của lần lưu trước không được chạy giữa lần lưu sau. */
     @Test
-    public void taoTaiKhoan_loiRoiLuuLaiNgay_vanKhoaXoay() {
+    public void taoTaiKhoan_loiRoiLuuLaiNgay_vanLuuDuoc() {
         openFormTaoTaiKhoan("admin1");
         inDialog(android.R.id.button1).perform(click());
         waitInDialog(R.string.loi_trung_ten_dang_nhap);
@@ -109,7 +112,7 @@ public class XoayMayTaiKhoanTest {
         CountDownLatch khoa = holdBackground();
         inDialog(android.R.id.button1).perform(click());
         rotateToLandscape();
-        assertSame("Đang ghi thì chưa được xoay", truoc, getResumed());
+        assertSame("Xoay máy không được dựng lại màn hình", truoc, getResumed());
         khoa.countDown();
         waitVisible(R.string.tao_tai_khoan_xong);
     }
@@ -180,8 +183,9 @@ public class XoayMayTaiKhoanTest {
         onView(withId(R.id.edtTen)).check(matches(withText("admin1")));
     }
 
+    /** Từng bị lỗi: câu báo hiện rồi tự mất sau vài giây, vì màn hình bị dựng lại muộn. */
     @Test
-    public void dangNhapSai_hienLoi() {
+    public void dangNhapSai_hienLoi_khongTuMat() {
         seedAdminDangNhap();
         open(LoginActivity.class);
         waitUntil(() -> onView(withId(R.id.tvTieuDe)).check(matches(withText(R.string.dang_nhap))));
@@ -189,9 +193,19 @@ public class XoayMayTaiKhoanTest {
         type(R.id.edtMatKhau, "sai-mat-khau");
         submitWhileRotating();
         waitVisible(R.string.loi_sai_dang_nhap);
+        SystemClock.sleep(8_000);
+        checkLoiSaiDangNhap();
+        rotateBackToPortrait();
+        checkLoiSaiDangNhap();
     }
 
     // ----- Hàm phụ -----
+
+    /** Kiểm ngay, không chờ: câu báo phải đang còn trên màn hình. */
+    private static void checkLoiSaiDangNhap() {
+        onView(withText(R.string.loi_sai_dang_nhap))
+                .check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
+    }
 
     private void seedAdminDangNhap() {
         manager.createFirstAdmin("admin1", MAT_KHAU);

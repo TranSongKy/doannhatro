@@ -17,6 +17,7 @@ import static org.junit.Assert.assertEquals;
 
 import android.app.Activity;
 import android.app.UiAutomation;
+import android.content.res.Configuration;
 import android.graphics.Rect;
 import android.hardware.display.DisplayManager;
 import android.os.SystemClock;
@@ -128,7 +129,7 @@ final class ManHinhHelper {
         }
     }
 
-    /** Dựng lại màn hình đang mở, giống lúc xoay máy. */
+    /** Dựng lại màn hình đang mở, giống lúc đổi sáng tối. */
     static void recreateScreen() {
         Activity dangMo = getResumed();
         InstrumentationRegistry.getInstrumentation().runOnMainSync(dangMo::recreate);
@@ -140,25 +141,32 @@ final class ManHinhHelper {
     }
 
     /**
-     * Xoay máy thật (màn hình ngang), khác recreateScreen() ở chỗ Activity có quyền khóa không cho xoay.
-     * Chờ tối đa 5 giây cho màn hình dựng lại, khóa xoay đúng thì hết giờ mà vẫn là màn hình cũ.
+     * Xoay máy thật sang ngang, khác recreateScreen() ở chỗ Android tự quyết có dựng lại màn hình không.
+     * Chờ tới khi màn hình đang mở đã nằm ngang.
      */
     static void rotateToLandscape() {
-        Activity truoc = getResumed();
         setRotation(UiAutomation.ROTATION_FREEZE_90);
-        long hetGio = SystemClock.uptimeMillis() + 5_000;
-        while (SystemClock.uptimeMillis() < hetGio && !truoc.isDestroyed()) {
-            SystemClock.sleep(100);
-        }
+        waitOrientation(Configuration.ORIENTATION_LANDSCAPE);
     }
 
-    /** Chờ máy về màn hình dọc hẳn, không thì test sau bấm trúng lúc màn hình đang xoay. */
-    static void rotateToPortrait() {
+    /** Xoay về dọc khi còn màn hình đang mở. */
+    static void rotateBackToPortrait() {
+        setRotation(UiAutomation.ROTATION_FREEZE_0);
+        waitOrientation(Configuration.ORIENTATION_PORTRAIT);
+    }
+
+    /** Dọn dẹp sau test, lúc mọi màn hình đã đóng. Máy chưa về dọc hẳn thì test sau dễ bấm trượt. */
+    static void resetRotation() {
         setRotation(UiAutomation.ROTATION_FREEZE_0);
         DisplayManager manHinh = InstrumentationRegistry.getInstrumentation().getTargetContext()
                 .getSystemService(DisplayManager.class);
         waitUntil(() -> assertEquals(Surface.ROTATION_0,
                 manHinh.getDisplay(Display.DEFAULT_DISPLAY).getRotation()));
+    }
+
+    private static void waitOrientation(int huong) {
+        waitUntil(() -> assertEquals("Màn hình chưa xoay xong", huong,
+                getResumed().getResources().getConfiguration().orientation));
     }
 
     private static void setRotation(int huong) {

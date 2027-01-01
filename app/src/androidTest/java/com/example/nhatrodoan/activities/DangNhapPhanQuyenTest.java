@@ -251,7 +251,7 @@ public class DangNhapPhanQuyenTest {
     }
 
     @Test
-    public void xoayMay_giuTenVaVaiTro_khongGiuMatKhau() {
+    public void dungLaiManHinh_giuTenVaVaiTro_khongGiuMatKhau() {
         seedAdmin();
         openApp();
         waitText(R.id.tvTieuDe, R.string.dang_nhap);
@@ -366,7 +366,7 @@ public class DangNhapPhanQuyenTest {
         waitUntil(() -> assertEquals(lop, getResumed().getClass()));
     }
 
-    /** Dựng lại màn hình đang mở, giống lúc xoay máy. */
+    /** Dựng lại màn hình đang mở, giống lúc đổi sáng tối. */
     private static void recreateScreen() {
         Activity dangMo = getResumed();
         InstrumentationRegistry.getInstrumentation().runOnMainSync(dangMo::recreate);

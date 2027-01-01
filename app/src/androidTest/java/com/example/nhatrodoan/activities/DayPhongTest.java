@@ -25,8 +25,9 @@ import static com.example.nhatrodoan.activities.ManHinhHelper.getResumed;
 import static com.example.nhatrodoan.activities.ManHinhHelper.holdBackground;
 import static com.example.nhatrodoan.activities.ManHinhHelper.inDialog;
 import static com.example.nhatrodoan.activities.ManHinhHelper.recreateScreen;
+import static com.example.nhatrodoan.activities.ManHinhHelper.resetRotation;
+import static com.example.nhatrodoan.activities.ManHinhHelper.rotateBackToPortrait;
 import static com.example.nhatrodoan.activities.ManHinhHelper.rotateToLandscape;
-import static com.example.nhatrodoan.activities.ManHinhHelper.rotateToPortrait;
 import static com.example.nhatrodoan.activities.ManHinhHelper.scrollClick;
 import static com.example.nhatrodoan.activities.ManHinhHelper.scrollInList;
 import static com.example.nhatrodoan.activities.ManHinhHelper.type;
@@ -38,7 +39,6 @@ import static com.example.nhatrodoan.activities.ManHinhHelper.waitVisible;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.hasToString;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertSame;
 
 import android.app.Activity;
@@ -87,7 +87,7 @@ public class DayPhongTest {
         if (scenario != null) {
             scenario.close();
         }
-        rotateToPortrait();
+        resetRotation();
         mau.clearAll();
         SessionManager.getInstance().clear();
     }
@@ -138,7 +138,7 @@ public class DayPhongTest {
     }
 
     @Test
-    public void s8_timVaLoc_quayLaiVaXoayMayVanGiuNguyen() {
+    public void s8_timVaLoc_quayLaiVaDungLaiVanGiuNguyen() {
         mau.insertCase();
         openList();
         waitPhong("A01");
@@ -231,7 +231,7 @@ public class DayPhongTest {
     }
 
     @Test
-    public void suaPhong_chuyenDay_xoayMayGiuChuDangSua() {
+    public void suaPhong_chuyenDay_dungLaiGiuChuDangSua() {
         long idA = mau.insertDay("Dãy A");
         long idB = mau.insertDay("Dãy B");
         mau.insertPhong(idA, "A01", 1_800_000);
@@ -259,7 +259,7 @@ public class DayPhongTest {
     }
 
     @Test
-    public void suaTenDay_xoayMayGiuChu_khongTuBaoTrung() {
+    public void suaTenDay_dungLaiGiuChu_khongTuBaoTrung() {
         mau.insertDay("Dãy A");
         openList();
         clickDescription(R.string.sua_day_ten, "Dãy A");
@@ -339,16 +339,21 @@ public class DayPhongTest {
     }
 
     @Test
-    public void xoayKhiDangThemPhong_loiThiGiuChuVaLoi_roiXoayDuoc() {
+    public void xoayKhiDangThemPhong_loiThiGiuChuVaLoi() {
         mau.insertPhong(mau.insertDay("Dãy A"), "A01", 1_800_000);
         openFormThemPhong("a01");
         Activity truoc = getResumed();
         CountDownLatch khoa = holdBackground();
         scrollClick(R.id.btnLuu);
         rotateToLandscape();
-        assertSame("Đang ghi thì chưa được xoay", truoc, getResumed());
         khoa.countDown();
-        waitUntil(() -> assertNotSame("Ghi xong thì phải xoay được", truoc, getResumed()));
+        checkFormConChuVaLoi();
+        rotateBackToPortrait();
+        checkFormConChuVaLoi();
+        assertSame("Xoay máy không được dựng lại màn hình", truoc, getResumed());
+    }
+
+    private static void checkFormConChuVaLoi() {
         waitVisible(R.string.loi_trung_ma_phong);
         onView(withId(R.id.edtMaPhong)).check(matches(withText("a01")));
         onView(withId(R.id.edtGia)).check(matches(withText("1800000")));
@@ -381,7 +386,7 @@ public class DayPhongTest {
         CountDownLatch khoa = holdBackground();
         inDialog(android.R.id.button1).perform(click());
         rotateToLandscape();
-        assertSame("Đang xóa thì chưa được xoay", truoc, getResumed());
+        assertSame("Xoay máy không được dựng lại màn hình", truoc, getResumed());
         khoa.countDown();
         waitActivity(PhongListActivity.class);
         assertEquals(0, mau.count("Phong", null));
