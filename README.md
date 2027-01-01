@@ -9,7 +9,7 @@
 - Công nghệ phần mềm (LING031, thực hành LING267)
 - Phát triển ứng dụng di động (LING189, thực hành LING301)
 
-**Trạng thái:** đang phân tích yêu cầu, chưa có mã nguồn ứng dụng.
+**Trạng thái:** đang cài đặt. Đã có đăng nhập và phân quyền, dãy và phòng, người thuê, hợp đồng, bảng giá dịch vụ, chốt điện nước. Chưa có hóa đơn, thu tiền, báo cáo, sự cố.
 
 ## Chức năng lõi
 
@@ -35,11 +35,17 @@
 
 ## Cách build
 
-Sẽ bổ sung khi tạo project Android Studio.
+1. Clone repo, mở thư mục bằng Android Studio và chờ Gradle sync xong. Cần Android SDK 37; Gradle dùng JDK 25, tự tải nếu máy chưa có.
+2. Chọn máy ảo hoặc điện thoại Android 7.0 trở lên rồi bấm Run.
+
+Chạy bằng dòng lệnh trên Windows (máy khác thay `gradlew.bat` bằng `./gradlew`):
+
+```
+gradlew.bat assembleDebug
+gradlew.bat testDebugUnitTest
+```
 
 ## Cấu trúc thư mục
-
-Phần `app/` là cấu trúc dự kiến, sẽ có khi bắt đầu cài đặt.
 
 ```
 doannhatro/
