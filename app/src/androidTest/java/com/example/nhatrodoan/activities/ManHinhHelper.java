@@ -1,0 +1,163 @@
+package com.example.nhatrodoan.activities;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
+import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.not;
+import static org.junit.Assert.assertEquals;
+
+import android.app.Activity;
+import android.graphics.Rect;
+import android.os.SystemClock;
+import android.view.View;
+
+import androidx.test.espresso.UiController;
+import androidx.test.espresso.ViewAction;
+import androidx.test.espresso.ViewInteraction;
+import androidx.test.espresso.matcher.ViewMatchers.Visibility;
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
+import androidx.test.runner.lifecycle.Stage;
+
+import com.example.nhatrodoan.R;
+import com.example.nhatrodoan.utils.BackgroundTask;
+
+import org.hamcrest.Matcher;
+
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+/** Hàm phụ để bấm thử màn hình, các module từ MD02 dùng chung. */
+final class ManHinhHelper {
+
+    private static final long CHO_TOI_DA_MS = 20_000;
+
+    private ManHinhHelper() {
+    }
+
+    /** CSDL chạy ở luồng nền nên phải thử lại tới khi thấy kết quả hoặc hết giờ. */
+    static void waitUntil(Runnable kiemTra) {
+        long hetGio = SystemClock.uptimeMillis() + CHO_TOI_DA_MS;
+        while (true) {
+            try {
+                kiemTra.run();
+                return;
+            } catch (RuntimeException | AssertionError e) {
+                if (SystemClock.uptimeMillis() > hetGio) {
+                    throw e;
+                }
+                SystemClock.sleep(100);
+            }
+        }
+    }
+
+    static void waitActivity(Class<? extends Activity> lop) {
+        waitUntil(() -> assertEquals(lop, getResumed().getClass()));
+    }
+
+    static void waitText(String chu) {
+        waitUntil(() -> onView(withText(chu)).check(matches(isDisplayed())));
+    }
+
+    /** Lỗi có thể nằm khuất cần cuộn, nên chỉ cần nó đang được hiện. */
+    static void waitVisible(int idChuoi) {
+        waitUntil(() -> onView(withText(idChuoi))
+                .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+    }
+
+    static void waitInDialog(int idChuoi) {
+        waitUntil(() -> onView(withText(idChuoi)).inRoot(isDialog())
+                .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+    }
+
+    static ViewInteraction inDialog(int id) {
+        return onView(withId(id)).inRoot(isDialog());
+    }
+
+    /** Ô nhập nằm trong ScrollView. */
+    static void type(int id, String chu) {
+        onView(withId(id)).perform(scrollTo(), replaceText(chu), closeSoftKeyboard());
+    }
+
+    /** Chờ nút sáng lên rồi cuộn tới và bấm. */
+    static void scrollClick(int id) {
+        waitUntil(() -> onView(withId(id)).check(matches(isEnabled())).perform(scrollTo(), click()));
+    }
+
+    /** Dòng nằm trong RecyclerView thì scrollTo() của Espresso không dùng được. */
+    static ViewAction scrollInList() {
+        return new ViewAction() {
+            @Override
+            public Matcher<View> getConstraints() {
+                return withEffectiveVisibility(Visibility.VISIBLE);
+            }
+
+            @Override
+            public String getDescription() {
+                return "cuộn danh sách tới dòng cần bấm";
+            }
+
+            @Override
+            public void perform(UiController uiController, View view) {
+                // Chừa thêm phía dưới để dòng không nằm khuất sau nút nổi.
+                int choNutNoi = view.getResources().getDimensionPixelSize(R.dimen.cho_nut_noi);
+                view.requestRectangleOnScreen(
+                        new Rect(0, 0, view.getWidth(), view.getHeight() + choNutNoi), true);
+                uiController.loopMainThreadUntilIdle();
+            }
+        };
+    }
+
+    static void checkDisabled(ViewInteraction... cacNut) {
+        for (ViewInteraction nut : cacNut) {
+            nut.check(matches(not(isEnabled())));
+        }
+    }
+
+    /** Dựng lại màn hình đang mở, giống lúc xoay máy. */
+    static void recreateScreen() {
+        Activity dangMo = getResumed();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(dangMo::recreate);
+        waitUntil(() -> {
+            if (getResumed() == dangMo) {
+                throw new AssertionError("Màn hình chưa dựng lại xong");
+            }
+        });
+    }
+
+    static Activity getResumed() {
+        Activity[] ketQua = new Activity[1];
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            for (Activity a : ActivityLifecycleMonitorRegistry.getInstance()
+                    .getActivitiesInStage(Stage.RESUMED)) {
+                ketQua[0] = a;
+            }
+        });
+        if (ketQua[0] == null) {
+            throw new AssertionError("Chưa có màn hình nào đang mở");
+        }
+        return ketQua[0];
+    }
+
+    /** Giữ luồng nền bận để việc ghi phải xếp hàng chờ. Gọi countDown() để thả ra. */
+    static CountDownLatch holdBackground() {
+        CountDownLatch khoa = new CountDownLatch(1);
+        BackgroundTask.run(getResumed(), () -> {
+            try {
+                khoa.await(CHO_TOI_DA_MS, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }, () -> { }, e -> { });
+        return khoa;
+    }
+}

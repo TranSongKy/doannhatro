@@ -1,0 +1,129 @@
+package com.example.nhatrodoan;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.DatabaseUtils;
+import android.database.sqlite.SQLiteDatabase;
+
+import com.example.nhatrodoan.database.DatabaseHelper;
+import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.utils.SessionManager;
+
+/**
+ * DỮ LIỆU MẪU chỉ dùng cho test trên máy ảo: 2 dãy, 20 phòng của case giả định Nhà trọ Minh Khang.
+ * Hợp đồng, người thuê, sự cố chèn thẳng vào CSDL vì các module đó chưa có.
+ * CẢNH BÁO: clearAll() xóa hết dữ liệu trong ứng dụng.
+ */
+public class DuLieuMau {
+
+    /** Ngày cố định, xa trong quá khứ và tương lai, để test không phụ thuộc ngày chạy. */
+    private static final String NGAY_BAT_DAU = "2020-01-01";
+    private static final String DA_QUA_HAN = "2020-12-31";
+    private static final String CON_HAN = "2099-12-31";
+
+    private final SQLiteDatabase db;
+
+    public DuLieuMau(Context context) {
+        db = DatabaseHelper.getInstance(context).getWritableDatabase();
+    }
+
+    public void clearAll() {
+        for (String bang : new String[]{"SuCo", "ThanhToan", "HoaDon", "HopDong", "TaiKhoan",
+                "NguoiThue", "Phong", "DayTro", "NhatKyHoatDong"}) {
+            db.delete(bang, null, null);
+        }
+    }
+
+    public void loginAs(String vaiTro) {
+        TaiKhoan tk = new TaiKhoan();
+        tk.setTenDangNhap("mau1");
+        tk.setVaiTro(vaiTro);
+        SessionManager.getInstance().setCurrent(tk);
+    }
+
+    /** A05 trống, A08 bảo trì, 18 phòng còn lại đang thuê. Riêng hợp đồng của A02 đã quá ngày kết thúc. */
+    public void insertCase() {
+        long dayA = insertDay("Dãy A");
+        long dayB = insertDay("Dãy B");
+        for (int i = 1; i <= 10; i++) {
+            insertPhongCase(dayA, "A", i, i <= 5 ? 1_800_000 : 2_000_000);
+            insertPhongCase(dayB, "B", i, i <= 6 ? 2_200_000 : 2_500_000);
+        }
+        db.execSQL("UPDATE Phong SET baoTri = 1 WHERE maPhong = 'A08'");
+    }
+
+    private void insertPhongCase(long idDay, String chu, int so, long gia) {
+        String ma = chu + (so < 10 ? "0" + so : so);
+        long idPhong = insertPhong(idDay, ma, gia);
+        if (!ma.equals("A05") && !ma.equals("A08")) {
+            insertHopDong(idPhong, ma.equals("A02") ? DA_QUA_HAN : CON_HAN, null);
+        }
+    }
+
+    public long insertDay(String ten) {
+        ContentValues v = new ContentValues();
+        v.put("tenDay", ten);
+        return db.insertOrThrow("DayTro", null, v);
+    }
+
+    public long insertPhong(long idDay, String ma, long gia) {
+        ContentValues v = new ContentValues();
+        v.put("idDayTro", idDay);
+        v.put("maPhong", ma);
+        v.put("giaNiemYet", gia);
+        return db.insertOrThrow("Phong", null, v);
+    }
+
+    public long insertNguoiThue(long idPhong, String ngayRoi) {
+        ContentValues v = new ContentValues();
+        v.put("idPhong", idPhong);
+        v.put("hoTen", "Người mẫu");
+        v.put("soDienThoai", "0000000000");
+        v.put("soGiayTo", "MAU");
+        v.put("ngayVao", NGAY_BAT_DAU);
+        v.put("ngayRoi", ngayRoi);
+        return db.insertOrThrow("NguoiThue", null, v);
+    }
+
+    /** @param lyDoKetThuc null là hợp đồng còn hiệu lực */
+    public void insertHopDong(long idPhong, String ngayKetThuc, String lyDoKetThuc) {
+        ContentValues v = new ContentValues();
+        v.put("idPhong", idPhong);
+        v.put("idNguoiDaiDien", insertNguoiThue(idPhong, null));
+        v.put("ngayBatDau", NGAY_BAT_DAU);
+        v.put("ngayKetThuc", ngayKetThuc);
+        v.put("cachThu", "TRA_SAU");
+        v.put("tienCoc", 0);
+        v.put("soXe", 0);
+        v.put("chiSoDienBanDau", 0);
+        v.put("chiSoNuocBanDau", 0);
+        v.put("giaMoi", 1_700_000);
+        v.put("lyDoKetThuc", lyDoKetThuc);
+        db.insertOrThrow("HopDong", null, v);
+    }
+
+    public void insertSuCo(long idPhong) {
+        ContentValues tk = new ContentValues();
+        tk.put("tenDangNhap", "mau-gui-su-co");
+        tk.put("matKhauBam", "x");
+        tk.put("salt", "x");
+        tk.put("vaiTro", TaiKhoan.VAI_TRO_CHU_TRO);
+        tk.put("trangThai", TaiKhoan.TRANG_THAI_HOAT_DONG);
+        ContentValues v = new ContentValues();
+        v.put("idPhong", idPhong);
+        v.put("idTaiKhoanGui", db.insertOrThrow("TaiKhoan", null, tk));
+        v.put("moTa", "Sự cố mẫu");
+        v.put("ngayBao", NGAY_BAT_DAU);
+        v.put("trangThai", "MOI_GHI_NHAN");
+        db.insertOrThrow("SuCo", null, v);
+    }
+
+    public long getIdPhong(String ma) {
+        return DatabaseUtils.longForQuery(
+                db, "SELECT id FROM Phong WHERE maPhong = ?", new String[]{ma});
+    }
+
+    public long count(String bang, String where, String... args) {
+        return DatabaseUtils.queryNumEntries(db, bang, where, args);
+    }
+}
