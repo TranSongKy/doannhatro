@@ -11,6 +11,7 @@ import static com.example.nhatrodoan.activities.ManHinhHelper.getResumed;
 import static com.example.nhatrodoan.activities.ManHinhHelper.inDialog;
 import static com.example.nhatrodoan.activities.ManHinhHelper.scrollClick;
 import static com.example.nhatrodoan.activities.ManHinhHelper.type;
+import static com.example.nhatrodoan.activities.ManHinhHelper.waitInDialog;
 import static com.example.nhatrodoan.activities.ManHinhHelper.waitUntil;
 import static com.example.nhatrodoan.activities.ManHinhHelper.waitVisible;
 import static org.junit.Assert.assertEquals;
@@ -100,6 +101,17 @@ public class CauBaoTest {
         }
         inDialog(android.R.id.button1).perform(click());
         checkKhongChe(R.id.btnDoiMatKhau, R.id.btnDangXuat);
+    }
+
+    @Test
+    public void luuBangGia_khongCheDongBangGia() {
+        mau.insertBangGiaCase();
+        mau.loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
+        scenario = ActivityScenario.launch(new Intent(context, ChuTroMainActivity.class));
+        scrollClick(R.id.btnBangGia);
+        waitInDialog(R.string.bang_gia);
+        inDialog(android.R.id.button1).perform(click());
+        checkKhongChe(R.id.btnBangGia);
     }
 
     @Test
