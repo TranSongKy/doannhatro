@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.nhatrodoan.R;
@@ -13,14 +14,20 @@ import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.DayPhongView;
+import com.example.nhatrodoan.utils.HoaDonManager;
 import com.example.nhatrodoan.utils.HopDongManager;
 import com.example.nhatrodoan.utils.NhaTroManager;
 import com.example.nhatrodoan.utils.UiText;
 
 import java.util.List;
 
-/** MH02 Trang chính chủ trọ: các dãy phòng hôm nay ra sao, hợp đồng nào sắp hết hạn. Tiền nợ, biểu đồ thêm ở MD08, MD10. */
+/**
+ * MH02 Trang chính chủ trọ: các dãy phòng hôm nay ra sao, hợp đồng nào sắp hết hạn, bảng giá dịch vụ.
+ * Tiền nợ, biểu đồ thêm ở MD08, MD10.
+ */
 public class ChuTroMainActivity extends BaseMainActivity {
+
+    private static final String KEY_BANG_GIA = "bangGia";
 
     private NhaTroManager manager;
     private HopDongManager hopDongManager;
@@ -31,6 +38,7 @@ public class ChuTroMainActivity extends BaseMainActivity {
     private View imgChuaCoPhong;
     private View theNhacHopDong;
     private TextView tvNhacHopDong;
+    private DichVuDialog hopBangGia;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -54,6 +62,14 @@ public class ChuTroMainActivity extends BaseMainActivity {
                 v -> startActivity(new Intent(this, NguoiThueListActivity.class)));
         theNhacHopDong.setOnClickListener(v -> openDanhSachHopDong());
         findViewById(R.id.btnHopDong).setOnClickListener(v -> openDanhSachHopDong());
+
+        hopBangGia = new DichVuDialog(this, new HoaDonManager(this),
+                () -> showSnackbar(findViewById(R.id.btnBangGia), getString(R.string.da_luu_bang_gia)),
+                this::onLoadError);
+        findViewById(R.id.btnBangGia).setOnClickListener(v -> hopBangGia.open(null));
+        if (savedInstanceState != null && savedInstanceState.containsKey(KEY_BANG_GIA)) {
+            hopBangGia.open(savedInstanceState.getBundle(KEY_BANG_GIA));
+        }
     }
 
     /** Đọc ở onStart để thêm, sửa phòng hay hợp đồng xong quay lại thì số liệu luôn mới. */
@@ -116,5 +132,21 @@ public class ChuTroMainActivity extends BaseMainActivity {
             }
         }
         return dem;
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (hopBangGia != null && hopBangGia.isShowing()) {
+            outState.putBundle(KEY_BANG_GIA, hopBangGia.saveState());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (hopBangGia != null) {
+            hopBangGia.dismiss();
+        }
+        super.onDestroy();
     }
 }

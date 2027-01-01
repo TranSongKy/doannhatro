@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hộp thoại bảng giá. Năm ô xếp đúng thứ tự HoaDonManager kiểm, để lỗi hiện từ trên xuống. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/cach_lon"
+        android:paddingBottom="@dimen/cach_vua">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGiaDien"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/gia_dien"
+            app:helperText="@string/don_gia_goi_y">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtGiaDien"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/tvGiaiThichGiaDien"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_vua"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGiaNuoc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/gia_nuoc"
+            app:helperText="@string/don_gia_goi_y">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtGiaNuoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGiaInternet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/gia_internet"
+            app:helperText="@string/don_gia_goi_y">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtGiaInternet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGiaRac"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/gia_rac"
+            app:helperText="@string/don_gia_goi_y">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtGiaRac"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGiaGuiXe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/gia_gui_xe"
+            app:helperText="@string/don_gia_goi_y">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtGiaGuiXe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/tvLoi"
+            style="@style/Widget.NhaTro.Loi" />
+    </LinearLayout>
+</ScrollView>

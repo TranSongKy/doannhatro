@@ -35,6 +35,14 @@ public class DuLieuMau {
                 "NguoiThue", "Phong", "DayTro", "NhatKyHoatDong"}) {
             db.delete(bang, null, null);
         }
+        // Bảng DichVu luôn giữ 5 dòng, chỉ xóa giá để về như lúc mới cài.
+        db.execSQL("UPDATE DichVu SET donGia = NULL");
+    }
+
+    /** Bảng giá của case giả định, là DỮ LIỆU MẪU. */
+    public void insertBangGiaCase() {
+        db.execSQL("UPDATE DichVu SET donGia = CASE loaiDichVu WHEN 'DIEN' THEN 2091 WHEN 'NUOC' THEN 15000 "
+                + "WHEN 'RAC' THEN 30000 ELSE 50000 END");
     }
 
     public void loginAs(String vaiTro) {
