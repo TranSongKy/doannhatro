@@ -153,7 +153,7 @@ Tiêu chí chấp nhận:
 - FR21.3 Không sửa được cách thu của hợp đồng đã lưu. (cũ FR26)
 - FR21.4 Chỉ sửa được hợp đồng còn hiệu lực. Hợp đồng đã kết thúc thì không gia hạn, không đổi số xe, người đại diện hay giá thuê.
 - FR21.5 Ngày kết thúc mới chỉ cần sau ngày bắt đầu (KT4), nên sửa được cả ngày lỡ nhập quá xa.
-- FR22.1 Bị từ chối nếu tháng áp dụng đã có hóa đơn tiền phòng, hoặc còn một lần đổi giá chưa dùng trên hóa đơn nào. Lần đổi giá chưa dùng vẫn sửa được: chưa tới tháng áp dụng thì sửa được cả số tiền và tháng, đã tới tháng áp dụng thì chỉ sửa được số tiền, chưa đổi tiếp sang tháng khác. (cũ FR23)
+- FR22.1 Bị từ chối nếu tháng áp dụng đã có hóa đơn tiền phòng, hoặc còn một lần đổi giá chưa dùng trên hóa đơn nào. Lần đổi giá chưa dùng vẫn sửa được: chưa tới tháng áp dụng thì sửa được cả số tiền và tháng, đã tới tháng áp dụng thì chỉ sửa được số tiền, chưa đổi tiếp sang tháng khác. Ngoại lệ: giá mới đã lưu bằng giá trước thì vẫn dời được sang tháng khác, vì không làm đổi tiền phòng của tháng nào. Nhờ vậy, chọn nhầm tháng thì sửa giá mới về bằng giá trước, rồi đổi lại đúng giá và đúng tháng. (cũ FR23)
 - FR22.2 Tháng áp dụng không trước tháng bắt đầu hợp đồng và không quá 12 tháng sau tháng hiện tại. Hợp đồng chưa bắt đầu thì 12 tháng tính từ tháng bắt đầu.
 - FR27.1 Chưa có hóa đơn cuối hoặc chưa chọn lý do thì bị từ chối.
 - FR27.2 Lý do "khách trả phòng": mọi người đang ở phòng có ngày vào trước ngày trả phòng được ghi ngày rời bằng ngày trả phòng. Lý do "đổi cách thu": không ai bị ghi ngày rời. (cũ FR28)
@@ -656,3 +656,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, Kỳ chốt nhãn và trần giá, 01/01/2027 | Kỳ đồng ý nghĩa của nhãn "Nợ", "Quá hạn" (FR58.4), chữ "Khách nợ quá hạn" (FR68.2) và trần giá phòng. KT5 thêm mức tối đa 100.000.000đ một tháng cho giá phòng, giá thuê. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD04, 01/01/2027 | Thêm FR19.2, FR21.4, FR21.5, FR22.2. FR22.1 ghi rõ lần đổi giá chưa dùng sửa được những gì. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD05 và MD06, 01/01/2027 | FR105.1 ghi rõ ngày chốt ứng với tháng nào và khi nào lời nhắc ẩn, sửa ca P12. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD07, 01/01/2027 | FR22.1 thêm câu về dời tháng đổi giá khi giá mới bằng giá trước. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
