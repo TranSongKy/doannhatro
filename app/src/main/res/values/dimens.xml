@@ -1,21 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Khoảng cách theo bội số của 4dp -->
+    <!-- Khoảng cách theo lưới 8dp, có nửa bước 4dp và 12dp cho nhóm nhỏ -->
     <dimen name="cach_nho">4dp</dimen>
     <dimen name="cach_vua">8dp</dimen>
+    <dimen name="cach_giua">12dp</dimen>
     <dimen name="cach_thuong">16dp</dimen>
     <dimen name="cach_lon">24dp</dimen>
+    <dimen name="cach_rat_lon">32dp</dimen>
 
     <!-- Vùng chạm tối thiểu 48dp (NFR09) -->
     <dimen name="vung_cham">48dp</dimen>
+    <dimen name="cao_nut_chinh">56dp</dimen>
     <dimen name="cao_dong_danh_sach">72dp</dimen>
-    <dimen name="bo_goc">12dp</dimen>
     <!-- Màn hình rộng thì nội dung không kéo giãn hết bề ngang -->
     <dimen name="be_rong_toi_da">560dp</dimen>
     <!-- Chừa chỗ dưới danh sách để nút nổi không che dòng cuối -->
     <dimen name="cho_nut_noi">96dp</dimen>
 
-    <!-- Chữ dùng sp để phóng theo cỡ chữ của máy (NFR10) -->
+    <!-- Bo góc -->
+    <dimen name="bo_goc_nho">12dp</dimen>
+    <dimen name="bo_goc_nhan">14dp</dimen>
+    <dimen name="bo_goc_o_nhap">16dp</dimen>
+    <dimen name="bo_goc">20dp</dimen>
+    <dimen name="bo_goc_lon">24dp</dimen>
+    <dimen name="bo_goc_hop_thoai">28dp</dimen>
+
+    <!-- Bóng đổ: thẻ nổi nhẹ, nút nổi cao hơn -->
+    <dimen name="noi_the">2dp</dimen>
+    <dimen name="noi_nut">6dp</dimen>
+
+    <!-- Nhãn trạng thái và cảnh dãy phòng -->
+    <dimen name="cao_nhan">28dp</dimen>
+    <dimen name="hinh_nho">16dp</dimen>
+    <dimen name="cao_mai_ngoi">8dp</dimen>
+
+    <!-- Chữ dùng sp để phóng theo cỡ chữ của máy (NFR10). Không có cỡ nào dưới 14sp -->
+    <dimen name="chu_so_tien_lon">28sp</dimen>
+    <dimen name="chu_tieu_de_man">24sp</dimen>
+    <dimen name="chu_tieu_de_khoi">20sp</dimen>
+    <dimen name="chu_tieu_de_the">18sp</dimen>
+    <dimen name="chu_thuong">16sp</dimen>
     <dimen name="chu_nut">16sp</dimen>
+    <dimen name="chu_phu">14sp</dimen>
     <dimen name="chu_loi">14sp</dimen>
+
+    <!-- Cao dòng. Dấu tiếng Việt chồng hai tầng nên rộng hơn chữ Latin thường -->
+    <dimen name="dong_so_tien_lon">38sp</dimen>
+    <dimen name="dong_tieu_de_man">34sp</dimen>
+    <dimen name="dong_tieu_de_khoi">28sp</dimen>
+    <dimen name="dong_tieu_de_the">26sp</dimen>
+    <dimen name="dong_thuong">24sp</dimen>
+    <dimen name="dong_phu">20sp</dimen>
 </resources>

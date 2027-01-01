@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dải mái ngói trên đầu thẻ phòng, thẻ hóa đơn -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/canh_mai_ngoi" />
+    <size android:height="@dimen/cao_mai_ngoi" />
+</shape>

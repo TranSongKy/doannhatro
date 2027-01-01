@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cửa đóng nẹp gỗ: phòng bảo trì -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="56dp"
+    android:viewportWidth="24"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M0,0h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_bao_tri"
+        android:pathData="M2,2h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_bao_tri_nep"
+        android:pathData="M2,12l20,8v5l-20,-8z" />
+    <path
+        android:fillColor="@color/cua_bao_tri_nep"
+        android:pathData="M22,10l-20,16v5l20,-16z" />
+</vector>

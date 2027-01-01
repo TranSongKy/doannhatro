@@ -2,17 +2,33 @@
 <resources>
     <!-- Ô chọn từ danh sách thả xuống, chữ lỗi cùng cỡ với ô nhập thường -->
     <style name="Widget.NhaTro.TextInputLayout.Chon" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.ONhap</item>
         <item name="errorTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
         <item name="helperTextTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
     </style>
 
-    <!-- Nhãn trạng thái phòng. Luôn có chữ, không chỉ phân biệt bằng màu -->
-    <style name="Widget.NhaTro.TrangThai" parent="Widget.AppCompat.TextView">
-        <item name="android:background">@drawable/bg_trang_thai</item>
-        <item name="android:paddingStart">@dimen/cach_vua</item>
-        <item name="android:paddingEnd">@dimen/cach_vua</item>
-        <item name="android:paddingTop">@dimen/cach_nho</item>
-        <item name="android:paddingBottom">@dimen/cach_nho</item>
-        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+    <!-- Trạng thái phòng. Luôn có chữ, không chỉ phân biệt bằng màu -->
+    <style name="Widget.NhaTro.TrangThai.Trong">
+        <item name="backgroundTint">@color/trong_nen</item>
+        <item name="android:textColor">@color/trong_chu</item>
+        <item name="drawableStartCompat">@drawable/nhan_trong</item>
+        <item name="drawableTint">@color/trong_chu</item>
     </style>
+
+    <style name="Widget.NhaTro.TrangThai.DangThue">
+        <item name="backgroundTint">@color/dang_thue_nen</item>
+        <item name="android:textColor">@color/dang_thue_chu</item>
+        <item name="drawableStartCompat">@drawable/nhan_dang_thue</item>
+        <item name="drawableTint">@color/dang_thue_chu</item>
+    </style>
+
+    <style name="Widget.NhaTro.TrangThai.BaoTri">
+        <item name="backgroundTint">@color/bao_tri_nen</item>
+        <item name="android:textColor">@color/bao_tri_chu</item>
+        <item name="drawableStartCompat">@drawable/nhan_bao_tri</item>
+        <item name="drawableTint">@color/bao_tri_chu</item>
+    </style>
+
+    <!-- Thẻ phòng: dải mái ngói, mảng tường có mã phòng và cánh cửa, dưới là giá và trạng thái -->
+    <style name="Widget.NhaTro.Card.Phong" />
 </resources>

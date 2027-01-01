@@ -4,7 +4,7 @@
     <string name="nguoi_thue">Người thuê</string>
 
     <!-- MH05 Danh sách người thuê -->
-    <string name="tim_nguoi_thue">Tìm tên, số điện thoại hoặc phòng</string>
+    <string name="tim_nguoi_thue">Tên, số điện thoại hoặc phòng</string>
     <string name="them_nguoi_thue">Thêm người thuê</string>
     <string name="nhom_dang_o">Đang ở: %1$d người</string>
     <string name="nhom_da_roi">Đã rời: %1$d người</string>
@@ -12,7 +12,7 @@
     <string name="o_tu">Ở từ %1$s</string>
     <string name="o_tu_den">Ở từ %1$s đến %2$s</string>
     <string name="chua_co_nguoi_thue">Chưa có người thuê nào. Bấm \"Thêm người thuê\" để bắt đầu.</string>
-    <string name="khong_tim_thay_nguoi_thue">Không tìm thấy người thuê nào khớp.</string>
+    <string name="khong_tim_thay_nguoi_thue">Không có người thuê nào khớp. Thử gõ ngắn hơn.</string>
 
     <!-- MH06 Hồ sơ người thuê -->
     <string name="ho_ten">Họ tên</string>

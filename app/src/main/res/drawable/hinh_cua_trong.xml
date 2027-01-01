@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cửa mở: phòng trống -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="56dp"
+    android:viewportWidth="24"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M0,0h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_mo"
+        android:pathData="M2,2h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_mo_canh"
+        android:pathData="M2,2l8,4v34h-8z" />
+    <path
+        android:fillColor="@color/cua_mo"
+        android:pathData="M6.8,23a1.2,1.2 0,1 0,2.4 0a1.2,1.2 0,1 0,-2.4 0z" />
+</vector>

@@ -11,21 +11,21 @@
 
     <!-- Lỗi dùng chung -->
     <string name="loi_khong_co_quyen">Bạn không có quyền làm việc này.</string>
-    <string name="loi_he_thong">Có lỗi khi đọc hoặc ghi dữ liệu. Hãy thử lại.</string>
+    <string name="loi_he_thong">Chưa đọc hoặc lưu được dữ liệu. Hãy thử lại.</string>
 
     <!-- Lỗi tài khoản, mật khẩu -->
     <string name="loi_thieu_ten_dang_nhap">Hãy nhập tên đăng nhập.</string>
     <string name="loi_thieu_mat_khau">Hãy nhập mật khẩu.</string>
     <string name="loi_mat_khau_ngan">Mật khẩu phải có ít nhất 6 ký tự.</string>
     <string name="loi_sai_dang_nhap">Sai tên đăng nhập hoặc mật khẩu.</string>
-    <string name="loi_tai_khoan_bi_khoa">Tài khoản đang bị khóa. Hãy liên hệ Admin.</string>
+    <string name="loi_tai_khoan_bi_khoa">Tài khoản đang bị khóa. Hãy nhờ Admin mở lại.</string>
     <string name="loi_da_co_tai_khoan">Ứng dụng đã có tài khoản. Hãy đăng nhập.</string>
     <string name="loi_sai_mat_khau_hien_tai">Mật khẩu hiện tại không đúng.</string>
     <string name="loi_mat_khau_moi_trung_cu">Mật khẩu mới phải khác mật khẩu hiện tại.</string>
     <string name="loi_trung_ten_dang_nhap">Tên đăng nhập này đã có người dùng.</string>
     <string name="loi_thieu_vai_tro">Hãy chọn vai trò.</string>
     <string name="loi_chua_co_nguoi_thue">Không có người đang ở nào chưa có tài khoản. Chủ trọ phải thêm người thuê trước.</string>
-    <string name="loi_vai_tro_khong_gan_nguoi_thue">Chỉ tài khoản Người thuê mới gắn với người thuê.</string>
+    <string name="loi_vai_tro_khong_gan_nguoi_thue">Chỉ tài khoản Người thuê mới gắn được với hồ sơ người thuê.</string>
     <string name="loi_nguoi_thue_da_co_tai_khoan">Người thuê này đã có tài khoản.</string>
     <string name="loi_da_gan_nguoi_thue">Tài khoản đã gắn với người thuê nên không đổi vai trò được.</string>
     <string name="loi_admin_cuoi_cung">Đây là Admin cuối cùng đang hoạt động nên không đổi vai trò được.</string>
@@ -44,7 +44,7 @@
     <!-- MH01 Đăng nhập, tạo Admin lần đầu -->
     <string name="dang_nhap">Đăng nhập</string>
     <string name="tao_admin_tieu_de">Tạo tài khoản Admin đầu tiên</string>
-    <string name="tao_admin_luu_y">Hãy nhớ kỹ mật khẩu này. Admin quên mật khẩu thì không lấy lại được.</string>
+    <string name="tao_admin_luu_y">Hãy ghi lại mật khẩu này. Admin quên mật khẩu thì không lấy lại được.</string>
     <string name="tao_admin_nut">Tạo tài khoản Admin</string>
     <string name="tao_admin_xong">Đã tạo tài khoản Admin. Hãy đăng nhập.</string>
     <string name="nhap_lai_mat_khau">Nhập lại mật khẩu</string>

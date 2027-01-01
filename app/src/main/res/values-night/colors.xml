@@ -1,34 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Bảng màu tối. Cùng tên với bảng sáng, Android tự chọn theo chế độ của máy. -->
-    <color name="primary">#82D5C8</color>
-    <color name="on_primary">#003731</color>
-    <color name="primary_container">#005048</color>
-    <color name="on_primary_container">#9EF2E4</color>
-    <color name="secondary">#B1CCC6</color>
-    <color name="on_secondary">#1C3531</color>
-    <color name="secondary_container">#334B47</color>
-    <color name="on_secondary_container">#CCE8E2</color>
-    <color name="tertiary">#ADCAE6</color>
-    <color name="on_tertiary">#153349</color>
-    <color name="tertiary_container">#2D4961</color>
-    <color name="on_tertiary_container">#CCE5FF</color>
+    <color name="primary">#9CD4A2</color>
+    <color name="on_primary">#0C3818</color>
+    <color name="primary_container">#22502D</color>
+    <color name="on_primary_container">#C4EBC5</color>
+    <color name="secondary">#BCCBB0</color>
+    <color name="on_secondary">#27341F</color>
+    <color name="secondary_container">#3D4B35</color>
+    <color name="on_secondary_container">#D8E7CB</color>
+    <color name="tertiary">#F2C16B</color>
+    <color name="on_tertiary">#432C00</color>
+    <color name="tertiary_container">#5A3E08</color>
+    <color name="on_tertiary_container">#FFE3B0</color>
     <color name="error">#FFB4AB</color>
     <color name="on_error">#690005</color>
-    <color name="error_container">#93000A</color>
+    <color name="error_container">#7D1F19</color>
     <color name="on_error_container">#FFDAD6</color>
-    <color name="surface">#0E1513</color>
-    <color name="on_surface">#DDE4E1</color>
-    <color name="surface_variant">#3F4947</color>
-    <color name="on_surface_variant">#BEC9C6</color>
-    <color name="outline">#899390</color>
-    <color name="outline_variant">#3F4947</color>
-    <color name="surface_container_lowest">#090F0E</color>
-    <color name="surface_container_low">#161D1C</color>
-    <color name="surface_container">#1A211F</color>
-    <color name="surface_container_high">#252B2A</color>
-    <color name="surface_container_highest">#303635</color>
-    <color name="surface_inverse">#DDE4E1</color>
-    <color name="on_surface_inverse">#2B3230</color>
-    <color name="primary_inverse">#006A60</color>
+    <color name="surface">#11160F</color>
+    <color name="on_surface">#E1E6DB</color>
+    <color name="surface_variant">#434B3E</color>
+    <color name="on_surface_variant">#C3CCBA</color>
+    <color name="outline">#8D9786</color>
+    <color name="outline_variant">#434B3E</color>
+    <color name="surface_container_lowest">#0C110A</color>
+    <color name="surface_container_low">#191F16</color>
+    <color name="surface_container">#1D231A</color>
+    <color name="surface_container_high">#272E24</color>
+    <color name="surface_container_highest">#32392E</color>
+    <color name="surface_inverse">#E1E6DB</color>
+    <color name="on_surface_inverse">#2F382C</color>
+    <color name="primary_inverse">#2B6638</color>
+
+    <!-- Trạng thái. Mỗi cặp nền và chữ đi cùng nhau, luôn kèm hình và chữ, không chỉ dựa vào màu -->
+    <color name="trong_nen">#123F60</color>
+    <color name="trong_chu">#BFDFF7</color>
+    <color name="dang_thue_nen">#22502D</color>
+    <color name="dang_thue_chu">#C4EBC5</color>
+    <color name="bao_tri_nen">#3B4038</color>
+    <color name="bao_tri_chu">#D5D9D0</color>
+    <color name="no_nen">#5A3E08</color>
+    <color name="no_chu">#FFE3B0</color>
+    <color name="qua_han_nen">#7D1F19</color>
+    <color name="qua_han_chu">#FFDAD6</color>
+    <color name="da_thu_nen">#9CD4A2</color>
+    <color name="da_thu_chu">#0C3818</color>
+
+    <!-- Thẻ nổi trên nền trang -->
+    <color name="the_nen">#1D231A</color>
+
+    <!-- Cảnh dãy phòng. Chỉ dùng cho hình minh họa và đầu thẻ phòng, không dùng cho nút hay chữ báo trạng thái -->
+    <color name="canh_troi">#1E3440</color>
+    <color name="canh_troi_chu">#DCEBF3</color>
+    <color name="canh_troi_chu_phu">#B4CBD8</color>
+    <color name="canh_tuong">#3F4230</color>
+    <color name="canh_tuong_chu">#F0F2E0</color>
+    <color name="canh_mai_ngoi">#8F4630</color>
+    <color name="canh_san">#39442F</color>
+    <color name="cua_khung">#C9CFC0</color>
+    <color name="cua_dong">#2B6638</color>
+    <color name="cua_dong_o">#3D7D4B</color>
+    <color name="cua_den">#FFD77A</color>
+    <color name="cua_mo">#1B5581</color>
+    <color name="cua_mo_canh">#8FBCDD</color>
+    <color name="cua_bao_tri">#737A6F</color>
+    <color name="cua_bao_tri_nep">#E0D29C</color>
 </resources>

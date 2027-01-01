@@ -38,13 +38,34 @@
         <item name="android:colorBackground">@color/surface</item>
         <item name="colorOnBackground">@color/on_surface</item>
 
+        <!-- Không đặt fontFamily ở đây: nó đè lên font trong kiểu chữ, làm mất chữ đậm -->
+        <!-- Chữ gợi ý trong ô mặc định quá nhạt, đổi sang màu chữ phụ cho đủ tương phản -->
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textViewStyle">@style/Widget.NhaTro.TextView</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.NhaTro.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.NhaTro.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.NhaTro.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.NhaTro.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.NhaTro.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.NhaTro.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.NhaTro.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.NhaTro.BodySmall</item>
         <item name="textAppearanceLabelLarge">@style/TextAppearance.NhaTro.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.NhaTro.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.NhaTro.LabelSmall</item>
+
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.NhaTro.Nho</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.NhaTro.The</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.NhaTro.HopThoai</item>
 
         <item name="materialButtonStyle">@style/Widget.NhaTro.Button</item>
         <item name="materialButtonOutlinedStyle">@style/Widget.NhaTro.Button.Outlined</item>
         <item name="borderlessButtonStyle">@style/Widget.NhaTro.Button.Text</item>
+        <item name="materialIconButtonStyle">@style/Widget.NhaTro.Button.Hinh</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.NhaTro.NutNoi</item>
         <item name="textInputStyle">@style/Widget.NhaTro.TextInputLayout</item>
         <item name="materialCardViewStyle">@style/Widget.NhaTro.Card</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.NhaTro.HopThoai</item>
         <item name="toolbarStyle">@style/Widget.NhaTro.Toolbar</item>
     </style>
 </resources>

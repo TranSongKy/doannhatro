@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nút, nhãn lọc, ô tìm kiếm: bo tròn hết hai đầu -->
+    <style name="ShapeAppearance.NhaTro.Tron" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Danh sách thả xuống -->
+    <style name="ShapeAppearance.NhaTro.Nho" parent="ShapeAppearance.NhaTro.Tron">
+        <item name="cornerSize">@dimen/bo_goc_nho</item>
+    </style>
+
+    <style name="ShapeAppearance.NhaTro.ONhap" parent="ShapeAppearance.NhaTro.Tron">
+        <item name="cornerSize">@dimen/bo_goc_o_nhap</item>
+    </style>
+
+    <style name="ShapeAppearance.NhaTro.The" parent="ShapeAppearance.NhaTro.Tron">
+        <item name="cornerSize">@dimen/bo_goc</item>
+    </style>
+
+    <!-- Khối lớn đầu trang chính -->
+    <style name="ShapeAppearance.NhaTro.KhoiLon" parent="ShapeAppearance.NhaTro.Tron">
+        <item name="cornerSize">@dimen/bo_goc_lon</item>
+    </style>
+
+    <style name="ShapeAppearance.NhaTro.HopThoai" parent="ShapeAppearance.NhaTro.Tron">
+        <item name="cornerSize">@dimen/bo_goc_hop_thoai</item>
+    </style>
+</resources>
