@@ -27,6 +27,8 @@ import android.graphics.Rect;
 import android.hardware.display.DisplayManager;
 import android.os.SystemClock;
 import android.view.Display;
+import android.view.InputDevice;
+import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.View;
 import android.view.accessibility.AccessibilityManager;
@@ -36,6 +38,10 @@ import android.widget.DatePicker;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
 import androidx.test.espresso.ViewInteraction;
+import androidx.test.espresso.action.GeneralClickAction;
+import androidx.test.espresso.action.GeneralLocation;
+import androidx.test.espresso.action.Press;
+import androidx.test.espresso.action.Tap;
 import androidx.test.espresso.matcher.ViewMatchers.Visibility;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
@@ -173,9 +179,18 @@ final class ManHinhHelper {
 
     /** Mở lịch của ô ngày, đặt ngày rồi bấm đồng ý. Tháng đếm từ 1. */
     static void chooseDate(int idO, int nam, int thang, int ngay) {
-        onView(withId(idO)).perform(scrollTo(), click());
+        onView(withId(idO)).perform(scrollTo(), clickInside());
         moveCalendar(nam, thang, ngay);
         inDialog(android.R.id.button1).perform(click());
+    }
+
+    /**
+     * Chạm giữa chính ô nhập. click() của Espresso chạm giữa vùng mà TextInputEditText tự khai, vùng đó gồm cả
+     * câu hướng dẫn bên dưới, nên câu dài thì cú chạm rơi trúng câu chữ.
+     */
+    private static ViewAction clickInside() {
+        return new GeneralClickAction(Tap.SINGLE, GeneralLocation.CENTER, Press.FINGER,
+                InputDevice.SOURCE_UNKNOWN, MotionEvent.BUTTON_PRIMARY);
     }
 
     /** Đổi ngày trong lịch đang mở, chưa bấm đồng ý. */
