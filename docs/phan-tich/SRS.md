@@ -147,10 +147,14 @@ Tiêu chí chấp nhận:
 - FR16.1 Phòng không ở trạng thái "trống" thì bị từ chối. (cũ FR17)
 - FR16.2 Giá thuê được điền sẵn bằng giá niêm yết, sửa được. (cũ FR18)
 - FR19.1 Đã qua ngày kết thúc mà chủ trọ chưa kết thúc thì hợp đồng vẫn hiệu lực, mang nhãn "hết hạn", vẫn lập được hóa đơn. (cũ FR20)
+- FR19.2 Hợp đồng còn hiệu lực, còn hơn 30 ngày mang nhãn "còn hạn". Hợp đồng đã kết thúc mang nhãn "đã kết thúc" và không được cảnh báo.
 - FR21.1 Số xe mới chỉ áp dụng cho hóa đơn lập sau đó. (cũ FR24, Q-07)
 - FR21.2 Người đại diện mới phải là người đang ở phòng đó. (cũ FR25, Q-08)
 - FR21.3 Không sửa được cách thu của hợp đồng đã lưu. (cũ FR26)
-- FR22.1 Bị từ chối nếu tháng áp dụng đã có hóa đơn tiền phòng, hoặc còn một lần đổi giá chưa dùng trên hóa đơn nào. Lần đổi giá chưa dùng vẫn sửa được. (cũ FR23)
+- FR21.4 Chỉ sửa được hợp đồng còn hiệu lực. Hợp đồng đã kết thúc thì không gia hạn, không đổi số xe, người đại diện hay giá thuê.
+- FR21.5 Ngày kết thúc mới chỉ cần sau ngày bắt đầu (KT4), nên sửa được cả ngày lỡ nhập quá xa.
+- FR22.1 Bị từ chối nếu tháng áp dụng đã có hóa đơn tiền phòng, hoặc còn một lần đổi giá chưa dùng trên hóa đơn nào. Lần đổi giá chưa dùng vẫn sửa được: chưa tới tháng áp dụng thì sửa được cả số tiền và tháng, đã tới tháng áp dụng thì chỉ sửa được số tiền, chưa đổi tiếp sang tháng khác. (cũ FR23)
+- FR22.2 Tháng áp dụng không trước tháng bắt đầu hợp đồng và không quá 12 tháng sau tháng hiện tại. Hợp đồng chưa bắt đầu thì 12 tháng tính từ tháng bắt đầu.
 - FR27.1 Chưa có hóa đơn cuối hoặc chưa chọn lý do thì bị từ chối.
 - FR27.2 Lý do "khách trả phòng": mọi người đang ở phòng có ngày vào trước ngày trả phòng được ghi ngày rời bằng ngày trả phòng. Lý do "đổi cách thu": không ai bị ghi ngày rời. (cũ FR28)
 - FR30.1 Bị từ chối nếu hợp đồng đã có thanh toán, hóa đơn theo kỳ hoặc hóa đơn cuối. (Q-09; phần xóa kèm hóa đơn nhận phòng: cũ FR93)
@@ -530,7 +534,7 @@ Ghi chú khi trình diễn từng phần:
 1. Tạo tài khoản (FR102) nằm ở MD01, vì chưa có nó thì chủ trọ không đăng nhập được. Phần gắn tài khoản với người thuê (FR102.1) chỉ thử được sau MD03.
 2. Phần phải chờ module sau mới thử đủ:
    - Sau MD04: FR05.1 (hợp đồng), FR08.1, FR09, FR11.1 (hợp đồng), FR11.2.
-   - Sau MD07: FR22.1, FR30.1, FR38.3.
+   - Sau MD07: FR22.1 (phần kiểm hóa đơn), FR22.2 (chọn tháng đã qua mà chưa lập hóa đơn), FR30.1, FR38.3.
    - Sau MD08: phần khách trả dư của FR38.3.
    - Sau MD09: FR47 (khách trả phòng giữa tháng), FR65.2, FR66.1, FR67 (trừ cọc, cấn trừ), FR94.1.
    - Sau MD11: FR05.1 (sự cố), FR11.1 (sự cố).
@@ -650,3 +654,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, khớp code MD02, 01/01/2027 | KT2 ghi rõ tên dãy và mã phòng không phân biệt chữ hoa và chữ thường. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD03 và thiết kế hướng C, 01/01/2027 | Thêm FR58.4, FR68.1 đến FR68.4. FR11.2 thêm luật chuyển phòng của người đứng tên hợp đồng. KT4 chặn ngày rời sau ngày hiện tại. MD10 cần thêm MD04. Chờ Kỳ xem lại: luật mới ở KT4. Nhãn của hợp đồng qua ngày kết thúc (FR19.1) đổi từ "quá hạn" thành "hết hạn", nghĩa giữ nguyên, để không lẫn với hóa đơn "Quá hạn". Không thêm FR, màn hình hay bảng |
 | Lần 4, Kỳ chốt nhãn và trần giá, 01/01/2027 | Kỳ đồng ý nghĩa của nhãn "Nợ", "Quá hạn" (FR58.4), chữ "Khách nợ quá hạn" (FR68.2) và trần giá phòng. KT5 thêm mức tối đa 100.000.000đ một tháng cho giá phòng, giá thuê. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD04, 01/01/2027 | Thêm FR19.2, FR21.4, FR21.5, FR22.2. FR22.1 ghi rõ lần đổi giá chưa dùng sửa được những gì. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
