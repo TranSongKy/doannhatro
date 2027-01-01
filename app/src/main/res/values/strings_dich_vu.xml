@@ -4,9 +4,9 @@
     <string name="bang_gia">Bảng giá dịch vụ</string>
     <string name="gia_dien">Điện, mỗi kWh</string>
     <string name="gia_nuoc">Nước, mỗi m³</string>
-    <string name="gia_internet">Internet, mỗi phòng một tháng</string>
-    <string name="gia_rac">Rác, mỗi phòng một tháng</string>
-    <string name="gia_gui_xe">Gửi xe, mỗi xe một tháng</string>
+    <string name="gia_internet">Internet, phòng/tháng</string>
+    <string name="gia_rac">Rác, phòng/tháng</string>
+    <string name="gia_gui_xe">Gửi xe, xe/tháng</string>
     <string name="don_gia_goi_y">Không thu thì nhập 0</string>
     <!-- %1$s là giá gợi ý lấy từ HoaDonCalculator, để con số chỉ nằm một chỗ trong code. -->
     <string name="gia_dien_giai_thich">Giá gợi ý là %1$s: điện bậc 1 giá 1.901đ, cộng thuế 10%%. Luật không đặt giá tối đa cho mỗi kWh, chỉ cấm tổng tiền điện thu của người thuê vượt hóa đơn của điện lực (Thông tư 60/2025/TT-BCT). Giá điện hoặc thuế đổi thì sửa lại ở đây.</string>
