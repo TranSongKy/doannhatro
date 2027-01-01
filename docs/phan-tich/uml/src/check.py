@@ -23,6 +23,8 @@ sb=set(re.findall(r'\*\*(\w+)',srs[srs.index('## 12. '):srs.index('## 13. ')]))|
 exp={'TaiKhoan','DayTro','Phong','NguoiThue','HopDong','DichVu','ChiSoDienNuoc','HoaDon','ChiTietHoaDon','ThanhToan','SuCo','NhatKyHoatDong','CauHinh'}
 ok('ERD đúng 13 bảng',set(erd)==exp,str(len(erd)))
 ok('Cột ERD trùng thuộc tính CD1',erd==cd,f'{sum(map(len,erd.values()))} cột')
+tinh={(t,a) for t,b in re.findall(r'^  class (\w+) \{\n(.*?)^  \}',B['CD1'],re.S|re.M) for a in re.findall(r' /(\w+)$',b,re.M)}
+ok('Thuộc tính tính ra chỉ có ở CD1, không có trong ERD',tinh=={('DayTro','dsPhong'),('Phong','tenDay'),('Phong','trangThai')} and not any(a in erd[t] for t,a in tinh),f'{len(tinh)} thuộc tính')
 dd={}
 for m in re.finditer(r'^\*\*(\w+)\*\*: .*?\n\n(\|.*?)\n\n',md[md.index('### 4.3'):md.index('## 5. ')],re.S|re.M): dd[m[1]]=re.findall(r'^\| (\w+) \|',m[2],re.M)[0:]
 dd={k:[x for x in v if x!='Cột'] for k,v in dd.items()}
