@@ -33,9 +33,10 @@ Chưa có dữ liệu.
 
 ## Git
 - Repo: https://github.com/TranSongKy/doannhatro (private)
-- `main` và `develop` (01/01/2027): tài liệu, khung project, MD01 đến MD06, giao diện mới. Build debug và 130 unit test qua trên cloud sau khi gộp; chưa chạy lại test máy ảo trên bản gộp.
-- Đã gộp, còn giữ nhánh: `feature/phan-tich-ky`, `khung-project-ky`, `dang-nhap-phan-quyen-ky`, `day-phong-ky`, `nguoi-thue-ky`, `giao-dien-ky`, `hop-dong-ky`, `dien-nuoc-ky`
-- Đang làm, chưa gộp: `feature/hoa-don-ky` (MD07)
+- `develop` (01/01/2027): tài liệu, khung project, MD01 đến MD07, giao diện mới. Build debug và 186 unit test qua trên cloud sau khi gộp; chưa chạy lại test máy ảo trên bản gộp.
+- `main`: như `develop` nhưng mới tới MD06, chưa có MD07; merge tiếp phải hỏi Kỳ
+- Đã gộp, còn giữ nhánh: `feature/phan-tich-ky`, `khung-project-ky`, `dang-nhap-phan-quyen-ky`, `day-phong-ky`, `nguoi-thue-ky`, `giao-dien-ky`, `hop-dong-ky`, `dien-nuoc-ky`, `hoa-don-ky`
+- Nhánh chưa gộp: không có
 - Laptop: NhaTroDoAn còn ở nhánh `feature/khung-project-ky`, cần fetch rồi chuyển sang `develop`; bản sao lưu là NhaTroDoAn-backup
 - PR đang mở: không. Đã merge: PR #1 (Bước 1 GĐ0 vào `develop`), PR #2 (`develop` vào `main`)
 - Tag gần nhất: chưa có

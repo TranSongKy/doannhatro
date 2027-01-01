@@ -169,3 +169,4 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 - Giá thuê đang áp dụng mà chưa lên hóa đơn thì chỉ sửa được số tiền, chưa đổi tiếp sang tháng mới. M4-04 và M4-07 (dời tháng đổi giá khi chọn nhầm) làm cùng MD07.
 - MD05 và MD06 code chung một thread, chấm chung một lần để tiết kiệm token.
 - 01/01/2027 18:03: MD05, MD06 PASS ở 0e993c4 (0 Blocker, 0 Major, 7 Minor). Giữ mốc nhắc ngày chốt (1–15 nhắc tháng trước, 16–28 nhắc tháng đó) và luật chốt lần lượt từng tháng; ORCHESTRATOR tự quyết theo Reviewer, chờ báo Kỳ.
+- 01/01/2027 20:15: MD07 (hóa đơn) PASS, 0 Blocker, 0 Major, 5 Minor. Lập hóa đơn từng phòng, giữ nguyên; lập hàng loạt hoặc nút "Lưu và sang phòng kế" là chức năng mới, chờ Kỳ quyết.
