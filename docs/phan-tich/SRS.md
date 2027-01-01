@@ -230,7 +230,7 @@ Tiêu chí chấp nhận:
 - FR58.1 Số tiền lớn hơn số còn lại của hóa đơn thì bị từ chối. (cũ FR59, Q-03)
 - FR58.2 Số còn lại = tổng tiền − khoản giảm − các lần thanh toán, thấp nhất là 0đ. (cũ FR60)
 - FR58.3 Còn lại 0đ là "đã thu đủ"; còn lại và đã có thanh toán là "thu một phần"; trường hợp khác là "chưa thu". (cũ FR61)
-- FR58.4 Nhãn của hóa đơn trên màn hình: "Đã thu" khi số còn lại là 0đ; "Quá hạn" khi số còn lại lớn hơn 0đ và ngày hiện tại sau hạn đóng (FR63.1); "Nợ" khi số còn lại lớn hơn 0đ và ngày hiện tại chưa qua hạn đóng. Hóa đơn "thu một phần" (FR58.3) hiện thêm số đã đóng và số còn lại. Nghĩa của "Nợ" và "Quá hạn" chờ Kỳ xem lại.
+- FR58.4 Nhãn của hóa đơn trên màn hình: "Đã thu" khi số còn lại là 0đ; "Quá hạn" khi số còn lại lớn hơn 0đ và ngày hiện tại sau hạn đóng (FR63.1); "Nợ" khi số còn lại lớn hơn 0đ và ngày hiện tại chưa qua hạn đóng. Hóa đơn "thu một phần" (FR58.3) hiện thêm số đã đóng và số còn lại.
 - FR63.1 Hạn đóng là ngày 5 của tháng liền sau kỳ với hóa đơn theo kỳ, ngày bắt đầu hợp đồng với hóa đơn nhận phòng, ngày trả phòng với hóa đơn cuối. Nợ tính từ ngày liền sau hạn. (cũ FR62)
 - FR65.1 Chỉ cấn trừ được giữa các hóa đơn của cùng một hợp đồng. (Q-02)
 - FR65.2 Việc sửa chỉ số, xóa thanh toán hoặc xóa hóa đơn mà làm số cần hoàn còn lại nhỏ hơn 0đ thì bị từ chối. (cũ FR97, Q-04)
@@ -246,7 +246,7 @@ Tiêu chí chấp nhận:
 Tiêu chí chấp nhận:
 - FR67.1 Chọn một năm thì thấy biểu đồ doanh thu 12 tháng của năm đó. (cũ FR69)
 - FR68.1 Trang chính hiện thêm số phòng đang thuê, số phòng bảo trì, và mỗi phòng một hình cửa theo trạng thái trống, đang thuê hoặc bảo trì (FR09), xếp theo dãy.
-- FR68.2 Cạnh tổng nợ hiện số phòng có hóa đơn đã qua hạn đóng và nút mở danh sách nợ (FR63). Nhãn của tổng này là "Khách nợ quá hạn". Chữ của nhãn chờ Kỳ xem lại.
+- FR68.2 Cạnh tổng nợ hiện số phòng có hóa đơn đã qua hạn đóng và nút mở danh sách nợ (FR63). Nhãn của tổng này là "Khách nợ quá hạn".
 - FR68.3 Khi có ít nhất một hợp đồng sắp hết hạn theo FR19, trang chính hiện số hợp đồng đó. Không có thì không hiện.
 - FR68.4 Trang chính hiện biểu đồ cột tiền thu 12 tháng, cùng cách tính với FR67.1.
 
@@ -272,7 +272,7 @@ Tiêu chí chấp nhận:
 | KT2 | Tên dãy, mã phòng, tên đăng nhập không trùng. Tên dãy và mã phòng không phân biệt chữ hoa và chữ thường: "A01" và "a01" là trùng, "Dãy A" và "dãy a" là trùng |
 | KT3 | Mật khẩu của mọi tài khoản có ít nhất 6 ký tự |
 | KT4 | Ngày kết thúc sau ngày bắt đầu; ngày trả phòng không trước ngày bắt đầu; ngày rời không trước ngày vào và không sau ngày hiện tại; ngày trả phòng và ngày trả tiền không sau ngày hiện tại |
-| KT5 | Giá phòng, giá thuê, số tiền thanh toán lớn hơn 0; tiền cọc, đơn giá, số xe, chỉ số từ 0 trở lên |
+| KT5 | Giá phòng, giá thuê lớn hơn 0 và không quá 100.000.000đ một tháng; số tiền thanh toán lớn hơn 0; tiền cọc, đơn giá, số xe, chỉ số từ 0 trở lên |
 | KT6 | Đủ 5 đơn giá dịch vụ trước khi lập hóa đơn theo kỳ hoặc hóa đơn cuối |
 | KT7 | Người đại diện là người đang ở phòng của hợp đồng |
 
@@ -648,4 +648,5 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, bổ sung ngày lập, 01/01/2027 | Kỳ chọn thêm ngày lập hóa đơn: thêm FR40.8, FR57.2, FR110.2, sửa FR38.3, ca T1, S2 và mục 12. Kỳ chốt giữ quy tắc FR94.3, 13 bảng. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD01, 01/01/2027 | Thêm FR02.6, FR101.2, sửa ca P9. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD02, 01/01/2027 | KT2 ghi rõ tên dãy và mã phòng không phân biệt chữ hoa và chữ thường. Không thêm FR, màn hình hay bảng |
-| Lần 4, khớp code MD03 và thiết kế hướng C, 01/01/2027 | Thêm FR58.4, FR68.1 đến FR68.4. FR11.2 thêm luật chuyển phòng của người đứng tên hợp đồng. KT4 chặn ngày rời sau ngày hiện tại. MD10 cần thêm MD04. Chờ Kỳ xem lại: nghĩa nhãn "Nợ", "Quá hạn", chữ "Khách nợ quá hạn", luật mới ở KT4. Nhãn của hợp đồng qua ngày kết thúc (FR19.1) đổi từ "quá hạn" thành "hết hạn", nghĩa giữ nguyên, để không lẫn với hóa đơn "Quá hạn". Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD03 và thiết kế hướng C, 01/01/2027 | Thêm FR58.4, FR68.1 đến FR68.4. FR11.2 thêm luật chuyển phòng của người đứng tên hợp đồng. KT4 chặn ngày rời sau ngày hiện tại. MD10 cần thêm MD04. Chờ Kỳ xem lại: luật mới ở KT4. Nhãn của hợp đồng qua ngày kết thúc (FR19.1) đổi từ "quá hạn" thành "hết hạn", nghĩa giữ nguyên, để không lẫn với hóa đơn "Quá hạn". Không thêm FR, màn hình hay bảng |
+| Lần 4, Kỳ chốt nhãn và trần giá, 01/01/2027 | Kỳ đồng ý nghĩa của nhãn "Nợ", "Quá hạn" (FR58.4), chữ "Khách nợ quá hạn" (FR68.2) và trần giá phòng. KT5 thêm mức tối đa 100.000.000đ một tháng cho giá phòng, giá thuê. Không thêm FR, màn hình hay bảng |

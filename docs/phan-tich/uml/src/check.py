@@ -37,12 +37,12 @@ ok('Mỗi khóa ngoại có một quan hệ trên ERD và CD1',len(fk)==rel==rel
 cl={}
 for n in('CD2a','CD2b','CD2c','CD2d'):
     for k in re.findall(r'^  class (\w+)',B[n],re.M):cl.setdefault(k,set())
-    for k,b in re.findall(r'^  class (\w+) \{\n(.*?)^  \}',B[n],re.S|re.M):cl[k]|=set(re.findall(r'\+(\w+)\(',b))
+    for k,b in re.findall(r'^  class (\w+) \{\n(.*?)^  \}',B[n],re.S|re.M):cl[k]|=set(re.findall(r'[-+#~](\w+)\(',b))
 for n in('CD2a','CD2b'):
     for _ in range(3):
         for a,b in re.findall(r'^  (\w+) <\|-- (\w+)',B[n],re.M):cl[b]|=cl[a]  # ham ke thua
 bad=[];cnt=0
-for n in('SQ1','SQ2','SQ3'):
+for n in('SQ1','SQ2','SQ3','SQ4'):
     P=dict(re.findall(r'participant (\w+) as (\w+)',B[n]))
     bad+=[(n,p) for p in P.values() if p not in cl]
     for a,b,m in re.findall(r'^\s+(\w+)->>(\w+): (.*)$',B[n],re.M):
@@ -51,7 +51,7 @@ for n in('SQ1','SQ2','SQ3'):
             cnt+=1
             if f[1] not in cl[P[b]]:bad.append((n,P[b],f[1]))
         elif b in P and a in P:bad.append((n,m))
-ok('Lớp và hàm trong SQ1 đến SQ3 có trong class diagram',not bad,f'{cnt} lời gọi'+(str(bad) if bad else ''))
+ok('Lớp và hàm trong SQ1 đến SQ4 có trong class diagram',not bad,f'{cnt} lời gọi'+(str(bad) if bad else ''))
 mh=re.findall(r'^\| (MH\d\d) [^|]*\| (\w+)',md,re.M);ok('Đủ 16 màn hình, Activity có trong CD2a hoặc CD2b',len(set(mh))==16 and all(a in cl for _,a in mh),f'{len(set(mh))}/16')
 sec=md[md.index('## 5. '):];mr=re.findall(r'^\| (\d+)\. (MD\d\d) [^|]*\| ([^|]*) \| ([^|]*) \| ([^|]*) \| ([^|]*) \|',sec,re.M)
 seen=set();o=True
