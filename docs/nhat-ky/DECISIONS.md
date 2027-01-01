@@ -112,3 +112,60 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 ## 01/01/2027 06:50, tự duyệt MD01 (0 Blocker, 0 Major, 5 Minor, Kỳ xem lại được)
 - Bằng chứng: JUnit 43/43, máy ảo Android 7 đạt 12/12, Reviewer chạy lại khớp. Đang sửa Minor. Chưa chạy trên laptop và Android 15 trở lên.
 - Mật khẩu mới phải khác mật khẩu cũ: giữ, thành tiêu chí của FR101.
+
+## 01/01/2027 07:47, tự duyệt MD02 (0 Blocker, 0 Major, 4 Minor, Kỳ xem lại được)
+- Bằng chứng: JUnit 58/58, lint 0 lỗi, máy ảo Android 7 đạt 24/24 khi Reviewer chạy lại một lượt. Đang sửa Minor. Chưa chạy trên laptop, điện thoại thật và Android 15 trở lên.
+- Mã phòng không phân biệt hoa thường (A01 và a01 là trùng): giữ, ghi vào KT2.
+- Tìm kiếm không dấu ("day a" không ra "Dãy A"): để vậy, muốn có thì làm sau.
+- CHỜ KỲ XEM LẠI: giá phòng tối đa 100 triệu một tháng, là quy tắc ngoài SRS để chặn gõ thừa số 0. Code đang dùng, SRS chưa ghi.
+
+## 01/01/2027 09:10, tự quyết: xử lý xoay máy bằng configChanges (Kỳ xem lại được)
+- Bỏ lớp ScreenRotation (khóa xoay 3,5 giây), khai báo configChanges cho 7 Activity trong Manifest. Lý do: ít code hơn, hết 3 lỗi Minor M2-05, M2-06, M2-07, app không có layout riêng cho màn hình ngang. Mọi form sau theo mẫu này.
+
+## 01/01/2027 10:30, Kỳ yêu cầu: dùng GRAPHIFY (bản đầy đủ ở tin cmsg_017rKhN89cxprW1ZeWDVwzWuTjM2os6EsocWBziBhWixxs)
+1. Chỉ cài package `graphifyy`. Lần dựng đầu: ước lượng trước, CHỜ KỲ đồng ý mới chạy.
+2. Sau mỗi commit PASS review: `graphify --update`, không dựng lại từ đầu. Đồ thị cũ hơn commit mới nhất thì update trước khi dùng để review.
+3. Tra bằng `graphify query ... --budget 2000`, `path`, `explain` thay vì mở cả file. Kết luận quan trọng phải mở file gốc xác nhận, ghi kèm source_location.
+4. Reviewer thêm mục J (Truy vết): node mồ côi là lỗi Major. FR của module chưa tới lượt thì tính là "chưa làm tới" (cách hiểu của coordinator).
+5. graphify-out/ vào .gitignore, chỉ commit GRAPH_REPORT.md vào docs/ ở mỗi mốc lớn. Quá 500 file thì dừng hỏi Kỳ.
+6. Đồ thị dựng xong lúc 10:41 từ commit 3bcecb6. Cách tra và cập nhật: graphify/README.md. KHÔNG chạy thẳng `graphify --update` (graphify không đọc XML, lệnh đó làm mất phần nối truy vết), dùng graph.py prepare rồi finish. Cập nhật lại SRS hoặc UML tốn khoảng 130.000 token mỗi lần, nên gom nhiều lần sửa.
+
+## 01/01/2027 10:55, Kỳ yêu cầu: THIẾT KẾ GIAO DIỆN trước khi code màn hình mới (bản đầy đủ ở tin cmsg_017rKhN89cxprW1ZeWDVwzWuTtRK8ekPUP7KmVHUSuDR4z)
+1. Bước 1: 3 hướng phong cách, CHỜ KỲ chọn. Bước 2: DESIGN.md và themes, colors, dimens, styles, strings. Bước 3: làm lại các màn đã có, chỉ đổi phần hiển thị, không đổi logic hay CSDL. Bước 4: ảnh trước/sau, chạy lại toàn bộ test, Reviewer chấm mục K (Thẩm mỹ), tối đa 2 vòng sửa, gửi Kỳ bộ ảnh.
+2. Màn hình mới nào cũng theo DESIGN.md. Lệch design system là lỗi Major. MD04 trở đi chờ xong Bước 2.
+3. Thread thiết kế và áp dụng thiết kế chạy effort HIGH. Ưu tiên: luật project > android-design-guidelines > impeccable > taste.
+4. Tiết kiệm: đã dùng 45% giới hạn tuần. Làm kỹ dashboard chủ trọ, danh sách phòng, thẻ hóa đơn; màn khác chỉ áp design system.
+
+## 01/01/2027 11:12, tự duyệt MD03 (0 Blocker, 0 Major, 3 Minor, Kỳ xem lại được)
+- Bằng chứng: JUnit 70/70, lint 0 lỗi, máy ảo Android 7 đạt 59/59, Reviewer chạy lại khớp. Chưa chạy trên laptop, điện thoại thật, Android 15 trở lên, TalkBack thật.
+- Người đang đứng tên hợp đồng không chuyển phòng được, phải đổi người đại diện trước: giữ, sẽ ghi vào FR11.2.
+- Tự quyết: chặn ngày rời ở tương lai (M3-01), sẽ ghi vào KT4. Lý do: nhận ngày tương lai thì app coi người đó đã rời ngay dù còn ở.
+- Gom sửa SRS và UML (FR11.2, KT4, FR68, trần giá phòng, 8 mục lệch UML của MD03, MH06 dùng ConfirmDeleteDialog ở UML dòng 1237) vào MỘT lần sau khi Kỳ chọn hướng thiết kế, vì mỗi lần cập nhật đồ thị tốn khoảng 130.000 token mỗi file.
+
+## 01/01/2027 11:13, Kỳ chọn hướng thiết kế C "Dãy phòng"
+- Xanh lá, font Be Vietnam Pro, trang chính vẽ 2 dãy trọ với 20 cửa theo trạng thái thật. Trang chính hiện thêm so với FR68, sẽ bổ sung SRS theo DESIGN.md. Nhánh: feature/giao-dien-ky, tách từ feature/nguoi-thue-ky.
+
+## 01/01/2027 11:26, Bước 2 thiết kế xong: DESIGN.md (commit 6aef63b, nhánh feature/giao-dien-ky)
+- File: DESIGN.md ở gốc repo, bản sao THIET-KE/DESIGN.md. Có bản tối. Log: THIET-KE/log/buoc-2.txt (build đạt, JUnit 70/70, lint 0 lỗi).
+- Nhãn hóa đơn: "Nợ" = chưa đóng đủ, còn trong hạn; "Quá hạn" = chưa đóng đủ, đã qua hạn đóng (FR63.1); "Đã thu" = còn lại 0đ. CHỜ KỲ xem lại.
+- Trang chính ghi "Khách nợ quá hạn" thay "Khách còn nợ" trong ảnh hướng C, vì FR68 chỉ cộng hóa đơn đã qua hạn. CHỜ KỲ xem lại.
+
+## 01/01/2027 12:35, Bước 3 thiết kế xong: làm lại các màn đã có (commit e81f3f4, nhánh feature/giao-dien-ky)
+- Bằng chứng: JUnit 71/71, lint 0 lỗi, máy ảo Android 7 đạt 60/60 trong một lượt. Ảnh và log ở THIET-KE/. Chưa chạy trên điện thoại thật và Android 15 trở lên. Chưa review.
+- Tự chọn, Kỳ xem lại được: tài khoản (đổi mật khẩu, đăng xuất) nằm cuối trang chính thay vì hình tròn góc trên; thẻ phòng chỉ ghi số tiền, bỏ chữ "/tháng" cho vừa máy nhỏ; màn đăng nhập không tự bật bàn phím.
+- Nhãn hợp đồng: "Sắp hết hạn", "Hết hạn". "Quá hạn" chỉ dùng cho hóa đơn.
+
+## 01/01/2027 12:56, Kỳ trả lời 4 câu: đồng ý hết
+1. Nhãn "Nợ" là chưa đóng đủ nhưng còn hạn, "Quá hạn" là đã trễ hạn đóng.
+2. Trang chính ghi "Khách nợ quá hạn".
+3. Giữ trần giá phòng 100 triệu một tháng, ghi vào SRS (KT5). MD04 dùng cùng mức cho giá thuê.
+4. Class hỗ trợ dùng chung không gắn FR (BackgroundTask, FormErrors, FormatUtils, InputException, StateException, TextChangeWatcher, UiText, DateField) được miễn lỗi Major ở mục J.
+
+## 01/01/2027 13:29, thiết kế: sửa xong review vòng 1 (commit cc04f0e, nhánh feature/giao-dien-ky)
+- Sửa GD-01 đến GD-05, GD-07 đến GD-09; GD-06 chờ MD13. JUnit 74/74, lint 0 lỗi, máy ảo Android 7 60/60 trong một lượt. Chưa chấm lại.
+- Thêm ngoài danh sách: nút hình ở tên dãy đổi sang màu xanh cho đúng ảnh hướng C. Các chỗ còn lệch ảnh ghi đủ ở THIET-KE/soi-man-hinh.md, Kỳ xem lại được.
+
+## 01/01/2027 15:20, tự duyệt giao diện mới (cc04f0e) và MD04 (4a406ec), 0 Blocker, 0 Major, Kỳ xem lại được
+- Giá thuê đang áp dụng mà chưa lên hóa đơn thì chỉ sửa được số tiền, chưa đổi tiếp sang tháng mới. M4-04 và M4-07 (dời tháng đổi giá khi chọn nhầm) làm cùng MD07.
+- MD05 và MD06 code chung một thread, chấm chung một lần để tiết kiệm token.
+- 01/01/2027 18:03: MD05, MD06 PASS ở 0e993c4 (0 Blocker, 0 Major, 7 Minor). Giữ mốc nhắc ngày chốt (1–15 nhắc tháng trước, 16–28 nhắc tháng đó) và luật chốt lần lượt từng tháng; ORCHESTRATOR tự quyết theo Reviewer, chờ báo Kỳ.

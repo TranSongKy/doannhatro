@@ -2,7 +2,13 @@
 Cập nhật: 01/01/2027. Điều phối: Orchestrator.
 
 ## Đang ở đâu
-**Hiện tại (01/01/2027 07:12):** Giai đoạn 0. Bước 1 Kỳ đã duyệt; Bước 2 (SOURCES.md) và Bước 3 (SRS.md, 48 FR) tự duyệt theo ủy quyền, Kỳ xem lại được. UML.md và CASE.md PASS review, tự duyệt theo ủy quyền. Kỳ đã trả lời 5 câu (DECISIONS 02:20). Đã thêm cột ngày lập hóa đơn. MD01 (đăng nhập, phân quyền) đã PASS, sửa xong lỗi nhỏ (c3fcc2e). BUILDER đang code MD02 dãy và phòng (feature/day-phong-ky). TEST RUNNER chờ Kỳ liên kết thư mục NhaTroDoAn. File .docx tạm dừng.
+**Hiện tại (01/01/2027 15:20):** Giai đoạn 2, làm phần nền. GĐ0 xong (SRS 48 FR, SOURCES, CASE), SRS và UML khớp code tới MD04 ở 95b69c4.
+- MD01 đăng nhập, MD02 dãy và phòng, MD03 người thuê: PASS review (df8e5ea).
+- Giao diện hướng C: đã làm lại mọi màn có sẵn, sửa vòng 1 xong (cc04f0e), REVIEWER: PASS.
+- MD04 hợp đồng: PASS review (4a406ec, feature/hop-dong-ky, 103 unit test, 88 test máy ảo).
+- Đang làm: BUILDER code MD05 bảng giá và MD06 chốt điện nước (feature/dien-nuoc-ky).
+- Kế tiếp: MD07 hóa đơn (kèm M4-04, M4-07).
+- TEST RUNNER chờ Kỳ liên kết thư mục NhaTroDoAn; test chạy trên máy ảo cloud. File .docx tạm dừng.
 
 | # | Việc | Agent | Trạng thái |
 |---|---|---|---|
@@ -27,10 +33,9 @@ Chưa có dữ liệu.
 
 ## Git
 - Repo: https://github.com/TranSongKy/doannhatro (private)
-- Nhánh: `main` (chỉ có LICENSE), `develop` (.gitignore, README, docs/), `feature/phan-tich-ky` (đã push, chưa merge: hồ sơ case đồng bộ, SOURCES, SRS lần 4, UML và ERD)
-- Nhánh hiện tại: tài liệu `feature/phan-tich-ky`, code `feature/dang-nhap-phan-quyen-ky`
-- `feature/khung-project-ky`: khung project Android Studio, Gradle Groovy (31f9e71), chưa merge
-- `feature/dang-nhap-phan-quyen-ky`: MD01 (c3fcc2e), PASS review, chưa merge, tách từ khung project; module sau tách từ đây
-- Laptop: NhaTroDoAn đã nối GitHub, đang ở nhánh `feature/khung-project-ky`; bản sao lưu là NhaTroDoAn-backup
-- PR đang mở: PR #2 (`develop` → `main`), để mở tới khi xong GĐ0 rồi hỏi Kỳ merge và gắn tag v0.1-phan-tich. Đã merge: PR #1 (Bước 1 GĐ0) vào `develop`
+- `main` và `develop` (01/01/2027): tài liệu, khung project, MD01 đến MD06, giao diện mới. Build debug và 130 unit test qua trên cloud sau khi gộp; chưa chạy lại test máy ảo trên bản gộp.
+- Đã gộp, còn giữ nhánh: `feature/phan-tich-ky`, `khung-project-ky`, `dang-nhap-phan-quyen-ky`, `day-phong-ky`, `nguoi-thue-ky`, `giao-dien-ky`, `hop-dong-ky`, `dien-nuoc-ky`
+- Đang làm, chưa gộp: `feature/hoa-don-ky` (MD07)
+- Laptop: NhaTroDoAn còn ở nhánh `feature/khung-project-ky`, cần fetch rồi chuyển sang `develop`; bản sao lưu là NhaTroDoAn-backup
+- PR đang mở: không. Đã merge: PR #1 (Bước 1 GĐ0 vào `develop`), PR #2 (`develop` vào `main`)
 - Tag gần nhất: chưa có
