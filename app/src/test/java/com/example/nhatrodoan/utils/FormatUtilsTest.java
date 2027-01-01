@@ -1,0 +1,41 @@
+package com.example.nhatrodoan.utils;
+
+import static org.junit.Assert.assertEquals;
+
+import org.junit.Test;
+
+import java.util.Locale;
+
+public class FormatUtilsTest {
+
+    @Test
+    public void formatMoney_chamHangNghin() {
+        assertEquals("0đ", FormatUtils.formatMoney(0));
+        assertEquals("999đ", FormatUtils.formatMoney(999));
+        assertEquals("1.800.000đ", FormatUtils.formatMoney(1_800_000));
+        assertEquals("2.692.372đ", FormatUtils.formatMoney(2_692_372));
+    }
+
+    @Test
+    public void formatMoney_khongTheoNgonNguMay() {
+        Locale cu = Locale.getDefault();
+        try {
+            for (String ma : new String[]{"en-US", "vi-VN", "fr-FR", "ar-EG"}) {
+                Locale.setDefault(Locale.forLanguageTag(ma));
+                assertEquals(ma, "1.800.000đ", FormatUtils.formatMoney(1_800_000));
+            }
+        } finally {
+            Locale.setDefault(cu);
+        }
+    }
+
+    @Test
+    public void parseMoney_docSoNguyen_chuSaiThanhKhong() {
+        assertEquals(1_800_000, FormatUtils.parseMoney(" 1800000 "));
+        assertEquals(0, FormatUtils.parseMoney(null));
+        assertEquals(0, FormatUtils.parseMoney(""));
+        assertEquals(0, FormatUtils.parseMoney("-5"));
+        assertEquals(0, FormatUtils.parseMoney("1,5"));
+        assertEquals(Long.MAX_VALUE, FormatUtils.parseMoney("99999999999999999999"));
+    }
+}

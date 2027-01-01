@@ -1,0 +1,252 @@
+package com.example.nhatrodoan.utils;
+
+import android.content.Context;
+
+import com.example.nhatrodoan.R;
+import com.example.nhatrodoan.database.DatabaseHelper;
+import com.example.nhatrodoan.database.DayTroDao;
+import com.example.nhatrodoan.database.PhongDao;
+import com.example.nhatrodoan.models.DayTro;
+import com.example.nhatrodoan.models.Phong;
+import com.example.nhatrodoan.models.TaiKhoan;
+
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Xử lý dãy và phòng. Chỉ chủ trọ được dùng, hàm nào cũng kiểm quyền trước.
+ * Dãy, phòng không nằm trong danh sách phải ghi nhật ký (FR108.1).
+ */
+public class NhaTroManager {
+
+    /** Tên các ô nhập, dùng khi báo ô nào sai. */
+    public static final String TRUONG_TEN_DAY = "tenDay";
+    public static final String TRUONG_DAY = "idDayTro";
+    public static final String TRUONG_MA_PHONG = "maPhong";
+    public static final String TRUONG_GIA = "giaNiemYet";
+
+    /** 100 triệu đồng một tháng. Chặn trường hợp gõ thừa nhiều số 0. */
+    public static final long GIA_TOI_DA = 100_000_000L;
+
+    private final DatabaseHelper dbHelper;
+    private final DayTroDao dayTroDao;
+    private final PhongDao phongDao;
+    private final SessionManager session;
+
+    public NhaTroManager(Context context) {
+        this(DatabaseHelper.getInstance(context), SessionManager.getInstance());
+    }
+
+    private NhaTroManager(DatabaseHelper dbHelper, SessionManager session) {
+        this(dbHelper, new DayTroDao(dbHelper), new PhongDao(dbHelper), session);
+    }
+
+    /** Unit test dùng hàm tạo này để đưa DAO giả vào. */
+    NhaTroManager(DatabaseHelper dbHelper, DayTroDao dayTroDao, PhongDao phongDao,
+                  SessionManager session) {
+        this.dbHelper = dbHelper;
+        this.dayTroDao = dayTroDao;
+        this.phongDao = phongDao;
+        this.session = session;
+    }
+
+    // ----- Dãy (FR04) -----
+
+    public List<DayTro> getAllDayTro() {
+        requireChuTro();
+        return dayTroDao.getAll();
+    }
+
+    /**
+     * Dãy kèm các phòng khớp, để hiện lên MH03 (FR08).
+     * Dãy không có phòng nào khớp thì chỉ hiện khi không lọc trạng thái và tên dãy khớp từ khóa,
+     * nhờ vậy dãy chưa có phòng vẫn sửa, xóa được.
+     */
+    public List<DayTro> searchDayTro(String tuKhoa, String trangThai) {
+        List<Phong> dsPhong = searchPhong(tuKhoa, trangThai);
+        List<DayTro> ketQua = new ArrayList<>();
+        for (DayTro d : dayTroDao.getAll()) {
+            d.setDsPhong(getPhongOfDay(dsPhong, d.getId()));
+            boolean khopTenDay = trangThai == null && contains(d.getTenDay(), tuKhoa);
+            if (khopTenDay || !d.getDsPhong().isEmpty()) {
+                ketQua.add(d);
+            }
+        }
+        return ketQua;
+    }
+
+    /** Thêm dãy khi id = 0, ngược lại là sửa. */
+    public void saveDayTro(DayTro d) {
+        requireChuTro();
+        d.setTenDay(InputValidator.requireText(
+                d.getTenDay(), TRUONG_TEN_DAY, R.string.loi_thieu_ten_day));
+        dbHelper.runInTransaction(() -> {
+            requireTenDayChuaDung(d);
+            if (d.getId() == 0) {
+                dayTroDao.insert(d);
+            } else {
+                requireDayTro(d.getId());
+                dayTroDao.update(d);
+            }
+        });
+    }
+
+    /** Chỉ xóa dãy không còn phòng (FR04.1). */
+    public void deleteDayTro(long id) {
+        requireChuTro();
+        // Kiểm và xóa chung một transaction, để không có phòng nào chen vào giữa hai bước.
+        dbHelper.runInTransaction(() -> {
+            if (phongDao.hasPhongInDay(id)) {
+                throw new StateException(R.string.loi_xoa_day_con_phong);
+            }
+            dayTroDao.delete(id);
+        });
+    }
+
+    // ----- Phòng (FR05, FR08, FR09) -----
+
+    /**
+     * Phòng khớp từ khóa (theo tên dãy hoặc mã phòng) và đúng trạng thái đang lọc.
+     *
+     * @param tuKhoa    rỗng là không tìm theo chữ
+     * @param trangThai null là mọi trạng thái
+     */
+    public List<Phong> searchPhong(String tuKhoa, String trangThai) {
+        requireChuTro();
+        List<Phong> ketQua = new ArrayList<>();
+        for (Phong p : phongDao.getAll()) {
+            boolean khopTuKhoa = contains(p.getTenDay(), tuKhoa) || contains(p.getMaPhong(), tuKhoa);
+            boolean khopTrangThai = trangThai == null || trangThai.equals(p.getTrangThai());
+            if (khopTuKhoa && khopTrangThai) {
+                ketQua.add(p);
+            }
+        }
+        return ketQua;
+    }
+
+    public Phong getPhong(long id) {
+        requireChuTro();
+        return requirePhong(id);
+    }
+
+    /** Thêm phòng khi id = 0, ngược lại là sửa. Giá thuê trong hợp đồng cũ không đổi theo. */
+    public void savePhong(Phong p) {
+        requireChuTro();
+        if (p.getIdDayTro() == 0) {
+            throw new InputException(TRUONG_DAY, R.string.loi_thieu_day);
+        }
+        p.setMaPhong(InputValidator.requireText(
+                p.getMaPhong(), TRUONG_MA_PHONG, R.string.loi_thieu_ma_phong));
+        InputValidator.requirePositive(p.getGiaNiemYet(), TRUONG_GIA, R.string.loi_gia_phong);
+        if (p.getGiaNiemYet() > GIA_TOI_DA) {
+            throw new InputException(TRUONG_GIA, R.string.loi_gia_phong_qua_lon);
+        }
+        dbHelper.runInTransaction(() -> {
+            requireDayTro(p.getIdDayTro());
+            requireMaPhongChuaDung(p);
+            if (p.getId() == 0) {
+                phongDao.insert(p);
+            } else {
+                requirePhong(p.getId());
+                phongDao.update(p);
+            }
+        });
+    }
+
+    /** Chỉ xóa phòng chưa từng có hợp đồng, người thuê, sự cố (FR05.1). */
+    public void deletePhong(long id) {
+        requireChuTro();
+        dbHelper.runInTransaction(() -> {
+            if (phongDao.hasHopDong(id)) {
+                throw new StateException(R.string.loi_xoa_phong_co_hop_dong);
+            }
+            if (phongDao.hasNguoiThue(id)) {
+                throw new StateException(R.string.loi_xoa_phong_co_nguoi_thue);
+            }
+            if (phongDao.hasSuCo(id)) {
+                throw new StateException(R.string.loi_xoa_phong_co_su_co);
+            }
+            phongDao.delete(id);
+        });
+    }
+
+    /** Chỉ đổi được khi phòng không có hợp đồng còn hiệu lực (FR09.1). */
+    public void updateBaoTri(long idPhong, boolean baoTri) {
+        requireChuTro();
+        dbHelper.runInTransaction(() -> {
+            if (Phong.TRANG_THAI_DANG_THUE.equals(requirePhong(idPhong).getTrangThai())) {
+                throw new StateException(R.string.loi_bao_tri_dang_thue);
+            }
+            phongDao.updateBaoTri(idPhong, baoTri);
+        });
+    }
+
+    // ----- Hàm phụ -----
+
+    private void requireChuTro() {
+        session.requireRole(TaiKhoan.VAI_TRO_CHU_TRO);
+    }
+
+    private Phong requirePhong(long id) {
+        Phong p = phongDao.getById(id);
+        if (p == null) {
+            throw new StateException(R.string.loi_khong_tim_thay_phong);
+        }
+        return p;
+    }
+
+    private void requireDayTro(long id) {
+        for (DayTro d : dayTroDao.getAll()) {
+            if (d.getId() == id) {
+                return;
+            }
+        }
+        throw new StateException(R.string.loi_khong_tim_thay_day);
+    }
+
+    /** So mã để khi sửa không tự báo trùng với chính nó. */
+    private void requireTenDayChuaDung(DayTro dangLuu) {
+        for (DayTro d : dayTroDao.getAll()) {
+            if (d.getId() != dangLuu.getId() && isSame(d.getTenDay(), dangLuu.getTenDay())) {
+                throw new InputException(TRUONG_TEN_DAY, R.string.loi_trung_ten_day);
+            }
+        }
+    }
+
+    private void requireMaPhongChuaDung(Phong dangLuu) {
+        for (Phong p : phongDao.getAll()) {
+            if (p.getId() != dangLuu.getId() && isSame(p.getMaPhong(), dangLuu.getMaPhong())) {
+                throw new InputException(TRUONG_MA_PHONG, R.string.loi_trung_ma_phong);
+            }
+        }
+    }
+
+    private static List<Phong> getPhongOfDay(List<Phong> dsPhong, long idDayTro) {
+        List<Phong> ketQua = new ArrayList<>();
+        for (Phong p : dsPhong) {
+            if (p.getIdDayTro() == idDayTro) {
+                ketQua.add(p);
+            }
+        }
+        return ketQua;
+    }
+
+    private static boolean contains(String chu, String tuKhoa) {
+        return normalize(chu).contains(normalize(tuKhoa));
+    }
+
+    private static boolean isSame(String a, String b) {
+        return normalize(a).equals(normalize(b));
+    }
+
+    /**
+     * Đưa về chữ thường để "DÃY A" khớp "Dãy A". Làm bằng Java vì LIKE của SQLite chỉ đổi được
+     * chữ không dấu, lại coi % và _ là ký tự đại diện.
+     * NFC: cùng chữ "ã" có máy lưu một ký tự, có máy lưu "a" và dấu ngã, gộp về một kiểu rồi mới so.
+     */
+    private static String normalize(String chu) {
+        return Normalizer.normalize(chu.trim(), Normalizer.Form.NFC).toLowerCase(Locale.ROOT);
+    }
+}
