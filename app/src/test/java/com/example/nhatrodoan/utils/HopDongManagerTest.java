@@ -319,6 +319,65 @@ public class HopDongManagerTest {
         assertEquals(2_100_000, HoaDonCalculator.getGiaThue(h, haiThangSau));
     }
 
+    /** M4-01: hợp đồng chỉ nhớ một giá trước, đổi chồng lên thì tháng này tụt về giá cũ nhất. */
+    @Test
+    public void doiGiaLanHai_lanTruocDungThangApDung_tuChoi_giaThangNayGiuNguyen() {
+        assertTuChoiDoiLanHai(thangNay());
+    }
+
+    @Test
+    public void doiGiaLanHai_lanTruocDaQuaThangApDung_tuChoi_giaThangNayGiuNguyen() {
+        assertTuChoiDoiLanHai(DateUtils.getMonth(NgayMau.cachHomNay(-60)));
+    }
+
+    private void assertTuChoiDoiLanHai(String thangCu) {
+        long id = insertDaDoiGia(thangCu);
+        String thangSau = DateUtils.getNextMonth(thangNay());
+        int idThongBao = 0;
+        try {
+            manager.updateGiaThue(id, 2_200_000, thangSau);
+        } catch (StateException e) {
+            idThongBao = e.getIdThongBao();
+        }
+
+        HopDong h = manager.getById(id);
+        assertEquals("Tháng này vẫn tính giá đang áp dụng", 2_000_000, HoaDonCalculator.getGiaThue(h, thangNay()));
+        assertEquals(2_000_000, HoaDonCalculator.getGiaThue(h, thangCu));
+        assertEquals(2_000_000, HoaDonCalculator.getGiaThue(h, thangSau));
+        assertEquals(thangCu, h.getThangApDung());
+        assertEquals("Phải báo đúng lý do", R.string.loi_gia_chua_len_hoa_don, idThongBao);
+    }
+
+    @Test
+    public void doiGia_giaDangApDungGoNham_suaDuocSoTienODungThangDo() {
+        long id = insertDaDoiGia(thangNay());
+        manager.updateGiaThue(id, 2_050_000, thangNay());
+        HopDong h = manager.getById(id);
+        assertEquals(Long.valueOf(GIA), h.getGiaTruoc());
+        assertEquals(2_050_000, HoaDonCalculator.getGiaThue(h, thangNay()));
+    }
+
+    @Test
+    public void doiGia_lanTruocChuaToiThang_suaDuocCaGiaLanThang() {
+        String thangSau = DateUtils.getNextMonth(thangNay());
+        long id = insertDaDoiGia(thangSau);
+        manager.updateGiaThue(id, 2_200_000, DateUtils.getNextMonth(thangSau));
+        HopDong h = manager.getById(id);
+        assertEquals(GIA, HoaDonCalculator.getGiaThue(h, thangNay()));
+        assertEquals(GIA, HoaDonCalculator.getGiaThue(h, thangSau));
+        assertEquals(2_200_000, HoaDonCalculator.getGiaThue(h, DateUtils.getNextMonth(thangSau)));
+    }
+
+    /** Ghi thẳng qua DAO giả, vì app không cho chọn tháng đã qua. */
+    private long insertDaDoiGia(String thangApDung) {
+        HopDong h = create();
+        h.setNgayBatDau(NgayMau.cachHomNay(-400));
+        h.setGiaTruoc(GIA);
+        h.setGiaMoi(2_000_000);
+        h.setThangApDung(thangApDung);
+        return hopDongDao.addRow(h);
+    }
+
     @Test
     public void doiGia_saiGiaHoacThang_tuChoi() {
         long id = insert(create());

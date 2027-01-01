@@ -17,7 +17,6 @@ import com.example.nhatrodoan.utils.NhaTroManager;
 import com.example.nhatrodoan.utils.TextChangeWatcher;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
@@ -80,7 +79,6 @@ public class NguoiThueListActivity extends BaseActivity {
     /** Neo phía trên nút nổi để không che nút. */
     private void onLoadError(RuntimeException e) {
         thanhCho.setVisibility(View.INVISIBLE);
-        Snackbar.make(findViewById(R.id.btnThem), UiText.getLoi(e), Snackbar.LENGTH_LONG)
-                .setAnchorView(R.id.btnThem).show();
+        showSnackbar(findViewById(R.id.btnThem), getString(UiText.getLoi(e)));
     }
 }

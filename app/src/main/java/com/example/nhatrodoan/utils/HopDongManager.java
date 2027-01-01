@@ -145,8 +145,8 @@ public class HopDongManager {
     }
 
     /**
-     * Đổi giá thuê từ một tháng (FR22). Đang có lần đổi giá chưa dùng thì sửa chính lần đó,
-     * giá trước giữ nguyên (FR22.1).
+     * Đổi giá thuê từ một tháng (FR22). Đang có lần đổi giá chưa lên hóa đơn thì sửa chính lần đó,
+     * giá trước giữ nguyên. Lần đó đã tới tháng áp dụng thì chỉ sửa được số tiền (FR22.1).
      */
     public void updateGiaThue(long id, long giaMoi, String thangApDung) {
         updateConHieuLuc(id, "giá thuê", h -> {
@@ -154,14 +154,29 @@ public class HopDongManager {
             if (!getThangCoTheDoiGia(h).contains(thangApDung)) {
                 throw new InputException(TRUONG_THANG_AP_DUNG, R.string.loi_thang_ap_dung);
             }
-            // MD07: có bảng hóa đơn rồi thì kiểm hai điều kiện từ chối của FR22.1 ở đây. Lần đổi giá
-            // đã lên hóa đơn thì giaTruoc mới phải lấy bằng giaMoi cũ.
+            requireChuaToiThangCu(h, thangApDung);
+            // MD07: từ chối thêm khi thangApDung mới đã có hóa đơn tiền phòng (FR22.1). Lần đổi trước
+            // đã lên hóa đơn thì đây là lần đổi mới: giaTruoc lấy bằng giaMoi cũ.
             if (h.getGiaTruoc() == null) {
                 h.setGiaTruoc(h.getGiaMoi());
             }
             h.setGiaMoi(giaMoi);
             h.setThangApDung(thangApDung);
         });
+    }
+
+    /**
+     * Hợp đồng chỉ nhớ một giá trước. Giá đổi lần trước đang áp dụng mà dời sang tháng khác thì các
+     * tháng từ lúc áp dụng tới nay tụt về giá cũ hơn, hóa đơn chưa lập của các tháng đó sẽ thiếu tiền.
+     */
+    private static void requireChuaToiThangCu(HopDong h, String thangMoi) {
+        String thangCu = h.getThangApDung();
+        boolean dangApDung = thangCu != null
+                && thangCu.compareTo(DateUtils.getMonth(DateUtils.today())) <= 0;
+        // MD07: thêm điều kiện "và giaMoi chưa lên hóa đơn tiền phòng nào". Đã lên rồi thì cho đổi.
+        if (dangApDung && !thangCu.equals(thangMoi)) {
+            throw new StateException(R.string.loi_gia_chua_len_hoa_don);
+        }
     }
 
     /**

@@ -64,6 +64,7 @@ import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.DateUtils;
 import com.example.nhatrodoan.utils.FormatUtils;
+import com.example.nhatrodoan.utils.HopDongManager;
 import com.example.nhatrodoan.utils.SessionManager;
 
 import org.hamcrest.Matcher;
@@ -250,7 +251,7 @@ public class HopDongTest {
         waitInDialog(R.string.loi_ngay_ket_thuc);
         chooseDateInDialog(2098, 6, 30);
         luuHop();
-        waitText(context.getString(R.string.da_gia_han, "30/06/2098"));
+        waitText(context.getString(R.string.da_doi_ngay_ket_thuc, "30/06/2098"));
         waitText("Từ 01/01/2020 đến 30/06/2098");
         checkAn(R.id.khoiNhan);
 
@@ -297,6 +298,29 @@ public class HopDongTest {
     }
 
     // ----- Xóa (FR30) và lịch sử ở màn phòng (FR08.1) -----
+
+    /** FR22.1, M4-01: giá đang áp dụng thì không dời sang tháng khác, chỉ sửa được số tiền. */
+    @Test
+    public void doiGiaLanHai_giaDangApDung_baoLyDo_giaThangNayKhongTut() {
+        long id = mau.insertHopDong(idB01, "2099-12-31", null);
+        String thangNay = DateUtils.getMonth(DateUtils.today());
+        new HopDongManager(context).updateGiaThue(id, 2_000_000, thangNay);
+        openChiTiet(id);
+        scrollClick(R.id.btnDoiGia);
+        inDialog(R.id.edtGiaThue).perform(replaceText("2200000"), closeSoftKeyboard());
+        chooseItem(inDialog(R.id.actThangApDung), tenThang(DateUtils.getNextMonth(thangNay)));
+        luuHop();
+        waitInDialog(R.string.loi_gia_chua_len_hoa_don);
+        onView(withText(R.string.loi_gia_chua_len_hoa_don)).inRoot(isDialog())
+                .perform(scrollTo()).check(matches(isCompletelyDisplayed()));
+        assertEquals(1, mau.count("HopDong", "giaTruoc = 1700000 AND giaMoi = 2000000 AND thangApDung = ?",
+                thangNay));
+
+        chooseItem(inDialog(R.id.actThangApDung), tenThang(thangNay));
+        inDialog(R.id.edtGiaThue).perform(scrollTo(), replaceText("2050000"), closeSoftKeyboard());
+        luuHop();
+        waitUntil(() -> onView(withId(R.id.tvGiaThue)).check(matches(withText("2.050.000đ"))));
+    }
 
     @Test
     public void m6_tuManPhong_xemLichSu_xoaHopDongNhapSai_phongVeTrong() {
@@ -431,7 +455,7 @@ public class HopDongTest {
         checkDisabled(inDialog(android.R.id.button1), inDialog(android.R.id.button2));
         rotateBackToPortrait();
         khoa.countDown();
-        waitText(context.getString(R.string.da_gia_han, "30/06/2098"));
+        waitText(context.getString(R.string.da_doi_ngay_ket_thuc, "30/06/2098"));
         waitUntil(() -> onView(withId(android.R.id.button1)).check(doesNotExist()));
         assertEquals(1, mau.count("HopDong", "ngayKetThuc = '2098-06-30'"));
     }

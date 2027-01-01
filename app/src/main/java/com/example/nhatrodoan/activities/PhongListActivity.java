@@ -22,7 +22,6 @@ import com.example.nhatrodoan.utils.TextChangeWatcher;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
@@ -174,8 +173,7 @@ public class PhongListActivity extends BaseActivity {
 
     /** Neo phía trên nút nổi để không che nút. */
     private void showMessage(String thongBao) {
-        Snackbar.make(findViewById(R.id.btnThemDay), thongBao, Snackbar.LENGTH_LONG)
-                .setAnchorView(R.id.btnThemDay).show();
+        showSnackbar(findViewById(R.id.btnThemDay), thongBao);
     }
 
     @Override

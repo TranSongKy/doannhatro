@@ -26,7 +26,6 @@ import com.example.nhatrodoan.utils.HopDongManager;
 import com.example.nhatrodoan.utils.NhaTroManager;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
@@ -209,7 +208,7 @@ public class HopDongDetailActivity extends BaseActivity {
         }
         hopSua = new HopDongDialog(this, manager, hopDong, viec, cauBao -> {
             loadHopDong();
-            Snackbar.make(khoiChiTiet, cauBao, Snackbar.LENGTH_LONG).show();
+            showSnackbar(findViewById(R.id.btnGiaHan), cauBao);
         });
         hopSua.show(state);
     }

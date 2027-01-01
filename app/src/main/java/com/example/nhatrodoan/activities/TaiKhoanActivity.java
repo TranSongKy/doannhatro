@@ -14,7 +14,6 @@ import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
@@ -99,8 +98,7 @@ public class TaiKhoanActivity extends BaseActivity {
 
     /** Neo phía trên nút nổi để không che nút. */
     private void showMessage(String thongBao) {
-        Snackbar.make(findViewById(R.id.btnTao), thongBao, Snackbar.LENGTH_LONG)
-                .setAnchorView(R.id.btnTao).show();
+        showSnackbar(findViewById(R.id.btnTao), thongBao);
     }
 
     private void restoreForm(List<TaiKhoan> ds) {

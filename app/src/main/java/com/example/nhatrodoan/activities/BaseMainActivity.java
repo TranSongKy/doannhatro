@@ -10,7 +10,6 @@ import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
 import com.example.nhatrodoan.utils.UiText;
-import com.google.android.material.snackbar.Snackbar;
 
 /** Phần giống nhau của ba trang chính: tên, vai trò, đổi mật khẩu, đăng xuất. */
 public abstract class BaseMainActivity extends BaseActivity {
@@ -62,7 +61,7 @@ public abstract class BaseMainActivity extends BaseActivity {
     }
 
     protected void showMessage(String thongBao) {
-        Snackbar.make(findViewById(android.R.id.content), thongBao, Snackbar.LENGTH_LONG).show();
+        showSnackbar(findViewById(R.id.btnDoiMatKhau), thongBao);
     }
 
     @Override

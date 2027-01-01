@@ -66,7 +66,7 @@
 
     <!-- Xong việc -->
     <string name="da_lap_hop_dong">Đã lập hợp đồng phòng %1$s.</string>
-    <string name="da_gia_han">Đã gia hạn tới %1$s.</string>
+    <string name="da_doi_ngay_ket_thuc">Ngày kết thúc mới: %1$s.</string>
     <string name="da_doi_nguoi_dai_dien">Đã đổi người đại diện sang %1$s.</string>
     <string name="da_doi_so_xe">Đã đổi số xe thành %1$d.</string>
     <string name="da_doi_gia_thue">Đã lưu giá %1$s từ tháng %2$s.</string>
@@ -83,6 +83,7 @@
     <string name="loi_gia_thue">Hãy nhập giá thuê lớn hơn 0.</string>
     <string name="loi_gia_thue_qua_lon">Giá thuê không được quá 100 triệu đồng một tháng.</string>
     <string name="loi_thang_ap_dung">Hãy chọn tháng bắt đầu tính giá mới.</string>
+    <string name="loi_gia_chua_len_hoa_don">Giá đang áp dụng chưa lên hóa đơn nên chưa đổi tiếp được. Lập hóa đơn theo giá này trước, hoặc giữ nguyên tháng để sửa số tiền.</string>
     <string name="loi_thieu_cach_thu">Hãy chọn cách thu.</string>
     <string name="loi_tien_coc">Hãy nhập tiền cọc, không thu thì nhập 0.</string>
     <string name="loi_so_xe">Hãy nhập số xe, không gửi thì nhập 0.</string>

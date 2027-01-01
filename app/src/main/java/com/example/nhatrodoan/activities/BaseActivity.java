@@ -1,6 +1,7 @@
 package com.example.nhatrodoan.activities;
 
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -12,7 +13,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.utils.SessionManager;
+import com.google.android.material.snackbar.Snackbar;
 
 /** Phần chung của mọi màn hình: kiểm phiên, về trang đăng nhập, chừa chỗ cho thanh hệ thống. */
 public abstract class BaseActivity extends AppCompatActivity {
@@ -57,6 +60,26 @@ public abstract class BaseActivity extends AppCompatActivity {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    /**
+     * Hiện câu báo ngay phía trên một nút hoặc ô đang thấy trên màn. Để câu báo ở đáy màn thì
+     * khoảng 3 giây nó che mất nút cuối trang, bấm vào không ăn.
+     *
+     * @param neo nút hoặc ô trên cùng trong nhóm không được che. Nó đang cuộn khuất, hoặc sát mép trên
+     *            không còn chỗ, thì câu báo về đáy màn như thường
+     */
+    protected static void showSnackbar(View neo, String cauBao) {
+        // post: vừa ẩn, hiện ô xong thì chờ Android xếp lại màn rồi mới biết neo nằm ở đâu.
+        neo.post(() -> {
+            Snackbar s = Snackbar.make(neo, cauBao, Snackbar.LENGTH_LONG);
+            Rect khung = new Rect();
+            if (neo.getGlobalVisibleRect(khung)
+                    && khung.top >= neo.getResources().getDimensionPixelSize(R.dimen.cho_nut_noi)) {
+                s.setAnchorView(neo);
+            }
+            s.show();
+        });
     }
 
     protected static String getText(EditText edt) {

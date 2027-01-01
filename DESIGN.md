@@ -179,6 +179,7 @@ Phần nào chưa có module thì chưa hiện. Không đặt số giả để l
 - Mới mở màn thì chưa ô nào sáng viền và bàn phím chưa bật. Hộp thoại chỉ có vài ô thì được chọn sẵn ô đầu.
 - Giá tiền gõ số trơn, dưới ô hiện lại dạng 1.800.000đ.
 - Danh sách đặt trong màn cuộn thì bọc `RecyclerView` bằng `RelativeLayout`, nếu không Android 7 chỉ hiện vài dòng đầu.
+- Câu báo xong việc gọi `BaseActivity.showSnackbar(neo, cauBao)`: nó nằm ngay trên nút hoặc ô `neo`, không để che nút cuối trang.
 - Việc xóa nằm cuối màn, chữ đỏ, hỏi lại trước khi xóa.
 
 ## 10. Giọng văn

@@ -30,7 +30,6 @@ import com.example.nhatrodoan.utils.TextChangeWatcher;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -239,9 +238,8 @@ public class PhongDetailActivity extends BaseActivity {
         }, p -> {
             setSaving(false);
             showPhong(p);
-            // Neo câu báo lên trên nút vừa bấm, để ở đáy màn thì nó che mất nút xóa.
-            Snackbar.make(btnBaoTri, batLen ? R.string.da_bat_bao_tri : R.string.da_tat_bao_tri,
-                    Snackbar.LENGTH_LONG).setAnchorView(btnBaoTri).show();
+            showSnackbar(btnBaoTri,
+                    getString(batLen ? R.string.da_bat_bao_tri : R.string.da_tat_bao_tri));
         }, this::onSaveError);
     }
 

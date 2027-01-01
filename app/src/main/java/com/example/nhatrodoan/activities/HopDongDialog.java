@@ -211,7 +211,7 @@ class HopDongDialog {
             case GIA_HAN: {
                 String ngay = oNgayKetThuc.getNgay();
                 save(() -> manager.updateNgayKetThuc(id, ngay),
-                        activity.getString(R.string.da_gia_han, FormatUtils.formatDate(ngay)));
+                        activity.getString(R.string.da_doi_ngay_ket_thuc, FormatUtils.formatDate(ngay)));
                 break;
             }
             case NGUOI_DAI_DIEN: {

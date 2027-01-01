@@ -16,7 +16,6 @@ import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.StateException;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 
 /** MH01. Một màn hình, hai chế độ: đăng nhập, hoặc tạo Admin khi chưa có tài khoản nào. */
@@ -141,7 +140,8 @@ public class LoginActivity extends BaseActivity {
     private void onAdminCreated() {
         clearPasswords();
         showMode(false);
-        Snackbar.make(noiDung, R.string.tao_admin_xong, Snackbar.LENGTH_LONG).show();
+        // Neo vào ô đầu tiên để không che ô nào lẫn nút đăng nhập, người dùng sắp gõ ngay.
+        showSnackbar(findViewById(R.id.tilTen), getString(R.string.tao_admin_xong));
     }
 
     private void onLoggedIn(TaiKhoan tk) {
