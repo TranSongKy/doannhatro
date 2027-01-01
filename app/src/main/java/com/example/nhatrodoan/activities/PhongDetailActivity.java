@@ -22,6 +22,7 @@ import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.NhaTroManager;
+import com.example.nhatrodoan.utils.ScreenRotation;
 import com.example.nhatrodoan.utils.TextChangeWatcher;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -234,10 +235,16 @@ public class PhongDetailActivity extends BaseActivity {
         loi.show(e);
     }
 
+    /** Đang ghi thì khóa nút, khóa quay lại và khóa xoay màn hình. */
     private void setSaving(boolean dangGhi) {
         thanhCho.setVisibility(dangGhi ? View.VISIBLE : View.INVISIBLE);
         setButtonsEnabled(!dangGhi);
         chanQuayLai.setEnabled(dangGhi);
+        if (dangGhi) {
+            ScreenRotation.lock(this);
+        } else {
+            ScreenRotation.unlock(this);
+        }
     }
 
     private void setButtonsEnabled(boolean choPhep) {

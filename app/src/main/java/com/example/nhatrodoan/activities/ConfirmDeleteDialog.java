@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.utils.BackgroundTask;
+import com.example.nhatrodoan.utils.ScreenRotation;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -54,6 +55,8 @@ public class ConfirmDeleteDialog {
     private void onDeleted() {
         dialog.dismiss();
         khiXong.run();
+        // Mở khóa xoay sau cùng: khiXong có thể đóng màn hình, lúc đó không cần dựng lại nữa.
+        ScreenRotation.unlock(activity);
     }
 
     private void onError(RuntimeException e) {
@@ -63,12 +66,17 @@ public class ConfirmDeleteDialog {
         dialog.<TextView>findViewById(android.R.id.button2).setText(R.string.dong);
     }
 
-    /** Đang xóa thì khóa cả Hủy và nút quay lại. */
+    /** Đang xóa thì khóa cả Hủy, nút quay lại và xoay màn hình. */
     private void setLoading(boolean dangCho) {
         dialog.getButton(DialogInterface.BUTTON_POSITIVE).setEnabled(!dangCho);
         dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setEnabled(!dangCho);
         dialog.setCancelable(!dangCho);
         dialog.setCanceledOnTouchOutside(false);
+        if (dangCho) {
+            ScreenRotation.lock(activity);
+        } else {
+            ScreenRotation.unlock(activity);
+        }
     }
 
     public boolean isShowing() {
