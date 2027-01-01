@@ -41,6 +41,11 @@ public class DuLieuMau {
         SessionManager.getInstance().setCurrent(tk);
     }
 
+    /** Mọi tài khoản đang có phải đổi mật khẩu khi đăng nhập, như vừa được Admin đặt lại. */
+    public void batDoiMatKhau() {
+        db.execSQL("UPDATE TaiKhoan SET phaiDoiMatKhau = 1");
+    }
+
     /** A05 trống, A08 bảo trì, 18 phòng còn lại đang thuê. Riêng hợp đồng của A02 đã quá ngày kết thúc. */
     public void insertCase() {
         long dayA = insertDay("Dãy A");

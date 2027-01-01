@@ -364,6 +364,7 @@ public class DayPhongTest {
         inDialog(android.R.id.button1).perform(click());
         rotateToLandscape();
         khoa.countDown();
+        waitVisible(R.string.da_them_day);
         waitUntil(() -> assertEquals(1, mau.count("DayTro", null)));
         waitUntil(() -> onView(withId(R.id.edtTenDay)).check(doesNotExist()));
         waitUntil(() -> onView(allOf(withId(R.id.tvTenDay), withText("Dãy A")))
