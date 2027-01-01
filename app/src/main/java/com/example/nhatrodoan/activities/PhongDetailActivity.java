@@ -22,7 +22,6 @@ import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.NhaTroManager;
-import com.example.nhatrodoan.utils.ScreenRotation;
 import com.example.nhatrodoan.utils.TextChangeWatcher;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -59,7 +58,7 @@ public class PhongDetailActivity extends BaseActivity {
     private long idPhong;
     /** Dãy đang chọn trong form, 0 là chưa chọn. */
     private long idDayTro;
-    /** true khi form đã có dữ liệu của phòng, để xoay máy không ghi đè chữ đang sửa. */
+    /** true khi form đã có dữ liệu của phòng, để màn hình dựng lại không ghi đè chữ đang sửa. */
     private boolean daDienForm;
     private List<DayTro> dsDay = new ArrayList<>();
     /** Phòng như đang lưu trong CSDL, null khi thêm mới hoặc chưa đọc xong. */
@@ -235,16 +234,10 @@ public class PhongDetailActivity extends BaseActivity {
         loi.show(e);
     }
 
-    /** Đang ghi thì khóa nút, khóa quay lại và khóa xoay màn hình. */
     private void setSaving(boolean dangGhi) {
         thanhCho.setVisibility(dangGhi ? View.VISIBLE : View.INVISIBLE);
         setButtonsEnabled(!dangGhi);
         chanQuayLai.setEnabled(dangGhi);
-        if (dangGhi) {
-            ScreenRotation.lock(this);
-        } else {
-            ScreenRotation.unlock(this);
-        }
     }
 
     private void setButtonsEnabled(boolean choPhep) {

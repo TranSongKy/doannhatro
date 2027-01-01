@@ -39,7 +39,7 @@ public abstract class BaseMainActivity extends BaseActivity {
         findViewById(R.id.btnDoiMatKhau).setOnClickListener(v -> showChangePassword());
         findViewById(R.id.btnDangXuat).setOnClickListener(v -> onLogoutClick());
 
-        // Xoay màn hình làm Activity bị dựng lại, hộp thoại đang mở phải tự mở lại.
+        // Đổi sáng tối làm Activity bị dựng lại, hộp thoại đang mở phải tự mở lại.
         if (savedInstanceState != null && savedInstanceState.getBoolean(KEY_DANG_DOI_MAT_KHAU)) {
             showChangePassword();
         }

@@ -14,7 +14,6 @@ import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
-import com.example.nhatrodoan.utils.ScreenRotation;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -112,7 +111,6 @@ public class TaiKhoanDialog {
 
     private void onSaved() {
         dialog.dismiss();
-        ScreenRotation.unlock(activity);
         khiXong.run();
     }
 
@@ -151,18 +149,13 @@ public class TaiKhoanDialog {
         onVaiTroChanged();
     }
 
-    /** Đang ghi thì khóa cả Hủy, nút quay lại và xoay màn hình, để không có cảnh bấm Hủy mà tài khoản vẫn được lưu. */
+    /** Đang ghi thì khóa cả Hủy và nút quay lại, để không có cảnh bấm Hủy mà tài khoản vẫn được lưu. */
     private void setLoading(boolean dangCho) {
         dangLuu = dangCho;
         setSaveEnabled(!dangCho);
         dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setEnabled(!dangCho);
         dialog.setCancelable(!dangCho);
         dialog.setCanceledOnTouchOutside(false);
-        if (dangCho) {
-            ScreenRotation.lock(activity);
-        } else {
-            ScreenRotation.unlock(activity);
-        }
     }
 
     private void setSaveEnabled(boolean choPhep) {

@@ -29,7 +29,7 @@ public class TaiKhoanActivity extends BaseActivity {
     private TaiKhoanDialog dialog;
     private View thanhCho;
 
-    /** Form đang mở dở trước khi xoay máy, chờ danh sách tải xong thì mở lại. */
+    /** Form đang mở dở trước khi màn hình bị dựng lại, chờ danh sách tải xong thì mở lại. */
     private Bundle formCho;
     private long idSuaCho;
 
@@ -127,7 +127,7 @@ public class TaiKhoanActivity extends BaseActivity {
             outState.putBundle(KEY_FORM, dialog.saveState());
             outState.putLong(KEY_ID_SUA, dialog.getIdSua());
         } else if (formCho != null) {
-            // Xoay thêm lần nữa khi danh sách chưa kịp tải.
+            // Bị dựng lại thêm lần nữa khi danh sách chưa kịp tải.
             outState.putBundle(KEY_FORM, formCho);
             outState.putLong(KEY_ID_SUA, idSuaCho);
         }

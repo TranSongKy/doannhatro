@@ -13,7 +13,6 @@ import com.example.nhatrodoan.models.DayTro;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.NhaTroManager;
-import com.example.nhatrodoan.utils.ScreenRotation;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /** Hộp thoại của MH03: thêm dãy, hoặc sửa tên khi có idSua. */
@@ -66,7 +65,6 @@ public class DayTroDialog {
 
     private void onSaved() {
         dialog.dismiss();
-        ScreenRotation.unlock(activity);
         khiXong.run();
     }
 
@@ -75,17 +73,12 @@ public class DayTroDialog {
         loi.show(e);
     }
 
-    /** Đang ghi thì khóa cả Hủy, nút quay lại và xoay màn hình, để không có cảnh bấm Hủy mà dãy vẫn được lưu. */
+    /** Đang ghi thì khóa cả Hủy và nút quay lại, để không có cảnh bấm Hủy mà dãy vẫn được lưu. */
     private void setLoading(boolean dangCho) {
         dialog.getButton(DialogInterface.BUTTON_POSITIVE).setEnabled(!dangCho);
         dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setEnabled(!dangCho);
         dialog.setCancelable(!dangCho);
         dialog.setCanceledOnTouchOutside(false);
-        if (dangCho) {
-            ScreenRotation.lock(activity);
-        } else {
-            ScreenRotation.unlock(activity);
-        }
     }
 
     public boolean isShowing() {
@@ -102,7 +95,7 @@ public class DayTroDialog {
         return idSua;
     }
 
-    /** Chữ đang nhập, để mở lại sau khi xoay máy. */
+    /** Chữ đang nhập, để mở lại khi màn hình bị dựng lại. */
     public Bundle saveState() {
         return dialog.onSaveInstanceState();
     }

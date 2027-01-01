@@ -14,7 +14,6 @@ import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
-import com.example.nhatrodoan.utils.ScreenRotation;
 import com.example.nhatrodoan.utils.StateException;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
 import com.google.android.material.snackbar.Snackbar;
@@ -45,7 +44,7 @@ public class LoginActivity extends BaseActivity {
         manager = new TaiKhoanManager(this);
         bindViews();
 
-        // null = mở mới, khác null = Android dựng lại màn hình, ví dụ do xoay máy.
+        // null = mở mới, khác null = Android dựng lại màn hình, ví dụ do đổi sáng tối.
         boolean moMoi = savedInstanceState == null;
         BackgroundTask.load(this, () -> {
             if (moMoi) {
@@ -85,7 +84,7 @@ public class LoginActivity extends BaseActivity {
 
     private void onModeLoaded(boolean lanDau) {
         showMode(lanDau);
-        // Xoay máy đúng lúc đang đăng nhập: phiên đã mở nhưng màn hình cũ mất, nên đi tiếp ở đây.
+        // Màn hình bị dựng lại đúng lúc đang đăng nhập: phiên đã mở nhưng màn hình cũ mất, nên đi tiếp ở đây.
         if (session.isLoggedIn()) {
             onLoggedIn(session.getCurrent());
         }
@@ -201,11 +200,6 @@ public class LoginActivity extends BaseActivity {
         noiDung.setVisibility(View.VISIBLE);
         vongCho.setVisibility(dangCho ? View.VISIBLE : View.GONE);
         btnDangNhap.setEnabled(!dangCho);
-        if (dangCho) {
-            ScreenRotation.lock(this);
-        } else {
-            ScreenRotation.unlock(this);
-        }
     }
 
     private void clearPasswords() {

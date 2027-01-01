@@ -36,7 +36,7 @@
     </style>
 
     <!--
-        Ô gõ mật khẩu. saveEnabled = false: xoay màn hình không lưu mật khẩu ra ngoài.
+        Ô gõ mật khẩu. saveEnabled = false: màn hình bị dựng lại thì không lưu mật khẩu ra ngoài.
         importantForAutofill = no: máy dùng chung nhiều người, không để điện thoại nhớ hộ mật khẩu.
     -->
     <style name="Widget.NhaTro.EditText.MatKhau" parent="Widget.Material3.TextInputEditText.OutlinedBox">
