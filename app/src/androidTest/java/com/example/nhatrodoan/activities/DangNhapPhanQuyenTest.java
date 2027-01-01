@@ -3,6 +3,7 @@ package com.example.nhatrodoan.activities;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.pressBack;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
@@ -25,6 +26,7 @@ import static org.junit.Assert.assertTrue;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.SystemClock;
 import android.view.View;
@@ -43,6 +45,7 @@ import androidx.test.runner.lifecycle.Stage;
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.database.DatabaseHelper;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.SessionManager;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
 
@@ -50,6 +53,9 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Bấm thử các màn hình của MD01 trên máy ảo hoặc máy thật.
@@ -191,6 +197,34 @@ public class DangNhapPhanQuyenTest {
         waitActivity(AdminMainActivity.class);
     }
 
+    /** Từng bị lỗi: đang lưu mà đổi vai trò thì nút Lưu sáng lại, nút Hủy vẫn bấm được. */
+    @Test
+    public void dangLuuTaiKhoan_khoaLuuVaHuy_doiVaiTroKhongMoLai() {
+        seedAdmin();
+        openAccountScreen();
+        onView(withId(R.id.btnTao)).perform(click());
+        typeInDialog(R.id.edtTen, "chutro1");
+        typeInDialog(R.id.edtMatKhau, MAT_KHAU);
+
+        // Giữ luồng nền bận để việc lưu phải xếp hàng chờ.
+        CountDownLatch khoa = new CountDownLatch(1);
+        BackgroundTask.run(getResumed(), () -> await(khoa), () -> { }, e -> { });
+        try {
+            clickSave();
+            inDialog(R.id.rbAdmin).perform(scrollTo(), click());
+            inDialog(android.R.id.button1).check(matches(not(isEnabled())));
+            inDialog(android.R.id.button2).check(matches(not(isEnabled())));
+            onView(isRoot()).inRoot(isDialog()).perform(pressBack());
+            inDialog(R.id.rgVaiTro).check(matches(isDisplayed()));
+        } finally {
+            khoa.countDown();
+        }
+
+        waitUntil(() -> onView(withText("chutro1")).check(matches(isDisplayed())));
+        assertEquals(1, DatabaseUtils.queryNumEntries(getDb(), "TaiKhoan",
+                "tenDangNhap = 'chutro1' AND vaiTro = ?", new String[]{TaiKhoan.VAI_TRO_CHU_TRO}));
+    }
+
     /** Một phần P14: màn hình được dựng lại khi phiên đã mất. */
     @Test
     public void p14_matPhien_manHinhDungLaiVeDangNhap() {
@@ -244,6 +278,14 @@ public class DangNhapPhanQuyenTest {
     }
 
     // ----- Hàm phụ -----
+
+    private static void await(CountDownLatch khoa) {
+        try {
+            khoa.await(CHO_TOI_DA_MS, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
 
     private void seedAdmin() {
         new TaiKhoanManager(context).createFirstAdmin("admin1", MAT_KHAU);

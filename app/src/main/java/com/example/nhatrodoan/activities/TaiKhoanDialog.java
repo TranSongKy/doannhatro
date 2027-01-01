@@ -31,6 +31,8 @@ public class TaiKhoanDialog {
     private AlertDialog dialog;
     private FormErrors loi;
     private RadioGroup rgVaiTro;
+    /** true từ lúc bấm Lưu tới khi có kết quả. */
+    private boolean dangLuu;
 
     public TaiKhoanDialog(Activity activity, TaiKhoanManager manager, @Nullable TaiKhoan tkSua,
                           boolean laChinhMinh, Runnable khiXong) {
@@ -77,6 +79,10 @@ public class TaiKhoanDialog {
      * nên ở đây chỉ báo và không cho lưu.
      */
     private void onVaiTroChanged() {
+        // Đang lưu mà chọn vai trò khác thì không được bật lại nút Lưu. Lưu lỗi thì onError() gọi lại hàm này.
+        if (dangLuu) {
+            return;
+        }
         loi.clear();
         String vaiTro = getVaiTroDangChon();
         boolean chuaDoiGi = tkSua != null && vaiTro.equals(tkSua.getVaiTro());
@@ -89,7 +95,7 @@ public class TaiKhoanDialog {
 
     private void onSaveClick() {
         loi.clear();
-        setSaveEnabled(false);
+        setLoading(true);
         String vaiTro = getVaiTroDangChon();
         if (tkSua != null) {
             BackgroundTask.run(activity, () -> manager.updateVaiTro(tkSua.getId(), vaiTro, null),
@@ -109,7 +115,8 @@ public class TaiKhoanDialog {
     }
 
     private void onError(RuntimeException e) {
-        setSaveEnabled(true);
+        setLoading(false);
+        onVaiTroChanged();
         loi.show(e);
     }
 
@@ -140,6 +147,15 @@ public class TaiKhoanDialog {
     public void restoreState(Bundle state) {
         dialog.onRestoreInstanceState(state);
         onVaiTroChanged();
+    }
+
+    /** Đang ghi thì khóa cả Hủy và nút quay lại, để không có cảnh bấm Hủy mà tài khoản vẫn được lưu. */
+    private void setLoading(boolean dangCho) {
+        dangLuu = dangCho;
+        setSaveEnabled(!dangCho);
+        dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setEnabled(!dangCho);
+        dialog.setCancelable(!dangCho);
+        dialog.setCanceledOnTouchOutside(false);
     }
 
     private void setSaveEnabled(boolean choPhep) {
