@@ -264,7 +264,7 @@ Tiêu chí chấp nhận:
 | Mã | Điều kiện hợp lệ |
 |---|---|
 | KT1 | Mọi trường ở FR01, FR04, FR05, FR11, FR16, FR35, FR50, FR58, FR70, FR102, FR105, FR112 phải có giá trị, trừ ngày rời và ảnh sự cố |
-| KT2 | Tên dãy, mã phòng, tên đăng nhập không trùng. Mã phòng không phân biệt chữ hoa và chữ thường: "A01" và "a01" là trùng |
+| KT2 | Tên dãy, mã phòng, tên đăng nhập không trùng. Tên dãy và mã phòng không phân biệt chữ hoa và chữ thường: "A01" và "a01" là trùng, "Dãy A" và "dãy a" là trùng |
 | KT3 | Mật khẩu của mọi tài khoản có ít nhất 6 ký tự |
 | KT4 | Ngày kết thúc sau ngày bắt đầu; ngày trả phòng không trước ngày bắt đầu; ngày rời không trước ngày vào; ngày trả phòng và ngày trả tiền không sau ngày hiện tại |
 | KT5 | Giá phòng, giá thuê, số tiền thanh toán lớn hơn 0; tiền cọc, đơn giá, số xe, chỉ số từ 0 trở lên |
@@ -642,4 +642,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, sửa vòng 1, 01/01/2027 | Sửa S4-01 đến S4-11. Thêm tiêu chí FR02.5, FR94.3, FR103.2, FR108.3, FR111.2, ca S8–S10, M10, P14, P15, giới hạn 14, 15. Không thêm FR, màn hình hay bảng |
 | Lần 4, bổ sung ngày lập, 01/01/2027 | Kỳ chọn thêm ngày lập hóa đơn: thêm FR40.8, FR57.2, FR110.2, sửa FR38.3, ca T1, S2 và mục 12. Kỳ chốt giữ quy tắc FR94.3, 13 bảng. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD01, 01/01/2027 | Thêm FR02.6, FR101.2, sửa ca P9. Không thêm FR, màn hình hay bảng |
-| Lần 4, khớp code MD02, 01/01/2027 | KT2 ghi rõ mã phòng không phân biệt chữ hoa và chữ thường. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD02, 01/01/2027 | KT2 ghi rõ tên dãy và mã phòng không phân biệt chữ hoa và chữ thường. Không thêm FR, màn hình hay bảng |

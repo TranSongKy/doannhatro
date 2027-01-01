@@ -741,7 +741,7 @@ classDiagram
 
 Mũi tên nét đứt là "dùng". Hàm của các lớp Manager ghi ở CD2c.
 
-**Ảnh:** `uml/CD2a.png`. MH08, MH10, MH11, MH12 còn dùng CongNguoiThueManager khi người đăng nhập là người thuê, vẽ ở CD2b. ChuTroMainActivity còn dùng HeThongManager để đọc ngày chốt mặc định. ConfirmDeleteDialog chỉ hỏi lại, việc xóa do Activity truyền vào nên hộp này không gọi Manager nào.
+**Ảnh:** `uml/CD2a.png`. DayTroAdapter tạo PhongAdapter để hiện các phòng trong từng dãy. MH08, MH10, MH11, MH12 còn dùng CongNguoiThueManager khi người đăng nhập là người thuê, vẽ ở CD2b. ChuTroMainActivity còn dùng HeThongManager để đọc ngày chốt mặc định. ConfirmDeleteDialog chỉ hỏi lại, việc xóa do Activity truyền vào nên hộp này không gọi Manager nào.
 
 <!-- CD2a -->
 ```mermaid
@@ -782,7 +782,7 @@ classDiagram
   ChuTroMainActivity ..> HopDongManager
   ChuTroMainActivity ..> HoaDonManager
   DayTroAdapter <.. PhongListActivity
-  PhongAdapter <.. PhongListActivity
+  PhongAdapter <.. DayTroAdapter
   PhongListActivity ..> NhaTroManager
   HopDongAdapter <.. PhongDetailActivity
   PhongDetailActivity ..> NhaTroManager
