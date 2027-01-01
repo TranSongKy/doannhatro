@@ -83,6 +83,26 @@
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
         </RadioGroup>
 
+        <!-- Chỉ hiện khi chọn vai trò Người thuê và còn người để gắn. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNguoiThue"
+            style="@style/Widget.NhaTro.TextInputLayout.Chon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_vua"
+            android:hint="@string/gan_voi_nguoi_thue"
+            android:visibility="gone">
+
+            <!-- saveEnabled = false: người đang chọn được TaiKhoanDialog tự nhớ bằng mã. -->
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actNguoiThue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="none"
+                android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <TextView
             android:id="@+id/tvLuuY"
             style="@style/Widget.NhaTro.LoiNhac"

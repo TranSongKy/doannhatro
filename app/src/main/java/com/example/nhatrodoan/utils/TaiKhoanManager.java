@@ -4,8 +4,10 @@ import android.content.Context;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.database.DatabaseHelper;
+import com.example.nhatrodoan.database.NguoiThueDao;
 import com.example.nhatrodoan.database.NhatKyHoatDongDao;
 import com.example.nhatrodoan.database.TaiKhoanDao;
+import com.example.nhatrodoan.models.NguoiThue;
 import com.example.nhatrodoan.models.TaiKhoan;
 
 import java.util.List;
@@ -22,9 +24,11 @@ public class TaiKhoanManager {
     public static final String TRUONG_MAT_KHAU_CU = "matKhauCu";
     public static final String TRUONG_MAT_KHAU_MOI = "matKhauMoi";
     public static final String TRUONG_VAI_TRO = "vaiTro";
+    public static final String TRUONG_NGUOI_THUE = "idNguoiThue";
 
     private final DatabaseHelper dbHelper;
     private final TaiKhoanDao taiKhoanDao;
+    private final NguoiThueDao nguoiThueDao;
     private final NhatKyLogger nhatKy;
     private final SessionManager session;
 
@@ -33,15 +37,16 @@ public class TaiKhoanManager {
     }
 
     private TaiKhoanManager(DatabaseHelper dbHelper, SessionManager session) {
-        this(dbHelper, new TaiKhoanDao(dbHelper),
+        this(dbHelper, new TaiKhoanDao(dbHelper), new NguoiThueDao(dbHelper),
                 new NhatKyLogger(new NhatKyHoatDongDao(dbHelper), session), session);
     }
 
     /** Unit test dùng hàm tạo này để đưa DAO giả vào. */
-    TaiKhoanManager(DatabaseHelper dbHelper, TaiKhoanDao taiKhoanDao,
+    TaiKhoanManager(DatabaseHelper dbHelper, TaiKhoanDao taiKhoanDao, NguoiThueDao nguoiThueDao,
                     NhatKyLogger nhatKy, SessionManager session) {
         this.dbHelper = dbHelper;
         this.taiKhoanDao = taiKhoanDao;
+        this.nguoiThueDao = nguoiThueDao;
         this.nhatKy = nhatKy;
         this.session = session;
     }
@@ -125,6 +130,12 @@ public class TaiKhoanManager {
         return taiKhoanDao.getAll();
     }
 
+    /** Người đang ở mà chưa có tài khoản, chỉ gồm mã, họ tên và phòng, để Admin chọn khi gắn (FR102.1). */
+    public List<NguoiThue> getNguoiThueChuaCoTaiKhoan() {
+        session.requireRole(TaiKhoan.VAI_TRO_ADMIN);
+        return nguoiThueDao.getDangOChuaCoTaiKhoan();
+    }
+
     /** Admin tạo tài khoản (FR102). Đối tượng tk cần có tên, vai trò và mã người thuê nếu có. */
     public void insert(TaiKhoan tk, String matKhau) {
         session.requireRole(TaiKhoan.VAI_TRO_ADMIN);
@@ -137,7 +148,7 @@ public class TaiKhoanManager {
             if (taiKhoanDao.getByTenDangNhap(tk.getTenDangNhap()) != null) {
                 throw new InputException(TRUONG_TEN, R.string.loi_trung_ten_dang_nhap);
             }
-            requireNguoiThueChuaCoTaiKhoan(tk.getIdNguoiThue());
+            requireGanDuoc(tk.getIdNguoiThue());
             taiKhoanDao.insert(tk);
             nhatKy.log("Tạo tài khoản", tk.getTenDangNhap());
         });
@@ -156,7 +167,7 @@ public class TaiKhoanManager {
         }
         dbHelper.runInTransaction(() -> {
             requireConAdminKhac(tk);
-            requireNguoiThueChuaCoTaiKhoan(idNguoiThue);
+            requireGanDuoc(idNguoiThue);
             taiKhoanDao.updateVaiTro(id, vaiTro, idNguoiThue);
             nhatKy.log("Đổi vai trò", tk.getTenDangNhap());
         });
@@ -190,7 +201,7 @@ public class TaiKhoanManager {
             throw new InputException(TRUONG_VAI_TRO, R.string.loi_thieu_vai_tro);
         }
         if (laNguoiThue && idNguoiThue == null) {
-            throw new InputException(TRUONG_VAI_TRO, R.string.loi_chua_co_nguoi_thue);
+            throw new InputException(TRUONG_NGUOI_THUE, R.string.loi_thieu_nguoi_thue);
         }
         if (!laNguoiThue && idNguoiThue != null) {
             throw new InputException(TRUONG_VAI_TRO, R.string.loi_vai_tro_khong_gan_nguoi_thue);
@@ -214,9 +225,13 @@ public class TaiKhoanManager {
         }
     }
 
-    private void requireNguoiThueChuaCoTaiKhoan(Long idNguoiThue) {
+    /** Người thuê phải có thật và chưa có tài khoản nào (FR102.1). null là vai trò không cần gắn. */
+    private void requireGanDuoc(Long idNguoiThue) {
         if (idNguoiThue == null) {
             return;
+        }
+        if (nguoiThueDao.getById(idNguoiThue) == null) {
+            throw new StateException(R.string.loi_khong_tim_thay_nguoi_thue);
         }
         for (TaiKhoan khac : taiKhoanDao.getAll()) {
             // Dùng equals: so hai đối tượng Long bằng == là so địa chỉ, không phải so giá trị.

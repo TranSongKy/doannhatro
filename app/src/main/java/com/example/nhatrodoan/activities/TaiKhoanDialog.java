@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 
@@ -11,14 +12,21 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.nhatrodoan.R;
+import com.example.nhatrodoan.models.NguoiThue;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Hộp thoại của MH15: tạo tài khoản, hoặc sửa vai trò khi có tkSua. */
 public class TaiKhoanDialog {
+
+    private static final String KEY_ID_NGUOI_THUE = "idNguoiThueDangChon";
 
     private final Activity activity;
     private final TaiKhoanManager manager;
@@ -31,6 +39,14 @@ public class TaiKhoanDialog {
     private AlertDialog dialog;
     private FormErrors loi;
     private RadioGroup rgVaiTro;
+    private View tilNguoiThue;
+    private MaterialAutoCompleteTextView actNguoiThue;
+    /** Những người gắn được, null là chưa đọc xong. */
+    @Nullable
+    private List<NguoiThue> dsNguoiThue;
+    /** Người đang chọn để gắn, null là chưa chọn. */
+    @Nullable
+    private Long idNguoiThue;
     /** true từ lúc bấm Lưu tới khi có kết quả. */
     private boolean dangLuu;
 
@@ -59,7 +75,12 @@ public class TaiKhoanDialog {
         loi = new FormErrors(dialog.findViewById(R.id.tvLoi));
         loi.addField(TaiKhoanManager.TRUONG_TEN, dialog.findViewById(R.id.tilTen));
         loi.addField(TaiKhoanManager.TRUONG_MAT_KHAU, dialog.findViewById(R.id.tilMatKhau));
+        loi.addField(TaiKhoanManager.TRUONG_NGUOI_THUE, dialog.findViewById(R.id.tilNguoiThue));
 
+        tilNguoiThue = dialog.findViewById(R.id.tilNguoiThue);
+        actNguoiThue = dialog.findViewById(R.id.actNguoiThue);
+        actNguoiThue.setOnItemClickListener(
+                (ds, dong, viTri, id) -> idNguoiThue = dsNguoiThue.get(viTri).getId());
         rgVaiTro = dialog.findViewById(R.id.rgVaiTro);
         rgVaiTro.setOnCheckedChangeListener((nhom, idNut) -> onVaiTroChanged());
         if (tkSua == null) {
@@ -72,12 +93,39 @@ public class TaiKhoanDialog {
             rgVaiTro.check(getRadioId(tkSua.getVaiTro()));
             onVaiTroChanged();
         }
+        loadNguoiThue();
     }
 
-    /**
-     * Vai trò Người thuê phải gắn với một người thuê. Module Người thuê (MD03) chưa có,
-     * nên ở đây chỉ báo và không cho lưu.
-     */
+    private void loadNguoiThue() {
+        BackgroundTask.load(activity, manager::getNguoiThueChuaCoTaiKhoan, this::onNguoiThueLoaded,
+                e -> loi.show(e));
+    }
+
+    private void onNguoiThueLoaded(List<NguoiThue> ds) {
+        dsNguoiThue = ds;
+        List<String> dsChu = new ArrayList<>();
+        for (NguoiThue n : ds) {
+            dsChu.add(activity.getString(R.string.phong_va_ten, n.getMaPhong(), n.getHoTen()));
+        }
+        actNguoiThue.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_list_item_1, dsChu));
+        showNguoiThueDangChon();
+        onVaiTroChanged();
+    }
+
+    /** Sau khi màn hình dựng lại, ô chọn còn trống nên phải điền lại theo mã đã nhớ. */
+    private void showNguoiThueDangChon() {
+        if (dsNguoiThue == null || idNguoiThue == null) {
+            return;
+        }
+        for (NguoiThue n : dsNguoiThue) {
+            if (idNguoiThue == n.getId()) {
+                actNguoiThue.setText(
+                        activity.getString(R.string.phong_va_ten, n.getMaPhong(), n.getHoTen()), false);
+            }
+        }
+    }
+
+    /** Vai trò Người thuê phải gắn với một người thuê (FR102.1), nên chọn vai trò này mới hiện ô chọn người. */
     private void onVaiTroChanged() {
         // Đang lưu mà chọn vai trò khác thì không được bật lại nút Lưu. Lưu lỗi thì onError() gọi lại hàm này.
         if (dangLuu) {
@@ -86,25 +134,31 @@ public class TaiKhoanDialog {
         loi.clear();
         String vaiTro = getVaiTroDangChon();
         boolean chuaDoiGi = tkSua != null && vaiTro.equals(tkSua.getVaiTro());
-        boolean chonNguoiThue = !chuaDoiGi && TaiKhoan.VAI_TRO_NGUOI_THUE.equals(vaiTro);
-        if (chonNguoiThue) {
-            showError(activity.getString(R.string.loi_chua_co_nguoi_thue));
+        boolean phaiGan = !chuaDoiGi && TaiKhoan.VAI_TRO_NGUOI_THUE.equals(vaiTro);
+        boolean coNguoiDeGan = dsNguoiThue != null && !dsNguoiThue.isEmpty();
+        tilNguoiThue.setVisibility(phaiGan && coNguoiDeGan ? View.VISIBLE : View.GONE);
+        // Chưa đọc xong danh sách thì chưa kết luận là không có ai.
+        if (phaiGan && dsNguoiThue != null && !coNguoiDeGan) {
+            loi.showMessage(activity.getString(R.string.loi_chua_co_nguoi_thue));
         }
-        setSaveEnabled(!chuaDoiGi && !chonNguoiThue);
+        setSaveEnabled(!chuaDoiGi && (!phaiGan || coNguoiDeGan));
     }
 
     private void onSaveClick() {
         loi.clear();
         setLoading(true);
         String vaiTro = getVaiTroDangChon();
+        // Đã chọn người rồi lại đổi sang vai trò khác thì không gắn ai.
+        Long idGan = TaiKhoan.VAI_TRO_NGUOI_THUE.equals(vaiTro) ? idNguoiThue : null;
         if (tkSua != null) {
-            BackgroundTask.run(activity, () -> manager.updateVaiTro(tkSua.getId(), vaiTro, null),
+            BackgroundTask.run(activity, () -> manager.updateVaiTro(tkSua.getId(), vaiTro, idGan),
                     this::onSaved, this::onError);
             return;
         }
         TaiKhoan tk = new TaiKhoan();
         tk.setTenDangNhap(getText(R.id.edtTen));
         tk.setVaiTro(vaiTro);
+        tk.setIdNguoiThue(idGan);
         String matKhau = getText(R.id.edtMatKhau);
         BackgroundTask.run(activity, () -> manager.insert(tk, matKhau), this::onSaved, this::onError);
     }
@@ -118,10 +172,6 @@ public class TaiKhoanDialog {
         setLoading(false);
         onVaiTroChanged();
         loi.show(e);
-    }
-
-    private void showError(String thongBao) {
-        loi.showMessage(thongBao);
     }
 
     public boolean isShowing() {
@@ -139,13 +189,21 @@ public class TaiKhoanDialog {
         return tkSua == null ? 0 : tkSua.getId();
     }
 
-    /** Chữ đang nhập và vai trò đang chọn. Ô mật khẩu có saveEnabled = false nên không nằm trong này. */
+    /** Chữ đang nhập, vai trò và người thuê đang chọn. Ô mật khẩu có saveEnabled = false nên không nằm trong này. */
     public Bundle saveState() {
-        return dialog.onSaveInstanceState();
+        Bundle state = dialog.onSaveInstanceState();
+        if (idNguoiThue != null) {
+            state.putLong(KEY_ID_NGUOI_THUE, idNguoiThue);
+        }
+        return state;
     }
 
     public void restoreState(Bundle state) {
         dialog.onRestoreInstanceState(state);
+        if (state.containsKey(KEY_ID_NGUOI_THUE)) {
+            idNguoiThue = state.getLong(KEY_ID_NGUOI_THUE);
+            showNguoiThueDangChon();
+        }
         onVaiTroChanged();
     }
 

@@ -11,6 +11,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.database.FakeDatabaseHelper;
+import com.example.nhatrodoan.database.FakeNguoiThueDao;
 import com.example.nhatrodoan.database.FakeNhatKyHoatDongDao;
 import com.example.nhatrodoan.database.FakeTaiKhoanDao;
 import com.example.nhatrodoan.models.NhatKyHoatDong;
@@ -27,6 +28,7 @@ public class TaiKhoanManagerTest {
     private static final String MAT_KHAU_MOI = "mau-654321";
 
     private FakeTaiKhoanDao dao;
+    private FakeNguoiThueDao nguoiThueDao;
     private FakeNhatKyHoatDongDao nhatKyDao;
     private SessionManager session;
     private TaiKhoanManager manager;
@@ -34,10 +36,11 @@ public class TaiKhoanManagerTest {
     @Before
     public void setUp() {
         dao = new FakeTaiKhoanDao();
+        nguoiThueDao = new FakeNguoiThueDao(5L, 6L);
         nhatKyDao = new FakeNhatKyHoatDongDao();
         session = new SessionManager();
         manager = new TaiKhoanManager(new FakeDatabaseHelper(dao, nhatKyDao), dao,
-                new NhatKyLogger(nhatKyDao, session), session);
+                nguoiThueDao, new NhatKyLogger(nhatKyDao, session), session);
     }
 
     // ----- S6: tạo Admin lần đầu -----
@@ -266,13 +269,49 @@ public class TaiKhoanManagerTest {
         assertEquals(VAI_TRO_NGUOI_THUE, dao.getById(id).getVaiTro());
     }
 
+    /** FR102.1 ở cả hai đường: tạo mới và đổi vai trò. */
+    @Test
+    public void fr102_1_ganDungMotNguoiThue_phaiCoThat() {
+        loginAsAdmin();
+        manager.insert(create("thue1", VAI_TRO_NGUOI_THUE, 5L), MAT_KHAU);
+        assertEquals(Long.valueOf(5), dao.getByTenDangNhap("thue1").getIdNguoiThue());
+        assertLastLog("admin1", VAI_TRO_ADMIN, "Tạo tài khoản", "thue1");
+
+        long id = addAccount("chutro1", VAI_TRO_CHU_TRO, null);
+        assertState(R.string.loi_nguoi_thue_da_co_tai_khoan,
+                () -> manager.updateVaiTro(id, VAI_TRO_NGUOI_THUE, 5L));
+        assertState(R.string.loi_khong_tim_thay_nguoi_thue,
+                () -> manager.updateVaiTro(id, VAI_TRO_NGUOI_THUE, 99L));
+        assertState(R.string.loi_khong_tim_thay_nguoi_thue,
+                () -> manager.insert(create("thue2", VAI_TRO_NGUOI_THUE, 99L), MAT_KHAU));
+        assertEquals(VAI_TRO_CHU_TRO, dao.getById(id).getVaiTro());
+
+        manager.updateVaiTro(id, VAI_TRO_NGUOI_THUE, 6L);
+        assertEquals(Long.valueOf(6), dao.getById(id).getIdNguoiThue());
+        assertEquals(VAI_TRO_NGUOI_THUE, dao.getById(id).getVaiTro());
+    }
+
+    @Test
+    public void getNguoiThueChuaCoTaiKhoan_chiAdmin() {
+        assertThrows(SecurityException.class, manager::getNguoiThueChuaCoTaiKhoan);
+        loginAsAdmin();
+        nguoiThueDao.coTaiKhoan.add(5L);
+        assertEquals(1, manager.getNguoiThueChuaCoTaiKhoan().size());
+        assertEquals(6L, manager.getNguoiThueChuaCoTaiKhoan().get(0).getId());
+        for (String vaiTro : new String[]{VAI_TRO_CHU_TRO, VAI_TRO_NGUOI_THUE}) {
+            TaiKhoan tk = create("mau1", vaiTro, null);
+            session.setCurrent(tk);
+            assertThrows(SecurityException.class, manager::getNguoiThueChuaCoTaiKhoan);
+        }
+    }
+
     @Test
     public void vaiTroNguoiThue_batBuocGanNguoiThue_vaiTroKhacThiKhong() {
         loginAsAdmin();
         long id = addAccount("chutro1", VAI_TRO_CHU_TRO, null);
-        assertInput(R.string.loi_chua_co_nguoi_thue,
+        assertInput(R.string.loi_thieu_nguoi_thue,
                 () -> manager.insert(create("thue1", VAI_TRO_NGUOI_THUE, null), MAT_KHAU));
-        assertInput(R.string.loi_chua_co_nguoi_thue,
+        assertInput(R.string.loi_thieu_nguoi_thue,
                 () -> manager.updateVaiTro(id, VAI_TRO_NGUOI_THUE, null));
         assertInput(R.string.loi_vai_tro_khong_gan_nguoi_thue,
                 () -> manager.insert(create("chutro2", VAI_TRO_CHU_TRO, 5L), MAT_KHAU));

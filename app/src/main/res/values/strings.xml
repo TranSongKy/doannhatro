@@ -24,7 +24,7 @@
     <string name="loi_mat_khau_moi_trung_cu">Mật khẩu mới phải khác mật khẩu hiện tại.</string>
     <string name="loi_trung_ten_dang_nhap">Tên đăng nhập này đã có người dùng.</string>
     <string name="loi_thieu_vai_tro">Hãy chọn vai trò.</string>
-    <string name="loi_chua_co_nguoi_thue">Chưa có người thuê để gắn tài khoản.</string>
+    <string name="loi_chua_co_nguoi_thue">Không có người đang ở nào chưa có tài khoản. Chủ trọ phải thêm người thuê trước.</string>
     <string name="loi_vai_tro_khong_gan_nguoi_thue">Chỉ tài khoản Người thuê mới gắn với người thuê.</string>
     <string name="loi_nguoi_thue_da_co_tai_khoan">Người thuê này đã có tài khoản.</string>
     <string name="loi_da_gan_nguoi_thue">Tài khoản đã gắn với người thuê nên không đổi vai trò được.</string>
