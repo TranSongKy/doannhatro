@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thời gian chuyển màn. Máy tắt hiệu ứng thì Android tự bỏ qua -->
+    <integer name="chuyen_man_ms">220</integer>
+</resources>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của module MD02 Dãy và phòng. Để riêng cho dễ chép sang bản portion. -->
+<resources>
+    <string name="day_va_phong">Dãy và phòng</string>
+
+    <!-- Trạng thái phòng -->
+    <string name="phong_trong">Trống</string>
+    <string name="phong_dang_thue">Đang thuê</string>
+    <string name="phong_bao_tri">Bảo trì</string>
+
+    <!-- Nút dùng cho cả dãy và phòng -->
+    <string name="xoa">Xóa</string>
+    <string name="dong">Đóng</string>
+
+    <!-- MH03 Dãy và phòng -->
+    <string name="tim_day_phong">Tên dãy hoặc mã phòng</string>
+    <string name="xoa_tu_khoa">Xóa từ khóa</string>
+    <string name="loc_tat_ca">Tất cả</string>
+    <string name="chua_co_day">Nhà trọ chưa có dãy nào. Bấm \"Thêm dãy\" để bắt đầu.</string>
+    <string name="khong_tim_thay_phong">Không có dãy hay phòng nào khớp. Thử gõ ngắn hơn hoặc chọn \"Tất cả\".</string>
+    <string name="day_chua_co_phong">Dãy này chưa có phòng. Bấm dấu cộng cạnh tên dãy để thêm.</string>
+    <string name="gia_moi_thang">%1$s/tháng</string>
+
+    <!-- Dãy -->
+    <string name="ten_day">Tên dãy</string>
+    <string name="ten_day_goi_y">Ví dụ: Dãy A</string>
+    <string name="them_day">Thêm dãy</string>
+    <string name="sua_day">Sửa tên dãy</string>
+    <string name="sua_day_ten">Sửa tên %1$s</string>
+    <string name="xoa_day_ten">Xóa %1$s</string>
+    <string name="xoa_day_hoi">Xóa \"%1$s\"?</string>
+    <string name="xoa_day_giai_thich">Dãy đã xóa không lấy lại được. Dãy còn phòng thì không xóa được.</string>
+    <string name="da_them_day">Đã thêm dãy.</string>
+    <string name="da_sua_day">Đã sửa tên dãy.</string>
+    <string name="da_xoa_day">Đã xóa dãy.</string>
+    <string name="loi_thieu_ten_day">Hãy nhập tên dãy.</string>
+    <string name="loi_trung_ten_day">Tên dãy này đã có.</string>
+    <string name="loi_khong_tim_thay_day">Dãy này không còn nữa.</string>
+    <string name="loi_xoa_day_con_phong">Dãy còn phòng nên không xóa được. Hãy xóa hoặc chuyển hết phòng sang dãy khác trước.</string>
+
+    <!-- MH04 Chi tiết phòng -->
+    <string name="them_phong">Thêm phòng</string>
+    <string name="them_phong_vao">Thêm phòng vào %1$s</string>
+    <string name="phong_ma">Phòng %1$s</string>
+    <string name="day">Dãy</string>
+    <string name="ma_phong">Mã phòng</string>
+    <string name="gia_niem_yet">Giá niêm yết một tháng (đồng)</string>
+    <string name="gia_niem_yet_goi_y">Chỉ gõ số, ví dụ 1800000</string>
+    <string name="bat_bao_tri">Chuyển sang bảo trì</string>
+    <string name="tat_bao_tri">Kết thúc bảo trì</string>
+    <string name="bao_tri_dang_thue">Phòng đang có hợp đồng nên không chuyển sang bảo trì được.</string>
+    <string name="da_bat_bao_tri">Đã chuyển phòng sang bảo trì.</string>
+    <string name="da_tat_bao_tri">Đã kết thúc bảo trì.</string>
+    <string name="xoa_phong">Xóa phòng</string>
+    <string name="xoa_phong_hoi">Xóa phòng %1$s?</string>
+    <string name="xoa_phong_giai_thich">Phòng đã xóa không lấy lại được. Chỉ xóa được phòng chưa từng có hợp đồng, người thuê và sự cố.</string>
+    <string name="da_them_phong">Đã thêm phòng %1$s.</string>
+    <string name="da_sua_phong">Đã lưu phòng %1$s.</string>
+    <string name="da_xoa_phong">Đã xóa phòng %1$s.</string>
+    <string name="loi_thieu_day">Hãy chọn dãy.</string>
+    <string name="loi_thieu_ma_phong">Hãy nhập mã phòng.</string>
+    <string name="loi_trung_ma_phong">Mã phòng này đã có.</string>
+    <string name="loi_gia_phong">Hãy nhập giá phòng lớn hơn 0.</string>
+    <string name="loi_gia_phong_qua_lon">Giá phòng không được quá 100 triệu đồng một tháng.</string>
+    <string name="loi_khong_tim_thay_phong">Phòng này không còn nữa.</string>
+    <string name="loi_xoa_phong_co_hop_dong">Phòng đã có hợp đồng nên không xóa được, kể cả khi hợp đồng đã kết thúc.</string>
+    <string name="loi_xoa_phong_co_nguoi_thue">Phòng đã có người thuê nên không xóa được, kể cả khi người đó đã rời.</string>
+    <string name="loi_xoa_phong_co_su_co">Phòng đã có sự cố được ghi nhận nên không xóa được.</string>
+    <string name="loi_bao_tri_dang_thue">Phòng đang có hợp đồng còn hiệu lực nên không đổi bảo trì được.</string>
+</resources>

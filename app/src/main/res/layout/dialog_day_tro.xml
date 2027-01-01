@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/cach_lon"
+        android:paddingBottom="@dimen/cach_vua">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTenDay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/ten_day"
+            app:helperText="@string/ten_day_goi_y">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtTenDay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/tvLoi"
+            style="@style/Widget.NhaTro.Loi" />
+    </LinearLayout>
+</ScrollView>

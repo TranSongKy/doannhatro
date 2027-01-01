@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mái ngói dốc hai đầu của hình dãy trọ ở trang chính. Kéo ngang theo bề rộng dãy, cao cố định -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="164dp"
+    android:height="@dimen/cao_mai_doc"
+    android:viewportWidth="328"
+    android:viewportHeight="16">
+    <path
+        android:fillColor="@color/canh_mai_ngoi"
+        android:pathData="M10,0h308l10,16h-328z" />
+</vector>

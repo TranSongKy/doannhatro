@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của module MD05 Bảng giá. Để riêng cho dễ chép sang bản portion. -->
+<resources>
+    <string name="bang_gia">Bảng giá dịch vụ</string>
+    <string name="gia_dien">Điện, mỗi kWh</string>
+    <string name="gia_nuoc">Nước, mỗi m³</string>
+    <string name="gia_internet">Internet, phòng/tháng</string>
+    <string name="gia_rac">Rác, phòng/tháng</string>
+    <string name="gia_gui_xe">Gửi xe, xe/tháng</string>
+    <string name="don_gia_goi_y">Không thu thì nhập 0</string>
+    <!-- %1$s là giá gợi ý lấy từ HoaDonCalculator, để con số chỉ nằm một chỗ trong code. -->
+    <string name="gia_dien_giai_thich">Gợi ý %1$s, đã gồm thuế. Tổng tiền điện thu không được vượt hóa đơn điện lực.</string>
+    <string name="da_luu_bang_gia">Đã lưu bảng giá.</string>
+
+    <!-- Lỗi -->
+    <string name="loi_gia_dien">Hãy nhập giá điện, không thu thì nhập 0.</string>
+    <string name="loi_gia_nuoc">Hãy nhập giá nước, không thu thì nhập 0.</string>
+    <string name="loi_gia_internet">Hãy nhập giá internet, không thu thì nhập 0.</string>
+    <string name="loi_gia_rac">Hãy nhập tiền rác, không thu thì nhập 0.</string>
+    <string name="loi_gia_gui_xe">Hãy nhập giá gửi xe, không thu thì nhập 0.</string>
+    <string name="loi_don_gia_qua_lon">Đơn giá không được quá 100 triệu đồng.</string>
+</resources>

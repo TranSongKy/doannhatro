@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Khung của ô ngày: có hình tờ lịch, chạm vào cũng mở lịch -->
+    <style name="Widget.NhaTro.TextInputLayout.Ngay">
+        <item name="endIconMode">custom</item>
+        <item name="endIconDrawable">@drawable/ic_calendar</item>
+        <item name="endIconContentDescription">@string/mo_lich</item>
+    </style>
+
+    <!--
+        Ô ngày: không gõ tay, chạm một lần là mở lịch (xem DateField).
+        focusableInTouchMode = false: nếu để true thì lần chạm đầu chỉ chọn ô, lần hai mới mở lịch.
+        saveEnabled = false: Activity tự lưu ngày ở dạng yyyy-MM-dd.
+    -->
+    <style name="Widget.NhaTro.EditText.Ngay" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:inputType">none</item>
+        <item name="android:focusableInTouchMode">false</item>
+        <item name="android:cursorVisible">false</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="android:importantForAutofill" tools:targetApi="26">no</item>
+    </style>
+</resources>

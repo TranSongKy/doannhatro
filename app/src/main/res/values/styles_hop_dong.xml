@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nhãn hợp đồng, dùng từ MD04. SRS gọi hợp đồng là "hết hạn", còn "quá hạn" chỉ nói về hóa đơn. -->
+<resources>
+    <string name="hop_dong_sap_het_han">Sắp hết hạn</string>
+    <string name="hop_dong_het_han">Hết hạn</string>
+
+    <style name="Widget.NhaTro.TrangThai.SapHetHan" parent="Widget.NhaTro.TrangThai.No" />
+
+    <style name="Widget.NhaTro.TrangThai.HetHan" parent="Widget.NhaTro.TrangThai.QuaHan">
+        <item name="drawableStartCompat">@drawable/nhan_het_han</item>
+    </style>
+
+    <!-- Một dòng thông tin chỉ để xem: nhãn nhỏ ở trên, nội dung ở dưới -->
+    <style name="Widget.NhaTro.ThongTin" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+    </style>
+
+    <style name="Widget.NhaTro.ThongTin.Nhan">
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+</resources>

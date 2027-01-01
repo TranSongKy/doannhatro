@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Chữ không khai kiểu nào thì dùng kiểu chữ chính -->
+    <style name="Widget.NhaTro.TextView" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+    </style>
+
+    <!-- Nút chính, mỗi màn hình chỉ nên có một -->
+    <style name="Widget.NhaTro.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/cao_nut_chinh</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <!-- Nút phụ đứng cạnh hoặc dưới nút chính -->
+    <style name="Widget.NhaTro.Button.Phu" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/cao_nut_chinh</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:backgroundTint">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+        <item name="iconTint">?attr/colorOnPrimaryContainer</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <!-- Nút viền, dùng khi trong thẻ đã có nút nền màu -->
+    <style name="Widget.NhaTro.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/vung_cham</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Nút chữ, việc ít quan trọng -->
+    <style name="Widget.NhaTro.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/vung_cham</item>
+    </style>
+
+    <!-- Nút xóa: chữ đỏ, không tô nền để khỏi lấn nút chính -->
+    <style name="Widget.NhaTro.Button.Text.Xoa">
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="iconTint">?attr/colorError</item>
+        <item name="rippleColor">?attr/colorErrorContainer</item>
+    </style>
+
+    <!-- Nút chỉ có hình, vùng chạm 48dp. Luôn phải có contentDescription -->
+    <style name="Widget.NhaTro.Button.Hinh" parent="Widget.Material3.Button.IconButton">
+        <item name="android:minWidth">@dimen/vung_cham</item>
+        <item name="android:minHeight">@dimen/vung_cham</item>
+        <item name="iconTint">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.NhaTro.NutNoi" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.Tron</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+        <item name="elevation">@dimen/noi_nut</item>
+    </style>
+
+    <!-- Nút lọc trên danh sách. Ô đang chọn đổi cả nền sẫm, không chỉ đổi sắc màu -->
+    <style name="Widget.NhaTro.Chip.Loc" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/nhan_loc_nen</item>
+        <item name="chipStrokeColor">@color/nhan_loc_vien</item>
+        <item name="android:textColor">@color/nhan_loc_chu</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.Tron</item>
+    </style>
+
+    <style name="Widget.NhaTro.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.ONhap</item>
+        <item name="errorTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
+        <item name="helperTextTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
+    </style>
+
+    <!-- Ô tìm kiếm: viên thuốc trắng, chữ gợi ý nằm trong ô -->
+    <style name="Widget.NhaTro.TextInputLayout.Tim">
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.Tron</item>
+        <item name="boxBackgroundColor">@color/the_nen</item>
+        <item name="boxStrokeColor">@color/o_tim_vien</item>
+        <item name="hintEnabled">false</item>
+        <item name="startIconDrawable">@drawable/ic_search</item>
+        <item name="endIconMode">clear_text</item>
+        <item name="endIconContentDescription">@string/xoa_tu_khoa</item>
+    </style>
+
+    <!-- Ô mật khẩu: có nút con mắt để xem lại chữ vừa gõ -->
+    <style name="Widget.NhaTro.TextInputLayout.MatKhau">
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconContentDescription">@string/hien_an_mat_khau</item>
+    </style>
+
+    <!--
+        Ô gõ mật khẩu. saveEnabled = false: màn hình bị dựng lại thì không lưu mật khẩu ra ngoài.
+        importantForAutofill = no: máy dùng chung nhiều người, không để điện thoại nhớ hộ mật khẩu.
+    -->
+    <style name="Widget.NhaTro.EditText.MatKhau" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:inputType">textPassword</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="android:importantForAutofill" tools:targetApi="26">no</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Thẻ nổi nhẹ trên nền trang. Không lồng thẻ trong thẻ -->
+    <style name="Widget.NhaTro.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/the_nen</item>
+        <item name="cardElevation">@dimen/noi_the</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.The</item>
+    </style>
+
+    <!-- Thẻ thống kê ở trang chính: nhãn, một số lớn, một câu giải thích -->
+    <style name="Widget.NhaTro.Card.ThongKe">
+        <item name="contentPadding">@dimen/cach_thuong</item>
+    </style>
+
+    <!-- Khối trời xanh có hình dãy phòng: trang chính chủ trọ và màn đăng nhập -->
+    <style name="Widget.NhaTro.Card.DayPhong">
+        <item name="cardBackgroundColor">@color/canh_troi</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.KhoiLon</item>
+    </style>
+
+    <!-- Thẻ nhắc việc, ví dụ hợp đồng sắp hết hạn -->
+    <style name="Widget.NhaTro.Card.Nhac">
+        <item name="cardBackgroundColor">?attr/colorTertiaryContainer</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="Widget.NhaTro.Toolbar" parent="Widget.Material3.Toolbar.Surface">
+        <item name="titleTextAppearance">?attr/textAppearanceHeadlineSmall</item>
+    </style>
+
+    <!-- Một dòng dẫn tới màn khác: hình, tên mục, mũi tên -->
+    <style name="Widget.NhaTro.MucMenu" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:minHeight">@dimen/cao_nut_chinh</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/cach_thuong</item>
+        <item name="android:paddingEnd">@dimen/cach_thuong</item>
+        <item name="android:drawablePadding">@dimen/cach_thuong</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="drawableTint">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Nhãn trạng thái: hình, chữ và màu đi cùng nhau. Đổi trạng thái thì đổi cả bốn thuộc tính -->
+    <style name="Widget.NhaTro.TrangThai" parent="Widget.AppCompat.TextView">
+        <item name="android:background">@drawable/bg_trang_thai</item>
+        <item name="android:minHeight">@dimen/cao_nhan</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/cach_vua</item>
+        <item name="android:paddingEnd">@dimen/cach_giua</item>
+        <item name="android:drawablePadding">@dimen/cach_nho</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+    </style>
+
+    <!-- Màn hoặc danh sách trống: hình ở trên (đặt app:drawableTopCompat), dưới là câu nói rõ làm gì tiếp -->
+    <style name="Widget.NhaTro.Trong" parent="Widget.AppCompat.TextView">
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:paddingStart">@dimen/cach_rat_lon</item>
+        <item name="android:paddingEnd">@dimen/cach_rat_lon</item>
+        <item name="android:paddingTop">@dimen/cach_rat_lon</item>
+        <item name="android:paddingBottom">@dimen/cach_rat_lon</item>
+        <item name="android:drawablePadding">@dimen/cach_thuong</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+    </style>
+
+    <!-- Hộp thoại: nền thẻ, bo 28dp -->
+    <style name="ThemeOverlay.NhaTro.HopThoai" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.NhaTro</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.NhaTro.Button.HopThoai</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.NhaTro.Button.HopThoai</item>
+    </style>
+
+    <!-- Hộp thoại xác nhận xóa: nút làm mất dữ liệu có chữ đỏ -->
+    <style name="ThemeOverlay.NhaTro.HopThoai.Xoa">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.NhaTro.Button.HopThoai.Xoa</item>
+    </style>
+
+    <style name="MaterialAlertDialog.NhaTro" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">@color/the_nen</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.HopThoai</item>
+    </style>
+
+    <style name="Widget.NhaTro.Button.HopThoai" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:minHeight">@dimen/vung_cham</item>
+    </style>
+
+    <style name="Widget.NhaTro.Button.HopThoai.Xoa">
+        <item name="android:textColor">?attr/colorError</item>
+    </style>
+
+    <!-- Dòng báo lỗi chung của form. liveRegion: TalkBack tự đọc khi lỗi hiện ra -->
+    <style name="Widget.NhaTro.Loi" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/cach_thuong</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <!-- Khung lời nhắc quan trọng -->
+    <style name="Widget.NhaTro.LoiNhac" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/cach_thuong</item>
+        <item name="android:padding">@dimen/cach_thuong</item>
+        <item name="android:background">@drawable/bg_loi_nhac</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnTertiaryContainer</item>
+    </style>
+
+    <!-- Chuyển màn: mờ dần kèm nhích nhẹ -->
+    <style name="Animation.NhaTro.Man" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/man_vao</item>
+        <item name="android:activityOpenExitAnimation">@anim/man_yen</item>
+        <item name="android:activityCloseEnterAnimation">@anim/man_yen</item>
+        <item name="android:activityCloseExitAnimation">@anim/man_ra</item>
+    </style>
+</resources>

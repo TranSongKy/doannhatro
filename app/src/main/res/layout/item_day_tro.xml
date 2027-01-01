@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một dãy: tên, ba nút thêm phòng, sửa, xóa dãy, rồi lưới thẻ phòng. DayTroAdapter đổi lưới về một cột khi máy hẹp và chữ to. Không bọc thẻ vì phòng đã là thẻ. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/cach_thuong"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/cach_giua">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/cach_nho">
+
+        <TextView
+            android:id="@+id/tvTenDay"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnThemPhong"
+            style="@style/Widget.NhaTro.Button.Hinh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_add" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSuaDay"
+            style="@style/Widget.NhaTro.Button.Hinh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_edit" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnXoaDay"
+            style="@style/Widget.NhaTro.Button.Hinh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_delete" />
+    </LinearLayout>
+
+    <!-- Cuộn do danh sách dãy bên ngoài lo, danh sách này cao đúng bằng số phòng. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPhong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="false"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="2" />
+
+    <TextView
+        android:id="@+id/tvChuaCoPhong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/cach_nho"
+        android:paddingVertical="@dimen/cach_vua"
+        android:text="@string/day_chua_co_phong"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout>

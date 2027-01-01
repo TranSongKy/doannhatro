@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minh họa khi chưa có người thuê: một người đứng trước cửa mở -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="112dp"
+    android:viewportWidth="160"
+    android:viewportHeight="112">
+    <path
+        android:fillColor="@color/canh_san"
+        android:pathData="M0,104h160v8h-160z" />
+    <path
+        android:fillColor="@color/canh_tuong"
+        android:pathData="M18,46h124v58h-124z" />
+    <path
+        android:fillColor="@color/canh_mai_ngoi"
+        android:pathData="M22,30h116l10,16h-136z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M28,64h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_dong"
+        android:pathData="M30,66h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_den"
+        android:pathData="M33,69h14v9h-14z" />
+    <path
+        android:fillColor="@color/cua_dong_o"
+        android:pathData="M33,82h14v17h-14z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M45.2,88a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M68,64h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_mo"
+        android:pathData="M70,66h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_mo_canh"
+        android:pathData="M70,66l8,4v34h-8z" />
+    <path
+        android:fillColor="@color/cua_mo"
+        android:pathData="M74.8,87a1.2,1.2 0,1 0,2.4 0a1.2,1.2 0,1 0,-2.4 0z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M108,64h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_dong"
+        android:pathData="M110,66h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_den"
+        android:pathData="M113,69h14v9h-14z" />
+    <path
+        android:fillColor="@color/cua_dong_o"
+        android:pathData="M113,82h14v17h-14z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M125.2,88a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0z" />
+    <path
+        android:fillColor="@color/canh_troi_chu"
+        android:pathData="M73,72a7,7 0,1 0,14 0a7,7 0,1 0,-14 0z" />
+    <path
+        android:fillColor="@color/canh_troi_chu"
+        android:pathData="M66,104v-8a14,14 0,0 1,28 0v8z" />
+</vector>
