@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của module MD03 Người thuê. Để riêng cho dễ chép sang bản portion. -->
+<resources>
+    <string name="nguoi_thue">Người thuê</string>
+
+    <!-- MH05 Danh sách người thuê -->
+    <string name="tim_nguoi_thue">Tên, SĐT hoặc phòng</string>
+    <string name="them_nguoi_thue">Thêm người thuê</string>
+    <string name="nhom_dang_o">Đang ở: %1$d người</string>
+    <string name="nhom_da_roi">Đã rời: %1$d người</string>
+    <string name="phong_va_so_dien_thoai">Phòng %1$s, %2$s</string>
+    <string name="o_tu">Ở từ %1$s</string>
+    <string name="o_tu_den">Ở từ %1$s đến %2$s</string>
+    <string name="chua_co_nguoi_thue">Chưa có người thuê nào. Bấm \"Thêm người thuê\" để bắt đầu.</string>
+    <string name="khong_tim_thay_nguoi_thue">Không có người thuê nào khớp. Thử gõ ngắn hơn.</string>
+
+    <!-- MH06 Hồ sơ người thuê -->
+    <string name="ho_ten">Họ tên</string>
+    <string name="so_dien_thoai">Số điện thoại</string>
+    <string name="so_giay_to">Số giấy tờ tùy thân</string>
+    <string name="so_giay_to_goi_y">Số căn cước hoặc hộ chiếu</string>
+    <string name="phong_o">Phòng ở</string>
+    <string name="phong_thuoc_day">%1$s, %2$s</string>
+    <string name="ngay_vao">Ngày vào</string>
+    <string name="ngay_roi">Ngày rời</string>
+    <string name="ngay_roi_goi_y">Để trống nếu đang ở</string>
+    <string name="mo_lich">Mở lịch</string>
+    <string name="bo_ngay">Bỏ ngày</string>
+    <string name="xoa_nguoi_thue">Xóa người thuê</string>
+    <string name="xoa_nguoi_thue_hoi">Xóa %1$s?</string>
+    <string name="xoa_nguoi_thue_giai_thich">Hồ sơ đã xóa không lấy lại được. Chỉ xóa được người chưa từng đứng tên hợp đồng, chưa có tài khoản và chưa gửi sự cố. Người đã dọn đi thì ghi ngày rời, không cần xóa.</string>
+    <string name="da_them_nguoi_thue">Đã thêm %1$s.</string>
+    <string name="da_sua_nguoi_thue">Đã lưu hồ sơ của %1$s.</string>
+    <string name="da_xoa_nguoi_thue">Đã xóa %1$s.</string>
+
+    <!-- Lỗi -->
+    <string name="loi_thieu_ho_ten">Hãy nhập họ tên.</string>
+    <string name="loi_thieu_so_dien_thoai">Hãy nhập số điện thoại.</string>
+    <string name="loi_thieu_so_giay_to">Hãy nhập số giấy tờ tùy thân.</string>
+    <string name="loi_thieu_phong">Hãy chọn phòng.</string>
+    <string name="loi_chua_co_phong">Chưa có phòng nào. Hãy thêm phòng ở mục \"Dãy và phòng\" trước.</string>
+    <string name="loi_thieu_ngay_vao">Hãy chọn ngày vào.</string>
+    <string name="loi_ngay_roi_truoc_ngay_vao">Ngày rời không được trước ngày vào.</string>
+    <string name="loi_ngay_roi_sau_hom_nay">Ngày rời không được sau hôm nay. Khi nào người này dọn đi thì hãy ghi.</string>
+    <string name="loi_khong_tim_thay_nguoi_thue">Người thuê này không còn nữa.</string>
+    <string name="loi_roi_khi_dang_dung_ten">Người này đang đứng tên hợp đồng nên chưa ghi ngày rời được. Hãy đổi người đại diện của hợp đồng trước.</string>
+    <string name="loi_chuyen_phong_khi_dang_dung_ten">Người này đang đứng tên hợp đồng của phòng hiện tại nên chưa chuyển phòng được. Hãy đổi người đại diện của hợp đồng trước.</string>
+    <string name="loi_xoa_nguoi_thue_co_hop_dong">Người này đã đứng tên hợp đồng nên không xóa được, kể cả khi hợp đồng đã kết thúc.</string>
+    <string name="loi_xoa_nguoi_thue_co_su_co">Người này đã gửi báo hỏng nên không xóa được.</string>
+    <string name="loi_xoa_nguoi_thue_co_tai_khoan">Người này đã có tài khoản đăng nhập nên không xóa được.</string>
+
+    <!-- Gắn tài khoản với người thuê ở MH15 (FR102.1) -->
+    <string name="gan_voi_nguoi_thue">Gắn với người thuê</string>
+    <!-- Mã phòng đứng trước: tên dài bị cắt bớt vẫn còn thấy phòng -->
+    <string name="phong_va_ten">%1$s, %2$s</string>
+    <string name="loi_thieu_nguoi_thue">Hãy chọn người thuê để gắn tài khoản.</string>
+</resources>

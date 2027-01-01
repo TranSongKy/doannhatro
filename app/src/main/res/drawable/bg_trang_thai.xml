@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền nhãn trạng thái, hình viên thuốc. Màu thật đặt bằng backgroundTint theo trạng thái. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/the_nen" />
+    <corners android:radius="@dimen/bo_goc_nhan" />
+</shape>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của module MD06 Chốt điện nước. Để riêng cho dễ chép sang bản portion. -->
+<resources>
+    <string name="chot_dien_nuoc">Chốt điện nước</string>
+
+    <!-- Nhắc ở trang chính: %1$s là tháng, %2$d số phòng, %3$d ngày chốt Admin đặt -->
+    <string name="nhac_chot">Tháng %1$s còn %2$d phòng chưa chốt điện nước. Ngày chốt là ngày %3$d.</string>
+
+    <!-- MH09 -->
+    <string name="chon_thang">Chốt cho tháng</string>
+    <string name="thang_chua_het">Tháng này chưa hết. Số dùng thêm sau khi chốt sẽ tính vào tháng sau.</string>
+    <string name="nhom_chua_chot">Chưa chốt: %1$d phòng</string>
+    <string name="nhom_da_chot">Đã chốt: %1$d phòng</string>
+    <string name="chi_so_cu">Số cũ: điện %1$d, nước %2$d</string>
+    <string name="can_chot_ky_truoc">Chưa chốt tháng %1$s. Chạm để chốt tháng đó trước.</string>
+    <!-- \u00A0 là dấu cách không ngắt dòng, để số và đơn vị luôn đi liền nhau -->
+    <string name="dien_da_dung">Điện %1$d → %2$d, %3$d\u00A0kWh</string>
+    <string name="nuoc_da_dung">Nước %1$d → %2$d, %3$d\u00A0m³</string>
+    <string name="chua_co_gi_de_chot">Tháng này chưa có phòng nào để chốt. Phòng có hợp đồng thì mới hiện ở đây.</string>
+
+    <!-- Hộp thoại nhập chỉ số -->
+    <string name="chot_phong_thang">Phòng %1$s, tháng %2$s</string>
+    <string name="sua_luc_nhan_phong">Phòng %1$s, lúc nhận phòng</string>
+    <string name="chi_so_dien_moi">Chỉ số điện mới</string>
+    <string name="chi_so_nuoc_moi">Chỉ số nước mới</string>
+    <!-- Tiêu đề hộp đã ghi "lúc nhận phòng", nhãn ngắn để máy nhỏ chữ to không bị cắt -->
+    <string name="chi_so_dien">Chỉ số điện</string>
+    <string name="chi_so_nuoc">Chỉ số nước</string>
+    <string name="so_cu">Số cũ %1$d</string>
+    <string name="so_cu_da_dung_dien">Số cũ %1$d, đã dùng %2$d\u00A0kWh</string>
+    <string name="so_cu_da_dung_nuoc">Số cũ %1$d, đã dùng %2$d\u00A0m³</string>
+    <string name="sua_so_luc_nhan_phong">Sửa số lúc nhận phòng</string>
+    <string name="da_chot">Đã chốt phòng %1$s, tháng %2$s.</string>
+    <string name="da_sua_chi_so">Đã sửa chỉ số phòng %1$s, tháng %2$s.</string>
+    <string name="da_sua_so_luc_nhan_phong">Đã sửa chỉ số lúc nhận phòng của phòng %1$s.</string>
+
+    <!-- Lỗi -->
+    <string name="loi_chi_so_nho_hon">Số mới không được nhỏ hơn số cũ là %1$d.</string>
+    <string name="loi_chi_so_vuot_ky_sau">Không được lớn hơn %1$d, là số đã chốt của tháng %2$s.</string>
+    <string name="loi_chua_chot_ky_truoc">Hãy chốt tháng %1$s trước, vì số của tháng đó là số cũ của tháng này.</string>
+    <string name="loi_ky_da_chot">Phòng này đã chốt tháng %1$s rồi.</string>
+    <string name="loi_ky_chua_chot">Phòng này chưa chốt tháng %1$s nên chưa sửa được.</string>
+    <string name="loi_ky_ngoai_hop_dong">Hợp đồng của phòng này không có tháng %1$s, hoặc chưa tới ngày bắt đầu.</string>
+</resources>

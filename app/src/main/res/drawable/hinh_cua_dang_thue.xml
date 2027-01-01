@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cửa đóng, đèn sáng: phòng đang thuê -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="56dp"
+    android:viewportWidth="24"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M0,0h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_dong"
+        android:pathData="M2,2h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_den"
+        android:pathData="M5,5h14v9h-14z" />
+    <path
+        android:fillColor="@color/cua_dong_o"
+        android:pathData="M5,18h14v17h-14z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M17.2,24a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0z" />
+</vector>

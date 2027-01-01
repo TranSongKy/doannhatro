@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quản lý nhà trọ</string>
+
+    <!-- Vai trò, trạng thái tài khoản -->
+    <string name="vai_tro_admin">Admin</string>
+    <string name="vai_tro_chu_tro">Chủ trọ</string>
+    <string name="vai_tro_nguoi_thue">Người thuê</string>
+    <string name="trang_thai_hoat_dong">Đang hoạt động</string>
+    <string name="trang_thai_khoa">Đang bị khóa</string>
+
+    <!-- Lỗi dùng chung -->
+    <string name="loi_khong_co_quyen">Bạn không có quyền làm việc này.</string>
+    <string name="loi_he_thong">Chưa đọc hoặc lưu được dữ liệu. Hãy thử lại.</string>
+
+    <!-- Lỗi tài khoản, mật khẩu -->
+    <string name="loi_thieu_ten_dang_nhap">Hãy nhập tên đăng nhập.</string>
+    <string name="loi_thieu_mat_khau">Hãy nhập mật khẩu.</string>
+    <string name="loi_mat_khau_ngan">Mật khẩu phải có ít nhất 6 ký tự.</string>
+    <string name="loi_sai_dang_nhap">Sai tên đăng nhập hoặc mật khẩu.</string>
+    <string name="loi_tai_khoan_bi_khoa">Tài khoản đang bị khóa. Hãy nhờ Admin mở lại.</string>
+    <string name="loi_da_co_tai_khoan">Ứng dụng đã có tài khoản. Hãy đăng nhập.</string>
+    <string name="loi_sai_mat_khau_hien_tai">Mật khẩu hiện tại không đúng.</string>
+    <string name="loi_mat_khau_moi_trung_cu">Mật khẩu mới phải khác mật khẩu hiện tại.</string>
+    <string name="loi_trung_ten_dang_nhap">Tên đăng nhập này đã có người dùng.</string>
+    <string name="loi_thieu_vai_tro">Hãy chọn vai trò.</string>
+    <string name="loi_chua_co_nguoi_thue">Không có người đang ở nào chưa có tài khoản. Chủ trọ phải thêm người thuê trước.</string>
+    <string name="loi_vai_tro_khong_gan_nguoi_thue">Chỉ tài khoản Người thuê mới gắn được với hồ sơ người thuê.</string>
+    <string name="loi_nguoi_thue_da_co_tai_khoan">Người thuê này đã có tài khoản.</string>
+    <string name="loi_da_gan_nguoi_thue">Tài khoản đã gắn với người thuê nên không đổi vai trò được.</string>
+    <string name="loi_admin_cuoi_cung">Đây là Admin cuối cùng đang hoạt động nên không đổi vai trò được.</string>
+    <string name="loi_khong_tim_thay_tai_khoan">Không tìm thấy tài khoản.</string>
+
+    <!-- Nút, nhãn dùng chung -->
+    <string name="huy">Hủy</string>
+    <string name="luu">Lưu</string>
+    <string name="quay_lai">Quay lại</string>
+    <string name="hien_an_mat_khau">Hiện hoặc ẩn mật khẩu</string>
+    <string name="ten_dang_nhap">Tên đăng nhập</string>
+    <string name="mat_khau">Mật khẩu</string>
+    <string name="mat_khau_toi_thieu">Ít nhất 6 ký tự</string>
+    <string name="vai_tro">Vai trò</string>
+
+    <!-- MH01 Đăng nhập, tạo Admin lần đầu -->
+    <string name="dang_nhap">Đăng nhập</string>
+    <string name="tao_admin_tieu_de">Tạo tài khoản Admin đầu tiên</string>
+    <string name="tao_admin_luu_y">Hãy ghi lại mật khẩu này. Admin quên mật khẩu thì không lấy lại được.</string>
+    <string name="tao_admin_nut">Tạo tài khoản Admin</string>
+    <string name="tao_admin_xong">Đã tạo tài khoản Admin. Hãy đăng nhập.</string>
+    <string name="nhap_lai_mat_khau">Nhập lại mật khẩu</string>
+    <string name="loi_nhap_lai_khong_khop">Hai lần nhập mật khẩu không giống nhau.</string>
+
+    <!-- Hộp đổi mật khẩu -->
+    <string name="doi_mat_khau">Đổi mật khẩu</string>
+    <string name="doi_mat_khau_bat_buoc">Mật khẩu hiện tại là mật khẩu tạm. Đổi xong mới dùng tiếp được. Bấm Hủy là đăng xuất.</string>
+    <string name="mat_khau_hien_tai">Mật khẩu hiện tại</string>
+    <string name="mat_khau_moi">Mật khẩu mới</string>
+    <string name="nhap_lai_mat_khau_moi">Nhập lại mật khẩu mới</string>
+    <string name="doi_mat_khau_xong">Đã đổi mật khẩu.</string>
+
+    <!-- Trang chính của ba vai trò -->
+    <string name="trang_chinh">Trang chính</string>
+    <string name="vai_tro_cua_ban">Vai trò: %1$s</string>
+    <string name="dang_xuat">Đăng xuất</string>
+
+    <!-- MH15 Tài khoản -->
+    <string name="tai_khoan">Tài khoản</string>
+    <string name="tai_khoan_cua_ban">%1$s (bạn)</string>
+    <string name="vai_tro_va_trang_thai">%1$s, %2$s</string>
+    <string name="tao_tai_khoan">Tạo tài khoản</string>
+    <string name="sua_vai_tro">Sửa vai trò</string>
+    <string name="sua_vai_tro_cua">Sửa vai trò của %1$s</string>
+    <string name="sua_vai_tro_minh_luu_y">Đây là tài khoản của bạn. Đổi vai trò xong, bạn sẽ bị đăng xuất ngay.</string>
+    <string name="tao_tai_khoan_xong">Đã tạo tài khoản.</string>
+    <string name="sua_vai_tro_xong">Đã đổi vai trò.</string>
+</resources>

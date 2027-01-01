@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hộp thoại sửa hợp đồng. Mỗi lần mở chỉ hiện ô của việc đang sửa (xem HopDongDialog). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/cach_lon"
+        android:paddingBottom="@dimen/cach_vua">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNgayKetThuc"
+            style="@style/Widget.NhaTro.TextInputLayout.Ngay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/ngay_ket_thuc_moi"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtNgayKetThuc"
+                style="@style/Widget.NhaTro.EditText.Ngay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNguoiDaiDien"
+            style="@style/Widget.NhaTro.TextInputLayout.Chon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/nguoi_dai_dien"
+            android:visibility="gone"
+            app:helperText="@string/nguoi_dai_dien_goi_y">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actNguoiDaiDien"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="none"
+                android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilSoXe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/so_xe"
+            android:visibility="gone"
+            app:helperText="@string/so_xe_ap_dung">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtSoXe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="2"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGiaThue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/gia_thue"
+            android:visibility="gone"
+            app:helperText="@string/gia_niem_yet_goi_y">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtGiaThue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilThangApDung"
+            style="@style/Widget.NhaTro.TextInputLayout.Chon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:hint="@string/thang_ap_dung"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actThangApDung"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="none"
+                android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/tvLoi"
+            style="@style/Widget.NhaTro.Loi" />
+    </LinearLayout>
+</ScrollView>

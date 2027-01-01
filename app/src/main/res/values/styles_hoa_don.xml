@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiểu của thẻ hóa đơn và trạng thái thu tiền, dùng từ MD07. Để riêng cho dễ chép sang bản portion. -->
+<resources>
+    <style name="Widget.NhaTro.TrangThai.No">
+        <item name="backgroundTint">@color/no_nen</item>
+        <item name="android:textColor">@color/no_chu</item>
+        <item name="drawableStartCompat">@drawable/nhan_no</item>
+        <item name="drawableTint">@color/no_chu</item>
+    </style>
+
+    <style name="Widget.NhaTro.TrangThai.QuaHan">
+        <item name="backgroundTint">@color/qua_han_nen</item>
+        <item name="android:textColor">@color/qua_han_chu</item>
+        <item name="drawableStartCompat">@drawable/nhan_qua_han</item>
+        <item name="drawableTint">@color/qua_han_chu</item>
+    </style>
+
+    <style name="Widget.NhaTro.TrangThai.DaThu">
+        <item name="backgroundTint">@color/da_thu_nen</item>
+        <item name="android:textColor">@color/da_thu_chu</item>
+        <item name="drawableStartCompat">@drawable/nhan_da_thu</item>
+        <item name="drawableTint">@color/da_thu_chu</item>
+    </style>
+
+    <!-- Thẻ hóa đơn: cùng mái ngói và mảng tường với thẻ phòng, thân thẻ là các dòng tiền -->
+    <style name="Widget.NhaTro.Card.HoaDon" />
+
+    <!-- Tên khoản bên trái -->
+    <style name="Widget.NhaTro.HoaDon.Khoan" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+    </style>
+
+    <!-- Cách tính ở dưới tên khoản: chỉ số cũ, mới, đơn giá -->
+    <style name="Widget.NhaTro.HoaDon.CachTinh" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Số tiền canh phải -->
+    <style name="Widget.NhaTro.HoaDon.SoTien" parent="Widget.AppCompat.TextView">
+        <item name="android:gravity">end</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+    </style>
+
+    <!-- Tổng cộng: số lớn nhất trong thẻ -->
+    <style name="Widget.NhaTro.HoaDon.Tong" parent="Widget.NhaTro.HoaDon.SoTien">
+        <item name="android:textAppearance">?attr/textAppearanceHeadlineMedium</item>
+    </style>
+</resources>

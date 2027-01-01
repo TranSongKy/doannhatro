@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ô chọn từ danh sách thả xuống, chữ lỗi cùng cỡ với ô nhập thường -->
+    <style name="Widget.NhaTro.TextInputLayout.Chon" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="shapeAppearance">@style/ShapeAppearance.NhaTro.ONhap</item>
+        <item name="errorTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
+        <item name="helperTextTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
+    </style>
+
+    <!-- Thẻ phòng: dải mái ngói, mảng tường có mã phòng và cánh cửa, dưới là giá và trạng thái -->
+    <style name="Widget.NhaTro.Card.Phong" />
+</resources>

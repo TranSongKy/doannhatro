@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dãy trọ sáng đèn, dùng ở màn đăng nhập. Không có sân vì sân là dải riêng chạy hết bề ngang -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="74dp"
+    android:viewportWidth="160"
+    android:viewportHeight="74">
+    <path
+        android:fillColor="@color/canh_tuong"
+        android:pathData="M18,16h124v58h-124z" />
+    <path
+        android:fillColor="@color/canh_mai_ngoi"
+        android:pathData="M22,0h116l10,16h-136z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M28,34h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_dong"
+        android:pathData="M30,36h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_den"
+        android:pathData="M33,39h14v9h-14z" />
+    <path
+        android:fillColor="@color/cua_dong_o"
+        android:pathData="M33,52h14v17h-14z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M45.2,58a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M68,34h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_dong"
+        android:pathData="M70,36h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_den"
+        android:pathData="M73,39h14v9h-14z" />
+    <path
+        android:fillColor="@color/cua_dong_o"
+        android:pathData="M73,52h14v17h-14z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M85.2,58a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M108,34h24v40h-24z" />
+    <path
+        android:fillColor="@color/cua_dong"
+        android:pathData="M110,36h20v38h-20z" />
+    <path
+        android:fillColor="@color/cua_den"
+        android:pathData="M113,39h14v9h-14z" />
+    <path
+        android:fillColor="@color/cua_dong_o"
+        android:pathData="M113,52h14v17h-14z" />
+    <path
+        android:fillColor="@color/cua_khung"
+        android:pathData="M125.2,58a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0z" />
+</vector>

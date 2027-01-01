@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn mới hiện dần và nhích lên -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@integer/chuyen_man_ms"
+    android:interpolator="@android:interpolator/decelerate_cubic">
+    <alpha
+        android:fromAlpha="0"
+        android:toAlpha="1" />
+    <translate
+        android:fromYDelta="4%p"
+        android:toYDelta="0" />
+</set>

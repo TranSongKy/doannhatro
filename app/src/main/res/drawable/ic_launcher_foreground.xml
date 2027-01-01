@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Biểu tượng app: mái ngói, tường và cánh cửa sáng đèn. Nằm trọn trong vòng tròn 66dp ở giữa nên máy cắt kiểu nào cũng không mất -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#E6E7B8"
+        android:pathData="M32,40h44v38h-44z" />
+    <path
+        android:fillColor="#B4573A"
+        android:pathData="M34,29h40l8,13h-56z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43,46h22v32h-22z" />
+    <path
+        android:fillColor="#2B6638"
+        android:pathData="M45,48h18v30h-18z" />
+    <path
+        android:fillColor="#FFD77A"
+        android:pathData="M48,51h12v8h-12z" />
+    <path
+        android:fillColor="#3D7D4B"
+        android:pathData="M48,62h12v13h-12z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58.8,65.5a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z" />
+</vector>

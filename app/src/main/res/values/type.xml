@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Bộ cỡ chữ. Tên theo vai trò chữ của Material 3 để nút, ô nhập, lịch của thư viện cũng dùng theo.
+        Mỗi độ đậm trỏ thẳng một file font: Android 7 và 8 không có android:textFontWeight.
+    -->
+    <!-- Số tiền lớn nhất màn -->
+    <style name="TextAppearance.NhaTro.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_so_tien_lon</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_so_tien_lon</item>
+    </style>
+
+    <!-- Tiêu đề màn, mã phòng trên thẻ, tiêu đề hộp thoại -->
+    <style name="TextAppearance.NhaTro.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_tieu_de_man</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_tieu_de_man</item>
+    </style>
+
+    <!-- Tên dãy, tiêu đề khối -->
+    <style name="TextAppearance.NhaTro.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_tieu_de_khoi</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_tieu_de_khoi</item>
+    </style>
+
+    <!-- Giá, số tiền trong thẻ, tên người -->
+    <style name="TextAppearance.NhaTro.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_tieu_de_the</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_tieu_de_the</item>
+    </style>
+
+    <!-- Nhãn dòng cần nhấn -->
+    <style name="TextAppearance.NhaTro.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_thuong</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_thuong</item>
+    </style>
+
+    <!-- Chữ chính -->
+    <style name="TextAppearance.NhaTro.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_thuong</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_thuong</item>
+    </style>
+
+    <!-- Chữ phụ -->
+    <style name="TextAppearance.NhaTro.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_phu</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_phu</item>
+    </style>
+
+    <!-- Nhãn ô nhập -->
+    <style name="TextAppearance.NhaTro.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_phu</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_phu</item>
+    </style>
+
+    <!-- Nút -->
+    <style name="TextAppearance.NhaTro.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_nut</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_thuong</item>
+    </style>
+
+    <!-- Nhãn trạng thái, nút lọc -->
+    <style name="TextAppearance.NhaTro.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_phu</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_phu</item>
+    </style>
+
+    <style name="TextAppearance.NhaTro.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/chu_phu</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="lineHeight">@dimen/dong_phu</item>
+    </style>
+
+    <!-- Câu lỗi, câu gợi ý dưới ô nhập -->
+    <style name="TextAppearance.NhaTro.Loi" parent="TextAppearance.NhaTro.BodyMedium">
+        <item name="android:textSize">@dimen/chu_loi</item>
+    </style>
+</resources>

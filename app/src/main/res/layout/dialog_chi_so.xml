@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hộp thoại nhập hai chỉ số. Dùng cho cả chốt mới, sửa, và sửa số lúc nhận phòng (xem ChiSoDienNuocDialog). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/cach_lon"
+        android:paddingBottom="@dimen/cach_vua">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilChiSoDien"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtChiSoDien"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="8"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilChiSoNuoc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtChiSoNuoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="8"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Chỉ hiện ở kỳ đầu, khi số cũ chính là số lúc nhận phòng -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSuaBanDau"
+            style="@style/Widget.NhaTro.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_vua"
+            android:text="@string/sua_so_luc_nhan_phong"
+            android:visibility="gone"
+            app:icon="@drawable/ic_edit" />
+
+        <TextView
+            android:id="@+id/tvLoi"
+            style="@style/Widget.NhaTro.Loi" />
+    </LinearLayout>
+</ScrollView>

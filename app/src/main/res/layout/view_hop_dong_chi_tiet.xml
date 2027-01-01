@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phần xem hợp đồng ở MH08. Hợp đồng đã kết thúc thì ẩn mọi nút sửa. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Còn hạn thì khối nhãn ẩn đi, khoảng cách dưới nó cũng mất theo. -->
+    <include
+        layout="@layout/view_nhan_hop_dong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/cach_thuong" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/cach_thuong">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.NhaTro.ThongTin.Nhan"
+                        android:text="@string/gia_thue" />
+
+                    <!-- Giá đang áp dụng của tháng này, là số lớn duy nhất trên màn -->
+                    <TextView
+                        android:id="@+id/tvGiaThue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+                    <TextView
+                        android:id="@+id/tvDoiGia"
+                        style="@style/Widget.NhaTro.ThongTin"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDoiGia"
+                    style="@style/Widget.NhaTro.Button.Hinh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/doi_gia_thue"
+                    app:icon="@drawable/ic_edit" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_giua"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.NhaTro.ThongTin.Nhan"
+                    android:text="@string/thoi_han" />
+
+                <TextView
+                    android:id="@+id/tvThoiHan"
+                    style="@style/Widget.NhaTro.ThongTin" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_giua"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.NhaTro.ThongTin.Nhan"
+                        android:text="@string/nguoi_dai_dien" />
+
+                    <TextView
+                        android:id="@+id/tvNguoiDaiDien"
+                        style="@style/Widget.NhaTro.ThongTin" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDoiNguoi"
+                    style="@style/Widget.NhaTro.Button.Hinh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/doi_nguoi_dai_dien"
+                    app:icon="@drawable/ic_edit" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_giua"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.NhaTro.ThongTin.Nhan"
+                        android:text="@string/so_xe" />
+
+                    <TextView
+                        android:id="@+id/tvSoXe"
+                        style="@style/Widget.NhaTro.ThongTin" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDoiSoXe"
+                    style="@style/Widget.NhaTro.Button.Hinh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/doi_so_xe"
+                    app:icon="@drawable/ic_edit" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_giua"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.NhaTro.ThongTin.Nhan"
+                    android:text="@string/cach_thu" />
+
+                <TextView
+                    android:id="@+id/tvCachThu"
+                    style="@style/Widget.NhaTro.ThongTin" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_giua"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.NhaTro.ThongTin.Nhan"
+                    android:text="@string/tien_coc" />
+
+                <TextView
+                    android:id="@+id/tvTienCoc"
+                    style="@style/Widget.NhaTro.ThongTin" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_giua"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.NhaTro.ThongTin.Nhan"
+                    android:text="@string/chi_so_dien_ban_dau" />
+
+                <TextView
+                    android:id="@+id/tvChiSoDien"
+                    style="@style/Widget.NhaTro.ThongTin" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_giua"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.NhaTro.ThongTin.Nhan"
+                    android:text="@string/chi_so_nuoc_ban_dau" />
+
+                <TextView
+                    android:id="@+id/tvChiSoNuoc"
+                    style="@style/Widget.NhaTro.ThongTin" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Chỉ hiện khi hợp đồng còn hiệu lực. MD09 thêm nút kết thúc hợp đồng ở đây. -->
+    <LinearLayout
+        android:id="@+id/khoiViec"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGiaHan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_thuong"
+            android:text="@string/gia_han"
+            app:icon="@drawable/ic_calendar" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnXoa"
+            style="@style/Widget.NhaTro.Button.Text.Xoa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cach_lon"
+            android:text="@string/xoa_hop_dong" />
+    </LinearLayout>
+</LinearLayout>

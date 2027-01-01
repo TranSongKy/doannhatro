@@ -43,3 +43,6 @@ google-services.json
 # He dieu hanh
 .DS_Store
 Thumbs.db
+
+# Do thi truy vet sinh ra boi graphify
+graphify-out/

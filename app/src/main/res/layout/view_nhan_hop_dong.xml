@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Nhãn "Sắp hết hạn" hoặc "Hết hạn" và câu nói rõ còn mấy ngày. Dùng ở dòng danh sách và MH08.
+    HopDongAdapter.showTrangThai() đặt chữ, còn hạn thì ẩn cả khối.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/khoiNhan"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tvTrangThai"
+        style="@style/Widget.NhaTro.TrangThai"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/cach_vua" />
+
+    <TextView
+        android:id="@+id/tvConNgay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout>

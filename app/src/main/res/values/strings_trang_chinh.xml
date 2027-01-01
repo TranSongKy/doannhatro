@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của trang chính chủ trọ (MH02) và nhãn thu tiền. Nhãn thu tiền dùng từ MD07. -->
+<resources>
+    <!-- Khối dãy phòng -->
+    <string name="con_phong_trong">Còn %1$d phòng trống</string>
+    <string name="het_phong_trong">Không còn phòng trống</string>
+    <string name="dem_phong_dang_thue">%1$d phòng đang thuê</string>
+    <string name="chua_co_phong">Chưa có phòng nào</string>
+    <string name="chua_co_phong_goi_y">Chạm vào đây để thêm dãy và phòng.</string>
+    <string name="dem_phong">%1$d phòng đang thuê, %2$d phòng bảo trì</string>
+
+    <!-- Trạng thái thu tiền của hóa đơn -->
+    <string name="hoa_don_no">Nợ</string>
+    <string name="hoa_don_qua_han">Quá hạn</string>
+    <string name="hoa_don_da_thu">Đã thu</string>
+</resources>
