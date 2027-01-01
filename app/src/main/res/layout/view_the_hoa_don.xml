@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thẻ hóa đơn: mái ngói, tường có cửa và mã phòng, thân là các khoản tiền, cuối là tổng. Ảnh chia sẻ chụp đúng khối noiDungHoaDon. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.NhaTro.Card.HoaDon"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/noiDungHoaDon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/cao_mai_ngoi"
+            android:background="@drawable/bg_mai_ngoi" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/canh_tuong"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/cach_thuong">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginTop="@dimen/cach_vua"
+                android:importantForAccessibility="no"
+                android:src="@drawable/hinh_cua_dang_thue" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/cach_giua"
+                android:layout_marginVertical="@dimen/cach_vua"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvPhong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/canh_tuong_chu" />
+
+                <TextView
+                    android:id="@+id/tvKy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="@color/canh_tuong_chu" />
+            </LinearLayout>
+
+            <!-- Bản xem trước và ảnh chia sẻ không có nhãn này -->
+            <TextView
+                android:id="@+id/tvTrangThai"
+                style="@style/Widget.NhaTro.TrangThai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/cach_thuong">
+
+            <TextView
+                android:id="@+id/tvTenNhaTro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/cach_vua"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+            <TextView
+                style="@style/Widget.NhaTro.ThongTin.Nhan"
+                android:text="@string/nguoi_dai_dien" />
+
+            <TextView
+                android:id="@+id/tvNguoiDaiDien"
+                style="@style/Widget.NhaTro.ThongTin" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/cach_vua"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.NhaTro.ThongTin.Nhan"
+                        android:text="@string/ngay_lap" />
+
+                    <TextView
+                        android:id="@+id/tvNgayLap"
+                        style="@style/Widget.NhaTro.ThongTin" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.NhaTro.ThongTin.Nhan"
+                        android:text="@string/han_dong" />
+
+                    <TextView
+                        android:id="@+id/tvHanDong"
+                        style="@style/Widget.NhaTro.ThongTin" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- RelativeLayout để RecyclerView đo đủ mọi dòng khi nằm trong ScrollView trên Android 7 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvKhoan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            </RelativeLayout>
+
+            <!-- Máy hẹp đang phóng to chữ thì TheHoaDon xếp dọc khối này, để số tiền không bị ngắt đôi -->
+            <LinearLayout
+                android:id="@+id/khoiTong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_vua"
+                android:background="@drawable/bg_tong_hoa_don"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/cach_giua"
+                android:paddingVertical="@dimen/cach_vua">
+
+                <TextView
+                    style="@style/Widget.NhaTro.HoaDon.Khoan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/cach_vua"
+                    android:text="@string/tong_cong" />
+
+                <!-- Số lớn duy nhất trên màn -->
+                <TextView
+                    android:id="@+id/tvTongTien"
+                    style="@style/Widget.NhaTro.HoaDon.Tong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

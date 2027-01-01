@@ -73,6 +73,8 @@ public class ChuTroMainActivity extends BaseMainActivity {
         findViewById(R.id.btnHopDong).setOnClickListener(v -> openDanhSachHopDong());
 
         findViewById(R.id.btnChotDienNuoc).setOnClickListener(v -> openChotDienNuoc(null));
+        findViewById(R.id.btnHoaDon).setOnClickListener(
+                v -> startActivity(new Intent(this, HoaDonListActivity.class)));
 
         hopBangGia = new DichVuDialog(this, hoaDonManager,
                 () -> showSnackbar(findViewById(R.id.btnBangGia), getString(R.string.da_luu_bang_gia)),
@@ -97,7 +99,7 @@ public class ChuTroMainActivity extends BaseMainActivity {
     }
 
     private void onLoadError(RuntimeException e) {
-        showMessage(getString(UiText.getLoi(e)));
+        showMessage(UiText.getCauLoi(this, e));
     }
 
     private void openDanhSachPhong() {

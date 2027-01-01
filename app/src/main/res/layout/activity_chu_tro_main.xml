@@ -115,14 +115,32 @@
                         app:drawableTint="?attr/colorOnTertiaryContainer" />
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- MD07 thêm nút "Hóa đơn" bên cạnh nút này -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnChotDienNuoc"
+                <!-- Mỗi nút rộng theo chữ của nó rồi chia đều phần còn dư -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/cach_thuong"
-                    android:text="@string/chot_dien_nuoc"
-                    app:icon="@drawable/ic_bolt" />
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChotDienNuoc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="@dimen/cach_vua"
+                        android:layout_weight="1"
+                        android:text="@string/chot_dien_nuoc"
+                        app:icon="@drawable/ic_bolt" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnHoaDon"
+                        style="@style/Widget.NhaTro.Button.Phu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="@string/hoa_don"
+                        app:icon="@drawable/ic_receipt_long" />
+                </LinearLayout>
 
                 <!-- Nợ quá hạn, biểu đồ thu (MD08, MD10) và các mục sau thêm ở đây -->
                 <com.google.android.material.card.MaterialCardView

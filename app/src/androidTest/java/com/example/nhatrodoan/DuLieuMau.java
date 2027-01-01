@@ -15,7 +15,7 @@ import java.util.Calendar;
 
 /**
  * DỮ LIỆU MẪU chỉ dùng cho test trên máy ảo: 2 dãy, 20 phòng của case giả định Nhà trọ Minh Khang.
- * Chèn thẳng vào CSDL, không qua Manager, để dựng được cả tình huống của module chưa có (hóa đơn, sự cố).
+ * Chèn thẳng vào CSDL, không qua Manager, để dựng được cả tình huống của module chưa có (thanh toán, sự cố).
  * CẢNH BÁO: clearAll() xóa hết dữ liệu trong ứng dụng.
  */
 public class DuLieuMau {
@@ -46,6 +46,10 @@ public class DuLieuMau {
                 + "WHEN 'RAC' THEN 30000 ELSE 50000 END");
     }
 
+    public void updateGiaDien(long gia) {
+        db.execSQL("UPDATE DichVu SET donGia = ? WHERE loaiDichVu = 'DIEN'", new Object[]{gia});
+    }
+
     /** Cấu hình của case giả định, là DỮ LIỆU MẪU. */
     public void insertCauHinh(int ngayChot) {
         ContentValues v = new ContentValues();
@@ -63,6 +67,12 @@ public class DuLieuMau {
         db.execSQL("UPDATE HopDong SET ngayBatDau = ?, chiSoDienBanDau = 1250, chiSoNuocBanDau = 310 "
                 + "WHERE id = ?", new Object[]{thang + "-01", id});
         return id;
+    }
+
+    /** Sửa hợp đồng mẫu cho giống case: giá thuê, số xe, cách thu, ngày bắt đầu. */
+    public void updateHopDong(long id, long gia, int soXe, String cachThu, String ngayBatDau) {
+        db.execSQL("UPDATE HopDong SET giaMoi = ?, soXe = ?, cachThu = ?, ngayBatDau = ? WHERE id = ?",
+                new Object[]{gia, soXe, cachThu, ngayBatDau, id});
     }
 
     public void insertChiSo(long idHopDong, String ky, int dien, int nuoc) {
@@ -166,7 +176,7 @@ public class DuLieuMau {
         return db.insertOrThrow("HopDong", null, v);
     }
 
-    /** Hóa đơn là của MD07, ở đây chỉ cần một dòng để thử khóa ngoại. */
+    /** Hóa đơn không có khoản tiền nào, chỉ để thử khóa ngoại. Cần hóa đơn đủ khoản thì gọi HoaDonManager. */
     public void insertHoaDon(long idHopDong) {
         ContentValues v = new ContentValues();
         v.put("idHopDong", idHopDong);
@@ -174,6 +184,25 @@ public class DuLieuMau {
         v.put("ky", "2026-12");
         v.put("ngayLap", "2026-12-31");
         db.insertOrThrow("HoaDon", null, v);
+    }
+
+    /** Hóa đơn nhận phòng của hợp đồng trả trước, tiền phòng đủ tháng. */
+    public void insertHoaDonNhanPhong(long idHopDong, long gia) {
+        db.execSQL("INSERT INTO HoaDon (idHopDong, loaiHoaDon, ngayLap, giaThueDaDung) "
+                + "VALUES (?, 'NHAN_PHONG', ?, ?)", new Object[]{idHopDong, DateUtils.today(), gia});
+        db.execSQL("INSERT INTO ChiTietHoaDon (idHoaDon, loaiKhoan, thanhTien) VALUES (?, 'TIEN_PHONG', ?)",
+                new Object[]{getIdHoaDonNhanPhong(idHopDong), gia});
+    }
+
+    public long getIdHoaDonNhanPhong(long idHopDong) {
+        return DatabaseUtils.longForQuery(db,
+                "SELECT id FROM HoaDon WHERE loaiHoaDon = 'NHAN_PHONG' AND idHopDong = ?",
+                new String[]{String.valueOf(idHopDong)});
+    }
+
+    public void insertThanhToan(long idHoaDon, long soTien) {
+        db.execSQL("INSERT INTO ThanhToan (idHoaDon, soTien, ngayTra, hinhThuc) VALUES (?, ?, ?, 'TIEN_MAT')",
+                new Object[]{idHoaDon, soTien, DateUtils.today()});
     }
 
     /** Ngày cách hôm nay chừng này ngày, số âm là đã qua. Dùng cho phần sắp hết hạn. */

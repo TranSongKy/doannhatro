@@ -14,4 +14,13 @@ final class NgayMau {
         c.add(Calendar.DAY_OF_MONTH, soNgay);
         return FormatUtils.toNgay(c);
     }
+
+    /** Tháng dạng yyyy-MM: 0 là tháng này, 1 là tháng sau, -1 là tháng trước. */
+    static String thang(int cachThangNay) {
+        String t = DateUtils.getMonth(DateUtils.today());
+        for (int i = 0; i < Math.abs(cachThangNay); i++) {
+            t = cachThangNay > 0 ? DateUtils.getNextMonth(t) : DateUtils.getPreviousMonth(t);
+        }
+        return t;
+    }
 }

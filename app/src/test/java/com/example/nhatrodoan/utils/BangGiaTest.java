@@ -33,8 +33,8 @@ public class BangGiaTest {
         dichVuDao = new FakeDichVuDao(db);
         nhatKyDao = new FakeNhatKyHoatDongDao();
         session = new SessionManager();
-        // Bảng giá không đụng tới hợp đồng, chỉ số và cấu hình nên ba DAO đó để null.
-        manager = new HoaDonManager(db, dichVuDao, null, null, null,
+        // Bảng giá không đụng tới hợp đồng, chỉ số và cấu hình và hóa đơn nên các DAO đó để null.
+        manager = new HoaDonManager(db, dichVuDao, null, null, null, null,
                 new NhatKyLogger(nhatKyDao, session), session);
         loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
     }
@@ -56,7 +56,7 @@ public class BangGiaTest {
         assertThrows(SecurityException.class, () -> manager.saveBangGia(create(1L, 1L, 1L, 1L, 1L)));
     }
 
-    /** Manager không tự điền 2.091đ: MD07 cần biết giá nào chưa lưu (KT6). Việc điền sẵn là của hộp thoại. */
+    /** Manager không tự điền 2.091đ: lúc lập hóa đơn phải biết giá nào chưa lưu (KT6). Việc điền sẵn là của hộp thoại. */
     @Test
     public void chuaLuuLanNao_ca5GiaDeuTrong_giaGoiYLa2091() {
         List<DichVu> ds = manager.getBangGia();

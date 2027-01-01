@@ -33,11 +33,15 @@
     <string name="da_chot">Đã chốt phòng %1$s, tháng %2$s.</string>
     <string name="da_sua_chi_so">Đã sửa chỉ số phòng %1$s, tháng %2$s.</string>
     <string name="da_sua_so_luc_nhan_phong">Đã sửa chỉ số lúc nhận phòng của phòng %1$s.</string>
+    <!-- %1$s là một trong hai câu trên -->
+    <string name="kem_tinh_lai_hoa_don">%1$s Hóa đơn đã tính lại theo số mới.</string>
 
     <!-- Lỗi -->
     <string name="loi_chi_so_nho_hon">Số mới không được nhỏ hơn số cũ là %1$d.</string>
     <string name="loi_chi_so_vuot_ky_sau">Không được lớn hơn %1$d, là số đã chốt của tháng %2$s.</string>
     <string name="loi_chua_chot_ky_truoc">Hãy chốt tháng %1$s trước, vì số của tháng đó là số cũ của tháng này.</string>
+    <string name="loi_chi_so_da_thanh_so_cu">Hóa đơn tháng %1$s đã lấy số này làm số cũ nên không sửa được nữa.</string>
+    <string name="loi_so_nhan_phong_da_dung">Hợp đồng đã có từ hai hóa đơn điện nước nên không sửa số lúc nhận phòng được nữa.</string>
     <string name="loi_ky_da_chot">Phòng này đã chốt tháng %1$s rồi.</string>
     <string name="loi_ky_chua_chot">Phòng này chưa chốt tháng %1$s nên chưa sửa được.</string>
     <string name="loi_ky_ngoai_hop_dong">Hợp đồng của phòng này không có tháng %1$s, hoặc chưa tới ngày bắt đầu.</string>

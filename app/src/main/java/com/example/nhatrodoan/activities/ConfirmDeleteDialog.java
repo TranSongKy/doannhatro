@@ -12,7 +12,7 @@ import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/** Hộp hỏi trước khi xóa (NFR12), dùng cho cả dãy và phòng. Không xóa được thì hiện lý do ngay trong hộp. */
+/** Hộp hỏi trước khi xóa (NFR12), dùng chung cho mọi màn có nút xóa. Không xóa được thì hiện lý do ngay trong hộp. */
 public class ConfirmDeleteDialog {
 
     private final Activity activity;
@@ -58,7 +58,7 @@ public class ConfirmDeleteDialog {
 
     private void onError(RuntimeException e) {
         setLoading(false);
-        dialog.setMessage(activity.getString(UiText.getLoi(e)));
+        dialog.setMessage(UiText.getCauLoi(activity, e));
         dialog.getButton(DialogInterface.BUTTON_POSITIVE).setVisibility(View.GONE);
         dialog.<TextView>findViewById(android.R.id.button2).setText(R.string.dong);
     }

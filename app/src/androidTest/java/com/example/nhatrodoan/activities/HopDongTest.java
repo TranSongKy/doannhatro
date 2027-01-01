@@ -144,7 +144,9 @@ public class HopDongTest {
         onView(withText("2.100.000đ")).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
         saveAndWaitError(R.string.loi_thieu_cach_thu);
         chooseItem(onView(withId(R.id.actCachThu)), context.getString(R.string.tra_truoc));
-        saveAndWaitError(R.string.loi_tien_coc);
+        // Vào ở 27 trên 31 ngày, khách trả trước: app lập luôn hóa đơn nhận phòng, tiền phòng sửa được (FR47.1).
+        waitText(context.getString(R.string.tien_phong_goi_y, 27, 31, "1.829.000đ"));
+        type(R.id.edtTienPhongDau, "100000001");
         type(R.id.edtTienCoc, "0");
         saveAndWaitError(R.string.loi_so_xe);
         type(R.id.edtSoXe, "1");
@@ -152,7 +154,9 @@ public class HopDongTest {
         type(R.id.edtChiSoDien, "1250");
         saveAndWaitError(R.string.loi_chi_so_nuoc);
         type(R.id.edtChiSoNuoc, "310");
-        assertEquals("Chưa đủ thì chưa lưu gì", 0, mau.count("HopDong", null));
+        saveAndWaitError(R.string.loi_tien_phong_qua_lon);
+        assertEquals("Chưa đủ thì chưa lưu gì", 0, mau.count("HopDong", null) + mau.count("HoaDon", null));
+        type(R.id.edtTienPhongDau, "1800000");
         scrollClick(R.id.btnLuu);
 
         waitActivity(HopDongListActivity.class);
@@ -163,6 +167,9 @@ public class HopDongTest {
                 + "AND soXe = 1 AND chiSoDienBanDau = 1250 AND chiSoNuocBanDau = 310 "
                 + "AND ngayBatDau = '2026-12-05' AND ngayKetThuc = '2099-12-05' AND lyDoKetThuc IS NULL "
                 + "AND giaTruoc IS NULL AND idPhong = ?", String.valueOf(idB01)));
+        assertEquals(1, mau.count("HoaDon", "loaiHoaDon = 'NHAN_PHONG' AND ky IS NULL AND giaThueDaDung = 2100000"));
+        assertEquals("Chỉ có tiền phòng", 1, mau.count("ChiTietHoaDon", null));
+        assertEquals(1, mau.count("ChiTietHoaDon", "loaiKhoan = 'TIEN_PHONG' AND thanhTien = 1800000"));
         pressBackUnconditionally();
         waitActivity(ChuTroMainActivity.class);
         waitText(context.getString(R.string.con_phong_trong, 1));
@@ -310,8 +317,10 @@ public class HopDongTest {
         inDialog(R.id.edtGiaThue).perform(replaceText("2200000"), closeSoftKeyboard());
         chooseItem(inDialog(R.id.actThangApDung), tenThang(DateUtils.getNextMonth(thangNay)));
         luuHop();
-        waitInDialog(R.string.loi_gia_chua_len_hoa_don);
-        onView(withText(R.string.loi_gia_chua_len_hoa_don)).inRoot(isDialog())
+        String lyDo = context.getString(R.string.loi_gia_chua_len_hoa_don,
+                FormatUtils.formatMonth(thangNay), "1.700.000đ");
+        waitInDialogText(lyDo);
+        onView(withText(lyDo)).inRoot(isDialog())
                 .perform(scrollTo()).check(matches(isCompletelyDisplayed()));
         assertEquals(1, mau.count("HopDong", "giaTruoc = 1700000 AND giaMoi = 2000000 AND thangApDung = ?",
                 thangNay));

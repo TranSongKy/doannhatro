@@ -115,6 +115,18 @@ public class CauBaoTest {
     }
 
     @Test
+    public void luuHoaDon_khongCheNutChiaSe() {
+        mau.insertBangGiaCase();
+        mau.loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
+        String ky = DuLieuMau.thangTruoc(1);
+        long id = mau.insertHopDongTuThang(mau.insertPhong(mau.insertDay("Dãy B"), "B01", 2_200_000), ky);
+        mau.insertChiSo(id, ky, 1342, 318);
+        scenario = ActivityScenario.launch(HoaDonDetailActivity.newIntentLap(context, id, ky));
+        scrollClick(R.id.btnLuu);
+        checkKhongChe(R.id.btnChiaSeAnh, R.id.btnChiaSeChu);
+    }
+
+    @Test
     public void taoAdmin_khongCheOVaNutDangNhap() {
         scenario = ActivityScenario.launch(new Intent(context, LoginActivity.class));
         waitVisible(R.string.tao_admin_tieu_de);

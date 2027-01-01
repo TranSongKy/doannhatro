@@ -110,6 +110,26 @@
             android:saveEnabled="false" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- Chỉ hiện khi trả trước và vào ở giữa tháng: tiền phòng của hóa đơn nhận phòng (FR47.1, FR49) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilTienPhongDau"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/cach_thuong"
+        android:hint="@string/tien_phong_thang_dau"
+        android:visibility="gone">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtTienPhongDau"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionNext|flagNoExtractUi"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="10"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilTienCoc"
         android:layout_width="match_parent"

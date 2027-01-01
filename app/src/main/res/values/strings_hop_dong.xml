@@ -38,6 +38,7 @@
     <string name="cach_thu_goi_y">Lưu rồi thì không đổi được</string>
     <string name="tra_truoc">Trả trước</string>
     <string name="tra_sau">Trả sau</string>
+    <string name="tien_phong_thang_dau">Tiền phòng tháng đầu</string>
     <string name="tien_coc">Tiền cọc</string>
     <string name="tien_coc_goi_y">Không thu cọc thì nhập 0</string>
     <string name="so_xe">Số xe gửi</string>
@@ -63,10 +64,11 @@
     <string name="so_xe_ap_dung">Chỉ tính cho hóa đơn lập từ bây giờ</string>
     <string name="xoa_hop_dong">Xóa hợp đồng nhập sai</string>
     <string name="xoa_hop_dong_hoi">Xóa hợp đồng phòng %1$s?</string>
-    <string name="xoa_hop_dong_giai_thich">Chỉ xóa khi nhập sai. Hợp đồng đã xóa không lấy lại được, các chỉ số điện nước đã chốt cũng mất. Phòng sẽ về trạng thái trống.</string>
+    <string name="xoa_hop_dong_giai_thich">Chỉ xóa khi nhập sai. Hợp đồng đã xóa không lấy lại được, chỉ số điện nước đã chốt và hóa đơn nhận phòng cũng mất. Phòng sẽ về trạng thái trống.</string>
 
     <!-- Xong việc -->
     <string name="da_lap_hop_dong">Đã lập hợp đồng phòng %1$s.</string>
+    <string name="da_lap_hop_dong_va_hoa_don">Đã lập hợp đồng và hóa đơn nhận phòng cho phòng %1$s.</string>
     <string name="da_doi_ngay_ket_thuc">Ngày kết thúc mới: %1$s.</string>
     <string name="da_doi_nguoi_dai_dien">Đã đổi người đại diện sang %1$s.</string>
     <string name="da_doi_so_xe">Đã đổi số xe thành %1$d.</string>
@@ -84,7 +86,10 @@
     <string name="loi_gia_thue">Hãy nhập giá thuê lớn hơn 0.</string>
     <string name="loi_gia_thue_qua_lon">Giá thuê không được quá 100 triệu đồng một tháng.</string>
     <string name="loi_thang_ap_dung">Hãy chọn tháng bắt đầu tính giá mới.</string>
-    <string name="loi_gia_chua_len_hoa_don">Giá đang áp dụng chưa lên hóa đơn nên chưa đổi tiếp được. Lập hóa đơn theo giá này trước, hoặc giữ nguyên tháng để sửa số tiền.</string>
+    <string name="loi_gia_chua_len_hoa_don">Giá từ tháng %1$s chưa lên hóa đơn nên chưa chuyển sang tháng khác được. Hãy lập hóa đơn tháng đó trước. Nếu lần trước chọn nhầm tháng, giữ nguyên tháng, đưa giá về %2$s và lưu, rồi đổi lại.</string>
+    <string name="loi_thang_da_co_hoa_don">Tháng %1$s đã có hóa đơn tiền phòng. Hãy chọn tháng sau đó.</string>
+    <string name="loi_xoa_hop_dong_co_hoa_don">Hợp đồng đã có hóa đơn theo tháng nên không xóa được.</string>
+    <string name="loi_xoa_hop_dong_da_thu">Hóa đơn nhận phòng đã có tiền thanh toán nên không xóa hợp đồng được.</string>
     <string name="loi_thieu_cach_thu">Hãy chọn cách thu.</string>
     <string name="loi_tien_coc">Hãy nhập tiền cọc, không thu thì nhập 0.</string>
     <string name="loi_so_xe">Hãy nhập số xe, không gửi thì nhập 0.</string>

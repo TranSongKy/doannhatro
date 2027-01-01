@@ -64,7 +64,7 @@ public class HopDongDaoTest {
     @Test
     public void insert_docLaiDuMoiCot_cotChuaCoLaNull() {
         long idNguoi = mau.insertNguoiThue(idA01, "Mẫu An", "1", null);
-        manager.insert(create(idA01, idNguoi));
+        manager.insert(create(idA01, idNguoi), null);
         HopDong h = dao.getByPhong(idA01).get(0);
         assertEquals("A01", h.getMaPhong());
         assertEquals("Mẫu An", h.getTenNguoiDaiDien());
@@ -135,7 +135,7 @@ public class HopDongDaoTest {
     @Test
     public void coHopDongDoAppLap_moiLuatChanCuaMd02Md03DeuChay() {
         long idNguoi = mau.insertNguoiThue(idA01, "Mẫu An", "1", null);
-        manager.insert(create(idA01, idNguoi));
+        manager.insert(create(idA01, idNguoi), null);
         assertEquals(Phong.TRANG_THAI_DANG_THUE, nhaTroManager.getPhong(idA01).getTrangThai());
 
         assertBiChan(R.string.loi_xoa_phong_co_hop_dong, () -> nhaTroManager.deletePhong(idA01));
@@ -157,12 +157,13 @@ public class HopDongDaoTest {
         assertEquals(0, mau.count("Phong", "maPhong = 'A01'"));
     }
 
-    /** Chưa có MD07, nhưng CSDL đã tự chặn: xóa không được thì cũng không có dòng nhật ký nào. */
+    /** FR30.1: đã có hóa đơn theo tháng thì không xóa, cũng không có dòng nhật ký nào. */
     @Test
-    public void xoaHopDongDaCoHoaDon_csdlChan_khongGhiNhatKy() {
+    public void xoaHopDongDaCoHoaDon_biChan_khongGhiNhatKy() {
         long id = mau.insertHopDong(idA01, "2099-12-31", null);
         mau.insertHoaDon(id);
-        assertThrows(SQLiteConstraintException.class, () -> manager.delete(id));
+        assertBiChan(R.string.loi_xoa_hop_dong_co_hoa_don, () -> manager.delete(id));
+        assertThrows("Khóa ngoại cũng chặn", SQLiteConstraintException.class, () -> dao.delete(id));
         assertEquals(1, mau.count("HopDong", null));
         assertEquals(0, mau.count("NhatKyHoatDong", null));
     }

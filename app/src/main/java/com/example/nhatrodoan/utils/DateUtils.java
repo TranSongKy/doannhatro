@@ -30,6 +30,11 @@ public final class DateUtils {
         return ngay.substring(0, 7);
     }
 
+    /** Tháng 2/2027 có 28 ngày, tháng 2/2028 có 29 ngày. */
+    public static int getSoNgayTrongThang(String thang) {
+        return countDays(thang + "-01", getNextMonth(thang) + "-01");
+    }
+
     /** 2026-12 thành 2027-01. */
     public static String getNextMonth(String thang) {
         int nam = Integer.parseInt(thang.substring(0, 4));

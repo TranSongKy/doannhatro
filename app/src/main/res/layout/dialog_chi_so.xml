@@ -12,6 +12,13 @@
         android:paddingHorizontal="@dimen/cach_lon"
         android:paddingBottom="@dimen/cach_vua">
 
+        <!-- Chỉ hiện khi vừa sửa xong số lúc nhận phòng. Trình đọc màn hình đọc câu này ngay khi hiện -->
+        <TextView
+            android:id="@+id/tvCauBao"
+            style="@style/Widget.NhaTro.LoiNhac"
+            android:accessibilityLiveRegion="polite"
+            android:visibility="gone" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilChiSoDien"
             android:layout_width="match_parent"

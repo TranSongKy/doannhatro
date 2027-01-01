@@ -21,6 +21,7 @@ public class CauHinhDao {
                 return null;
             }
             CauHinh ch = new CauHinh();
+            ch.setTenNhaTro(c.getString(c.getColumnIndexOrThrow("tenNhaTro")));
             ch.setNgayChotMacDinh(c.getInt(c.getColumnIndexOrThrow("ngayChotMacDinh")));
             return ch;
         }
