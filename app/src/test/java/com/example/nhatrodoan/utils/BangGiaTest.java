@@ -33,7 +33,9 @@ public class BangGiaTest {
         dichVuDao = new FakeDichVuDao(db);
         nhatKyDao = new FakeNhatKyHoatDongDao();
         session = new SessionManager();
-        manager = new HoaDonManager(db, dichVuDao, new NhatKyLogger(nhatKyDao, session), session);
+        // Bảng giá không đụng tới hợp đồng, chỉ số và cấu hình nên ba DAO đó để null.
+        manager = new HoaDonManager(db, dichVuDao, null, null, null,
+                new NhatKyLogger(nhatKyDao, session), session);
         loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
     }
 

@@ -32,6 +32,10 @@ public class FakeHopDongDao extends HopDongDao {
         return row.getId();
     }
 
+    public void clear() {
+        rows.clear();
+    }
+
     @Override
     public List<HopDong> getAll() {
         List<HopDong> ds = new ArrayList<>();
@@ -75,6 +79,17 @@ public class FakeHopDongDao extends HopDongDao {
                 row.setGiaTruoc(h.getGiaTruoc());
                 row.setGiaMoi(h.getGiaMoi());
                 row.setThangApDung(h.getThangApDung());
+            }
+        }
+    }
+
+    @Override
+    public void updateChiSoBanDau(long id, int chiSoDien, int chiSoNuoc) {
+        db.requireTransaction();
+        for (HopDong row : rows) {
+            if (row.getId() == id) {
+                row.setChiSoDienBanDau(chiSoDien);
+                row.setChiSoNuocBanDau(chiSoNuoc);
             }
         }
     }

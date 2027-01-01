@@ -49,6 +49,13 @@ public class DateUtilsTest {
     }
 
     @Test
+    public void getPreviousMonth_quaDauNam() {
+        assertEquals("2026-12", DateUtils.getPreviousMonth("2027-01"));
+        assertEquals("2027-01", DateUtils.getPreviousMonth("2027-02"));
+        assertEquals("2027-09", DateUtils.getPreviousMonth("2027-10"));
+    }
+
+    @Test
     public void today_dungDangLuuTrongCsdl() {
         assertEquals("yyyy-MM-dd", 10, DateUtils.today().length());
         assertEquals(0, DateUtils.countDays(DateUtils.today(), NgayMau.cachHomNay(0)));

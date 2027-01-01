@@ -10,10 +10,12 @@ import androidx.annotation.Nullable;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.DayTro;
+import com.example.nhatrodoan.models.NhacChot;
 import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.DayPhongView;
+import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.HoaDonManager;
 import com.example.nhatrodoan.utils.HopDongManager;
 import com.example.nhatrodoan.utils.NhaTroManager;
@@ -22,7 +24,8 @@ import com.example.nhatrodoan.utils.UiText;
 import java.util.List;
 
 /**
- * MH02 Trang chính chủ trọ: các dãy phòng hôm nay ra sao, hợp đồng nào sắp hết hạn, bảng giá dịch vụ.
+ * MH02 Trang chính chủ trọ: các dãy phòng hôm nay ra sao, hợp đồng nào sắp hết hạn,
+ * tháng nào còn phòng chưa chốt điện nước, bảng giá dịch vụ.
  * Tiền nợ, biểu đồ thêm ở MD08, MD10.
  */
 public class ChuTroMainActivity extends BaseMainActivity {
@@ -31,6 +34,7 @@ public class ChuTroMainActivity extends BaseMainActivity {
 
     private NhaTroManager manager;
     private HopDongManager hopDongManager;
+    private HoaDonManager hoaDonManager;
     private View theDayPhong;
     private TextView tvPhongTrong;
     private TextView tvDemPhong;
@@ -38,6 +42,8 @@ public class ChuTroMainActivity extends BaseMainActivity {
     private View imgChuaCoPhong;
     private View theNhacHopDong;
     private TextView tvNhacHopDong;
+    private View theNhacChot;
+    private TextView tvNhacChot;
     private DichVuDialog hopBangGia;
 
     @Override
@@ -48,6 +54,7 @@ public class ChuTroMainActivity extends BaseMainActivity {
         }
         manager = new NhaTroManager(this);
         hopDongManager = new HopDongManager(this);
+        hoaDonManager = new HoaDonManager(this);
         theDayPhong = findViewById(R.id.theDayPhong);
         tvPhongTrong = findViewById(R.id.tvPhongTrong);
         tvDemPhong = findViewById(R.id.tvDemPhong);
@@ -55,6 +62,8 @@ public class ChuTroMainActivity extends BaseMainActivity {
         imgChuaCoPhong = findViewById(R.id.imgChuaCoPhong);
         theNhacHopDong = findViewById(R.id.theNhacHopDong);
         tvNhacHopDong = findViewById(R.id.tvNhacHopDong);
+        theNhacChot = findViewById(R.id.theNhacChot);
+        tvNhacChot = findViewById(R.id.tvNhacChot);
 
         theDayPhong.setOnClickListener(v -> openDanhSachPhong());
         findViewById(R.id.btnDayPhong).setOnClickListener(v -> openDanhSachPhong());
@@ -63,7 +72,9 @@ public class ChuTroMainActivity extends BaseMainActivity {
         theNhacHopDong.setOnClickListener(v -> openDanhSachHopDong());
         findViewById(R.id.btnHopDong).setOnClickListener(v -> openDanhSachHopDong());
 
-        hopBangGia = new DichVuDialog(this, new HoaDonManager(this),
+        findViewById(R.id.btnChotDienNuoc).setOnClickListener(v -> openChotDienNuoc(null));
+
+        hopBangGia = new DichVuDialog(this, hoaDonManager,
                 () -> showSnackbar(findViewById(R.id.btnBangGia), getString(R.string.da_luu_bang_gia)),
                 this::onLoadError);
         findViewById(R.id.btnBangGia).setOnClickListener(v -> hopBangGia.open(null));
@@ -81,6 +92,7 @@ public class ChuTroMainActivity extends BaseMainActivity {
             BackgroundTask.load(this, () -> manager.searchDayTro("", null), this::showDayPhong, this::onLoadError);
             BackgroundTask.load(this, () -> hopDongManager.getSapHetHan().size(),
                     this::showNhacHopDong, this::onLoadError);
+            BackgroundTask.load(this, hoaDonManager::getNhacChot, this::showNhacChot, this::onLoadError);
         }
     }
 
@@ -94,6 +106,21 @@ public class ChuTroMainActivity extends BaseMainActivity {
 
     private void openDanhSachHopDong() {
         startActivity(new Intent(this, HopDongListActivity.class));
+    }
+
+    /** @param ky tháng cần mở, null thì màn kia tự chọn */
+    private void openChotDienNuoc(@Nullable String ky) {
+        startActivity(ChiSoDienNuocActivity.newIntent(this, ky));
+    }
+
+    /** nhac là null khi Admin chưa đặt ngày chốt, hoặc mọi phòng đã chốt (FR105.1). */
+    private void showNhacChot(@Nullable NhacChot nhac) {
+        theNhacChot.setVisibility(nhac == null ? View.GONE : View.VISIBLE);
+        if (nhac != null) {
+            tvNhacChot.setText(getString(R.string.nhac_chot, FormatUtils.formatMonth(nhac.getKy()),
+                    nhac.getSoPhongChuaChot(), nhac.getNgayChot()));
+            theNhacChot.setOnClickListener(v -> openChotDienNuoc(nhac.getKy()));
+        }
     }
 
     /** Không có hợp đồng nào sắp hết hạn thì ẩn cả thẻ (FR68.3). */

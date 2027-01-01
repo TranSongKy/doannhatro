@@ -39,6 +39,15 @@ public final class DateUtils {
                 : getMonth(FormatUtils.toNgay(nam, so + 1, 1));
     }
 
+    /** 2027-01 thành 2026-12. */
+    public static String getPreviousMonth(String thang) {
+        int nam = Integer.parseInt(thang.substring(0, 4));
+        int so = Integer.parseInt(thang.substring(5));
+        return so == 1
+                ? getMonth(FormatUtils.toNgay(nam - 1, 12, 1))
+                : getMonth(FormatUtils.toNgay(nam, so - 1, 1));
+    }
+
     /** Tính theo giờ UTC vì UTC không đổi giờ mùa hè, ngày nào cũng đủ 24 tiếng nên chia hết. */
     private static long toMillis(String ngay) {
         Calendar c = new GregorianCalendar(TimeZone.getTimeZone("UTC"));

@@ -59,6 +59,14 @@ public class HopDongDao {
         dbHelper.getWritableDatabase().update(TABLE, toValuesSuaDuoc(h), WHERE_ID, toArgs(h.getId()));
     }
 
+    /** Chỉ số lúc nhận phòng có đường sửa riêng (FR38.2), để sửa hợp đồng bình thường không đụng tới nó. */
+    public void updateChiSoBanDau(long id, int chiSoDien, int chiSoNuoc) {
+        ContentValues values = new ContentValues();
+        values.put("chiSoDienBanDau", chiSoDien);
+        values.put("chiSoNuocBanDau", chiSoNuoc);
+        dbHelper.getWritableDatabase().update(TABLE, values, WHERE_ID, toArgs(id));
+    }
+
     public void delete(long id) {
         dbHelper.getWritableDatabase().delete(TABLE, WHERE_ID, toArgs(id));
     }

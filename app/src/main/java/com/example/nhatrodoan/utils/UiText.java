@@ -1,5 +1,7 @@
 package com.example.nhatrodoan.utils;
 
+import android.content.Context;
+
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.HopDong;
 import com.example.nhatrodoan.models.TaiKhoan;
@@ -28,6 +30,17 @@ public final class UiText {
 
     public static int getCachThu(String cachThu) {
         return HopDong.CACH_THU_TRA_TRUOC.equals(cachThu) ? R.string.tra_truoc : R.string.tra_sau;
+    }
+
+    /** Câu lỗi hoàn chỉnh, đã điền số và tháng vào chỗ trống nếu câu có. */
+    public static String getCauLoi(Context context, RuntimeException e) {
+        if (e instanceof InputException) {
+            return context.getString(getLoi(e), ((InputException) e).getThamSo());
+        }
+        if (e instanceof StateException) {
+            return context.getString(getLoi(e), ((StateException) e).getThamSo());
+        }
+        return context.getString(getLoi(e));
     }
 
     public static int getLoi(RuntimeException e) {

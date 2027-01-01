@@ -148,11 +148,17 @@ final class ManHinhHelper {
      * trợ năng. Lúc đó máy ảo chậm thì danh sách của Material mở rồi tự đóng, nên chỉ khi ấy mới mở hộ.
      */
     static void chooseItem(ViewInteraction o, String chu) {
+        o.perform(scrollTo());
+        chooseVisibleItem(o, chu);
+    }
+
+    /** Như chooseItem() nhưng cho ô không nằm trong ScrollView, scrollTo() của Espresso không dùng được. */
+    static void chooseVisibleItem(ViewInteraction o, String chu) {
         boolean[] daMo = new boolean[1];
         // onClick chạy sau khi danh sách mở và trước khi trợ năng kịp đóng, nên ghi được là đã mở thật chưa.
         o.check((v, loi) -> v.setOnClickListener(
                 oDuocCham -> daMo[0] = ((AutoCompleteTextView) oDuocCham).isPopupShowing()));
-        o.perform(scrollTo(), click());
+        o.perform(click());
         assertTrue("Chạm một lần mà danh sách không mở", daMo[0]);
         o.check((v, loi) -> {
             AutoCompleteTextView oChon = (AutoCompleteTextView) v;

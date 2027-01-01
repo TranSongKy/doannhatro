@@ -95,6 +95,35 @@
                         app:drawableTint="?attr/colorOnTertiaryContainer" />
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Nhắc việc: chỉ hiện khi đã tới ngày chốt mà còn phòng chưa chốt (FR105.1) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/theNhacChot"
+                    style="@style/Widget.NhaTro.Card.Nhac"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/cach_thuong"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvNhacChot"
+                        style="@style/Widget.NhaTro.MucMenu"
+                        android:background="@null"
+                        android:paddingVertical="@dimen/cach_giua"
+                        android:textColor="?attr/colorOnTertiaryContainer"
+                        app:drawableEndCompat="@drawable/ic_chevron_right"
+                        app:drawableStartCompat="@drawable/ic_bolt"
+                        app:drawableTint="?attr/colorOnTertiaryContainer" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- MD07 thêm nút "Hóa đơn" bên cạnh nút này -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnChotDienNuoc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/cach_thuong"
+                    android:text="@string/chot_dien_nuoc"
+                    app:icon="@drawable/ic_bolt" />
+
                 <!-- Nợ quá hạn, biểu đồ thu (MD08, MD10) và các mục sau thêm ở đây -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"

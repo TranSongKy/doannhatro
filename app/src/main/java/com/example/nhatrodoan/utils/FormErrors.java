@@ -25,7 +25,7 @@ public class FormErrors {
     }
 
     public void show(RuntimeException e) {
-        String thongBao = tvLoi.getContext().getString(UiText.getLoi(e));
+        String thongBao = UiText.getCauLoi(tvLoi.getContext(), e);
         String truong = e instanceof InputException ? ((InputException) e).getTruong() : null;
         TextInputLayout o = cacO.get(truong);
         if (o == null) {

@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 
 import com.example.nhatrodoan.database.DatabaseHelper;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.utils.DateUtils;
 import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.SessionManager;
 
@@ -32,7 +33,7 @@ public class DuLieuMau {
 
     public void clearAll() {
         for (String bang : new String[]{"SuCo", "ThanhToan", "HoaDon", "HopDong", "TaiKhoan",
-                "NguoiThue", "Phong", "DayTro", "NhatKyHoatDong"}) {
+                "NguoiThue", "Phong", "DayTro", "NhatKyHoatDong", "CauHinh"}) {
             db.delete(bang, null, null);
         }
         // Bảng DichVu luôn giữ 5 dòng, chỉ xóa giá để về như lúc mới cài.
@@ -43,6 +44,39 @@ public class DuLieuMau {
     public void insertBangGiaCase() {
         db.execSQL("UPDATE DichVu SET donGia = CASE loaiDichVu WHEN 'DIEN' THEN 2091 WHEN 'NUOC' THEN 15000 "
                 + "WHEN 'RAC' THEN 30000 ELSE 50000 END");
+    }
+
+    /** Cấu hình của case giả định, là DỮ LIỆU MẪU. */
+    public void insertCauHinh(int ngayChot) {
+        ContentValues v = new ContentValues();
+        v.put("id", 1);
+        v.put("tenNhaTro", "Nhà trọ Minh Khang (mẫu)");
+        v.put("diaChi", "Địa chỉ mẫu");
+        v.put("soDienThoai", "0000000000");
+        v.put("ngayChotMacDinh", ngayChot);
+        db.insertOrThrow("CauHinh", null, v);
+    }
+
+    /** Hợp đồng còn hiệu lực bắt đầu từ ngày 1 của một tháng, chỉ số lúc nhận phòng là 1250 và 310. */
+    public long insertHopDongTuThang(long idPhong, String thang) {
+        long id = insertHopDong(idPhong, CON_HAN, null);
+        db.execSQL("UPDATE HopDong SET ngayBatDau = ?, chiSoDienBanDau = 1250, chiSoNuocBanDau = 310 "
+                + "WHERE id = ?", new Object[]{thang + "-01", id});
+        return id;
+    }
+
+    public void insertChiSo(long idHopDong, String ky, int dien, int nuoc) {
+        db.execSQL("INSERT INTO ChiSoDienNuoc (idHopDong, ky, chiSoDienMoi, chiSoNuocMoi) VALUES (?, ?, ?, ?)",
+                new Object[]{idHopDong, ky, dien, nuoc});
+    }
+
+    /** Tháng dạng yyyy-MM cách đây chừng này tháng, 0 là tháng này. */
+    public static String thangTruoc(int soThang) {
+        String thang = DateUtils.getMonth(DateUtils.today());
+        for (int i = 0; i < soThang; i++) {
+            thang = DateUtils.getPreviousMonth(thang);
+        }
+        return thang;
     }
 
     public void loginAs(String vaiTro) {
