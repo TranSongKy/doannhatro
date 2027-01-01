@@ -14,6 +14,7 @@ import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
+import com.example.nhatrodoan.utils.ScreenRotation;
 import com.example.nhatrodoan.utils.StateException;
 import com.example.nhatrodoan.utils.TaiKhoanManager;
 import com.google.android.material.snackbar.Snackbar;
@@ -200,6 +201,11 @@ public class LoginActivity extends BaseActivity {
         noiDung.setVisibility(View.VISIBLE);
         vongCho.setVisibility(dangCho ? View.VISIBLE : View.GONE);
         btnDangNhap.setEnabled(!dangCho);
+        if (dangCho) {
+            ScreenRotation.lock(this);
+        } else {
+            ScreenRotation.unlock(this);
+        }
     }
 
     private void clearPasswords() {

@@ -54,9 +54,8 @@ public class ConfirmDeleteDialog {
 
     private void onDeleted() {
         dialog.dismiss();
-        khiXong.run();
-        // Mở khóa xoay sau cùng: khiXong có thể đóng màn hình, lúc đó không cần dựng lại nữa.
         ScreenRotation.unlock(activity);
+        khiXong.run();
     }
 
     private void onError(RuntimeException e) {
