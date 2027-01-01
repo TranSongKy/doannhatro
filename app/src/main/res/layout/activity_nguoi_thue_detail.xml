@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -153,7 +154,7 @@
                 <!-- Chỉ hiện khi xem người đã có. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnXoa"
-                    style="?attr/borderlessButtonStyle"
+                    style="@style/Widget.NhaTro.Button.Text.Xoa"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/cach_lon"

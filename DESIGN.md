@@ -38,7 +38,7 @@ App trông như chính dãy trọ: mái ngói, tường vàng nhạt, mỗi phò
 | Mở, màu xanh dương | Trống | `hinh_cua_trong` |
 | Dán băng chéo | Bảo trì | `hinh_cua_bao_tri` |
 
-Người dùng chính là chủ trọ 52 tuổi, xem nhanh ngoài hành lang: chữ to, ít thứ trên một màn, số tiền đọc được ngay. Mái, tường và cửa chỉ có ở trang chính chủ trọ, thẻ phòng, thẻ hóa đơn và màn trống. Form và danh sách khác để trơn.
+Người dùng chính là chủ trọ 52 tuổi, xem nhanh ngoài hành lang: chữ to, ít thứ trên một màn, số tiền đọc được ngay. Mái, tường và cửa chỉ có ở màn đăng nhập, trang chính chủ trọ, thẻ phòng, thẻ hóa đơn và màn trống. Form và danh sách khác để trơn.
 
 ## 2. Màu
 
@@ -68,6 +68,10 @@ Luôn đủ ba thứ: hình, chữ, màu. Người mù màu vẫn phân biệt �
 | Nợ | #FFE9BD / #7A4A00 | #5A3E08 / #FFE3B0 | đồng hồ | Chưa đóng đủ, còn trong hạn |
 | Quá hạn | #FBE0DD / #A3211A | #7D1F19 / #FFDAD6 | chấm than | Chưa đóng đủ, đã qua ngày hạn |
 | Đã thu | #2B6638 / #FFFFFF | #9CD4A2 / #0C3818 | dấu tích | Còn lại 0đ |
+| Sắp hết hạn | như Nợ | như Nợ | đồng hồ | Hợp đồng còn 0 đến 30 ngày |
+| Hết hạn | như Quá hạn | như Quá hạn | lịch gạch chéo | Hợp đồng đã qua ngày kết thúc mà chưa kết thúc |
+
+Hóa đơn thì nói "Quá hạn", hợp đồng thì nói "Hết hạn". Không dùng lẫn.
 
 Hóa đơn "Nợ" đã đóng một phần thì ghi thêm dòng "Đã đóng 1.000.000đ, còn 1.692.372đ". Tổng ở trang chính chỉ cộng hóa đơn Quá hạn nên ghi là **"Khách nợ quá hạn"**, không ghi "Khách còn nợ".
 
@@ -103,9 +107,9 @@ Lưới 8dp, có nửa bước 4 và 12.
 | Token | Cỡ | Dùng cho |
 |---|---|---|
 | cach_nho | 4dp | Hình và chữ trong nhãn |
-| cach_vua | 8dp | Các dòng cùng nhóm |
-| cach_giua | 12dp | Giữa hai thẻ, hai nút, hai ô nhập |
-| cach_thuong | 16dp | Lề màn, lề trong thẻ |
+| cach_vua | 8dp | Các dòng cùng nhóm, giữa hai thẻ trong một danh sách |
+| cach_giua | 12dp | Lề trong thẻ phòng, thẻ dòng |
+| cach_thuong | 16dp | Lề màn, lề trong thẻ, giữa hai ô nhập, giữa hai khối ở trang chính |
 | cach_lon | 24dp | Giữa hai khối |
 | cach_rat_lon | 32dp | Lề màn trống |
 
@@ -126,18 +130,19 @@ Lưới 8dp, có nửa bước 4 và 12.
 | Nút phụ | `Widget.NhaTro.Button.Phu` | Cạnh hoặc dưới nút chính |
 | Nút viền, nút chữ | `.Button.Outlined`, `.Button.Text` | Việc ít làm |
 | Nút xóa | `.Button.Text.Xoa` | Chữ đỏ, cuối màn, luôn hỏi lại |
-| Nút chỉ có hình | `.Button.Hinh` | Bắt buộc có `contentDescription` |
+| Nút chỉ có hình | `.Button.Hinh` | Màu chữ phụ. Bắt buộc có `contentDescription` |
+| Dòng dẫn sang màn khác | `Widget.NhaTro.MucMenu` | Hình, tên mục, mũi tên. Xếp trong một thẻ thường |
 | Nút nổi | `Widget.NhaTro.NutNoi` | Thêm mới, có cả hình và chữ, mỗi màn một nút |
 | Ô nhập | `Widget.NhaTro.TextInputLayout` | Nhãn trên viền, câu lỗi dưới ô |
 | Mật khẩu, ngày, danh sách chọn | `.MatKhau`, `.Ngay`, `.Chon` | |
 | Ô tìm | `.TextInputLayout.Tim` | Nền trắng, có nút xóa từ khóa |
 | Nút lọc | `Widget.NhaTro.Chip.Loc` | Ô đang chọn nền xanh đậm |
-| Nhãn trạng thái | `Widget.NhaTro.TrangThai.*` | `.Trong .DangThue .BaoTri .No .QuaHan .DaThu` |
-| Thẻ thường | `Widget.NhaTro.Card` | |
+| Nhãn trạng thái | `Widget.NhaTro.TrangThai.*` | Phòng: gọi `PhongAdapter.showTrangThai()`. Hóa đơn: `.No .QuaHan .DaThu`. Hợp đồng: `.SapHetHan .HetHan` |
+| Thẻ thường | `Widget.NhaTro.Card` | Danh sách người, tài khoản: mỗi người một thẻ, tên ở dòng đầu |
 | Thẻ thống kê | `.Card.ThongKe` | Nhãn 14sp, số 28sp, một câu giải thích. Không xếp 3 thẻ giống nhau một hàng |
-| Khối dãy phòng | `.Card.DayPhong` | Chỉ ở trang chính chủ trọ |
+| Khối dãy phòng | `.Card.DayPhong` và `DayPhongView` | Chỉ ở trang chính chủ trọ. Màn đăng nhập dùng nền này với `hinh_day_tro` |
 | Thẻ nhắc | `.Card.Nhac` | Việc sắp tới hạn, có chỗ bấm xem |
-| Thẻ phòng | `.Card.Phong` | Hai cột. Mái 8dp, tường có mã phòng và cửa, dưới là giá và nhãn. Chạm cả thẻ |
+| Thẻ phòng | `.Card.Phong` | Hai cột. Mái 8dp, tường có mã phòng và cửa, dưới là giá và nhãn. Chạm cả thẻ. Dãy không bọc thêm thẻ bên ngoài |
 | Thẻ hóa đơn | `.Card.HoaDon` và `Widget.NhaTro.HoaDon.*` | Mái và tường như thẻ phòng; mỗi khoản một dòng, cách tính ở dưới; tổng lớn nhất |
 | Màn trống | `Widget.NhaTro.Trong` | Hình 160 × 112dp và một câu nói rõ làm gì tiếp |
 | Hộp thoại xóa | `ThemeOverlay.NhaTro.HopThoai.Xoa` | Tiêu đề hỏi đúng tên thứ bị xóa, câu dưới nói hậu quả, nút "Hủy" và "Xóa" |
@@ -156,16 +161,23 @@ Một ý: dãy trọ hôm nay ra sao. Từ trên xuống:
 4. Hai nút lớn "Chốt điện nước" và "Hóa đơn".
 5. Cột tiền thu 12 tháng.
 6. Lối vào các mục còn lại.
+7. Tài khoản: tên, vai trò, đổi mật khẩu, đăng xuất. Để cuối vì ít dùng.
 
 Phần nào chưa có module thì chưa hiện. Không đặt số giả để lấp chỗ.
 
 ## 8. Chuyển động
 
-- Chuyển màn: mờ dần kèm dịch nhẹ, 220ms. Bấm nút có gợn sóng sẵn của Material.
+- Chuyển màn: màn mới hiện dần và nhích lên 4%, 220ms; đóng thì ngược lại (`res/anim/man_*.xml`). Bấm nút có gợn sóng sẵn của Material.
 - Không có hình tự chạy, không đếm số chạy, không lắc.
 - Máy tắt hiệu ứng thì app cũng tắt theo.
 
-## 9. Giọng văn
+## 9. Form
+
+- Mới mở màn thì chưa ô nào sáng viền và bàn phím chưa bật. Hộp thoại chỉ có vài ô thì được chọn sẵn ô đầu.
+- Giá tiền gõ số trơn, dưới ô hiện lại dạng 1.800.000đ.
+- Việc xóa nằm cuối màn, chữ đỏ, hỏi lại trước khi xóa.
+
+## 10. Giọng văn
 
 Viết như nói với chủ trọ: ngắn, từ quen, đúng sự thật.
 
@@ -184,14 +196,14 @@ Viết như nói với chủ trọ: ngắn, từ quen, đúng sự thật.
 - Không "vui lòng", không "thành công", không dấu chấm than, không thuật ngữ kỹ thuật.
 - Không hứa điều app không làm. Không biết nguyên nhân thì nói là chưa làm được.
 
-## 10. Không làm
+## 11. Không làm
 
 - Ghi cứng màu, cỡ chữ, khoảng cách hoặc chữ trong layout.
 - Ba thẻ số giống hệt nhau, nhãn trang trí, số thứ tự 01/02, đường kẻ trang trí, tím và neon.
 - Chỉ dùng màu để báo trạng thái.
 - Dùng hình cửa làm nút trang trí ở màn không nói về phòng.
 
-## 11. Vì sao chọn vậy (để trả lời vấn đáp)
+## 12. Vì sao chọn vậy (để trả lời vấn đáp)
 
 - **Sao không dùng giao diện Material mặc định?** Vẫn là Material 3, chỉ đổi màu, chữ, bo góc qua theme. Giữ được hành vi chuẩn của nút, ô nhập, hộp thoại.
 - **Sao để màu, cỡ chữ vào resource?** Đổi một chỗ là đổi cả app, và bản tối chỉ cần thêm `values-night`.

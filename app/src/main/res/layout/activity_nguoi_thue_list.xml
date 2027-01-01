@@ -4,9 +4,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- focusableInTouchMode: mới mở màn thì chưa ô nhập nào sáng viền. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:focusableInTouchMode="true"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.MaterialToolbar
@@ -20,18 +22,17 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilTuKhoa"
+            style="@style/Widget.NhaTro.TextInputLayout.Tim"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/cach_thuong"
-            android:hint="@string/tim_nguoi_thue"
-            app:endIconContentDescription="@string/xoa_tu_khoa"
-            app:endIconMode="clear_text"
-            app:startIconDrawable="@drawable/ic_search">
+            android:layout_marginBottom="@dimen/cach_nho">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edtTuKhoa"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:hint="@string/tim_nguoi_thue"
                 android:imeOptions="actionDone|flagNoExtractUi"
                 android:importantForAutofill="no"
                 android:inputType="textNoSuggestions"
@@ -46,13 +47,9 @@
 
         <TextView
             android:id="@+id/tvTrong"
+            style="@style/Widget.NhaTro.Trong"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:accessibilityLiveRegion="polite"
-            android:padding="@dimen/cach_lon"
-            android:textAlignment="center"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView

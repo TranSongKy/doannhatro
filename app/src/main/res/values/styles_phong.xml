@@ -7,28 +7,6 @@
         <item name="helperTextTextAppearance">@style/TextAppearance.NhaTro.Loi</item>
     </style>
 
-    <!-- Trạng thái phòng. Luôn có chữ, không chỉ phân biệt bằng màu -->
-    <style name="Widget.NhaTro.TrangThai.Trong">
-        <item name="backgroundTint">@color/trong_nen</item>
-        <item name="android:textColor">@color/trong_chu</item>
-        <item name="drawableStartCompat">@drawable/nhan_trong</item>
-        <item name="drawableTint">@color/trong_chu</item>
-    </style>
-
-    <style name="Widget.NhaTro.TrangThai.DangThue">
-        <item name="backgroundTint">@color/dang_thue_nen</item>
-        <item name="android:textColor">@color/dang_thue_chu</item>
-        <item name="drawableStartCompat">@drawable/nhan_dang_thue</item>
-        <item name="drawableTint">@color/dang_thue_chu</item>
-    </style>
-
-    <style name="Widget.NhaTro.TrangThai.BaoTri">
-        <item name="backgroundTint">@color/bao_tri_nen</item>
-        <item name="android:textColor">@color/bao_tri_chu</item>
-        <item name="drawableStartCompat">@drawable/nhan_bao_tri</item>
-        <item name="drawableTint">@color/bao_tri_chu</item>
-    </style>
-
     <!-- Thẻ phòng: dải mái ngói, mảng tường có mã phòng và cánh cửa, dưới là giá và trạng thái -->
     <style name="Widget.NhaTro.Card.Phong" />
 </resources>

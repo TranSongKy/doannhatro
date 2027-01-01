@@ -73,6 +73,8 @@ public class NguoiThueListActivity extends BaseActivity {
         adapter.setData(ds);
         tvTrong.setVisibility(ds.isEmpty() ? View.VISIBLE : View.GONE);
         tvTrong.setText(dangTim ? R.string.khong_tim_thay_nguoi_thue : R.string.chua_co_nguoi_thue);
+        tvTrong.setCompoundDrawablesRelativeWithIntrinsicBounds(0,
+                dangTim ? R.drawable.hinh_khong_tim_thay : R.drawable.hinh_chua_co_nguoi, 0, 0);
     }
 
     /** Neo phía trên nút nổi để không che nút. */

@@ -29,22 +29,81 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintWidth_max="@dimen/be_rong_toi_da">
 
+                <!-- Khối dãy phòng. Ẩn tới khi đọc xong để không hiện số sai. Chạm vào thì mở danh sách phòng. -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/theDayPhong"
+                    style="@style/Widget.NhaTro.Card.DayPhong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/cach_thuong"
+                    android:visibility="invisible">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/cach_thuong">
+
+                        <TextView
+                            android:id="@+id/tvPhongTrong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                            android:textColor="@color/canh_troi_chu" />
+
+                        <TextView
+                            android:id="@+id/tvDemPhong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="@color/canh_troi_chu_phu" />
+
+                        <com.example.nhatrodoan.utils.DayPhongView
+                            android:id="@+id/hinhDayPhong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:id="@+id/imgChuaCoPhong"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="@dimen/cach_thuong"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/hinh_chua_co_phong"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Nợ quá hạn, nhắc việc, biểu đồ thu (MD08, MD10) và các mục sau thêm ở đây -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/cach_thuong">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingVertical="@dimen/cach_nho">
+
+                        <TextView
+                            android:id="@+id/btnDayPhong"
+                            style="@style/Widget.NhaTro.MucMenu"
+                            android:text="@string/day_va_phong"
+                            app:drawableEndCompat="@drawable/ic_chevron_right"
+                            app:drawableStartCompat="@drawable/ic_meeting_room" />
+
+                        <TextView
+                            android:id="@+id/btnNguoiThue"
+                            style="@style/Widget.NhaTro.MucMenu"
+                            android:text="@string/nguoi_thue"
+                            app:drawableEndCompat="@drawable/ic_chevron_right"
+                            app:drawableStartCompat="@drawable/ic_group" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <include layout="@layout/view_tai_khoan_dang_nhap" />
-
-                <!-- Phần báo cáo và lối vào các module của chủ trọ thêm ở đây -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnDayPhong"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/cach_thuong"
-                    android:text="@string/day_va_phong" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNguoiThue"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/cach_vua"
-                    android:text="@string/nguoi_thue" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

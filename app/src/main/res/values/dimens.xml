@@ -32,6 +32,8 @@
     <!-- Nhãn trạng thái và cảnh dãy phòng -->
     <dimen name="cao_nhan">28dp</dimen>
     <dimen name="hinh_nho">16dp</dimen>
+    <!-- Một cánh cửa trong hình dãy phòng ở trang chính -->
+    <dimen name="cao_cua_nho">40dp</dimen>
     <dimen name="cao_mai_ngoi">8dp</dimen>
 
     <!-- Chữ dùng sp để phóng theo cỡ chữ của máy (NFR10). Không có cỡ nào dưới 14sp -->

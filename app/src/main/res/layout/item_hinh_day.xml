@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hình một dãy ở trang chính: tên, mái, tường có các cánh cửa, sân. DayPhongView gắn cửa vào hangCua. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/cach_thuong"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvTenDay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/cach_nho"
+        android:textAppearance="?attr/textAppearanceTitleSmall"
+        android:textColor="@color/canh_troi_chu" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/cao_mai_ngoi"
+        android:background="@drawable/bg_mai_ngoi" />
+
+    <LinearLayout
+        android:id="@+id/hangCua"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/cach_nho"
+        android:background="@color/canh_tuong"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/cach_nho" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/cach_nho"
+        android:background="@color/canh_san" />
+</LinearLayout>

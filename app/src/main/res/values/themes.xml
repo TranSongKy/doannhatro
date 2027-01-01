@@ -66,6 +66,7 @@
         <item name="textInputStyle">@style/Widget.NhaTro.TextInputLayout</item>
         <item name="materialCardViewStyle">@style/Widget.NhaTro.Card</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.NhaTro.HopThoai</item>
+        <item name="android:windowAnimationStyle">@style/Animation.NhaTro.Man</item>
         <item name="toolbarStyle">@style/Widget.NhaTro.Toolbar</item>
     </style>
 </resources>

@@ -1,39 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một phòng trong dãy. Chạm cả dòng để mở chi tiết. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Thẻ một phòng: mái ngói, tường có mã phòng và cánh cửa, dưới là giá và trạng thái. Chạm cả thẻ để mở. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.NhaTro.Card.Phong"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:foreground="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
-    android:minHeight="@dimen/vung_cham"
-    android:orientation="horizontal"
-    android:paddingHorizontal="@dimen/cach_thuong"
-    android:paddingVertical="@dimen/cach_vua">
+    android:layout_margin="@dimen/cach_nho">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/cach_vua"
-        android:layout_weight="1"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvMaPhong"
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyLarge" />
+            android:layout_height="@dimen/cao_mai_ngoi"
+            android:background="@drawable/bg_mai_ngoi" />
 
-        <TextView
-            android:id="@+id/tvGia"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:background="@color/canh_tuong"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/cach_giua">
+
+            <TextView
+                android:id="@+id/tvMaPhong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="@color/canh_tuong_chu" />
+
+            <ImageView
+                android:id="@+id/imgCua"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_vua"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/cach_giua">
+
+            <TextView
+                android:id="@+id/tvGia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <TextView
+                android:id="@+id/tvTrangThai"
+                style="@style/Widget.NhaTro.TrangThai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cach_nho" />
+        </LinearLayout>
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvTrangThai"
-        style="@style/Widget.NhaTro.TrangThai"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -31,7 +31,7 @@ public class ConfirmDeleteDialog {
     }
 
     public void show(String cauHoi, int idGiaiThich) {
-        dialog = new MaterialAlertDialogBuilder(activity)
+        dialog = new MaterialAlertDialogBuilder(activity, R.style.ThemeOverlay_NhaTro_HopThoai_Xoa)
                 .setTitle(cauHoi)
                 .setMessage(idGiaiThich)
                 .setPositiveButton(R.string.xoa, null)

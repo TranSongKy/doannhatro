@@ -93,6 +93,7 @@ public class DayPhongTest {
     @Test
     public void tuTrangChinh_themDay_themPhong_loiNamDungO() {
         scenario = ActivityScenario.launch(new Intent(context, ChuTroMainActivity.class));
+        waitVisible(R.string.chua_co_phong);
         scrollClick(R.id.btnDayPhong);
         waitActivity(PhongListActivity.class);
         waitVisible(R.string.chua_co_day);
@@ -124,7 +125,8 @@ public class DayPhongTest {
         scrollClick(R.id.btnLuu);
         waitActivity(PhongListActivity.class);
         waitPhong("A01");
-        waitText("1.800.000đ/tháng");
+        waitUntil(() -> onView(allOf(withId(R.id.tvGia), withText("1.800.000đ"),
+                withContentDescription("1.800.000đ/tháng"))).check(matches(isDisplayed())));
         assertEquals(1, mau.count("Phong", "maPhong = 'A01' AND giaNiemYet = 1800000 AND baoTri = 0"));
 
         clickDescription(R.string.them_phong_vao, "Dãy A");
@@ -133,6 +135,27 @@ public class DayPhongTest {
         type(R.id.edtGia, "1800000");
         scrollClick(R.id.btnLuu);
         waitVisible(R.string.loi_trung_ma_phong);
+    }
+
+    @Test
+    public void trangChinh_demPhongTheoTrangThai_quayLaiThiSoMoi() {
+        mau.insertCase();
+        scenario = ActivityScenario.launch(new Intent(context, ChuTroMainActivity.class));
+        waitText(context.getString(R.string.con_phong_trong, 1));
+        waitText(context.getString(R.string.dem_phong, 18, 1));
+
+        // Kết thúc bảo trì A08 thì thành 2 phòng trống, không còn phòng bảo trì.
+        onView(withId(R.id.theDayPhong)).perform(scrollTo(), click());
+        waitActivity(PhongListActivity.class);
+        openPhong("A08");
+        scrollClick(R.id.btnBaoTri);
+        waitVisible(R.string.bat_bao_tri);
+        pressBackUnconditionally();
+        waitActivity(PhongListActivity.class);
+        pressBackUnconditionally();
+        waitActivity(ChuTroMainActivity.class);
+        waitText(context.getString(R.string.con_phong_trong, 2));
+        waitText(context.getString(R.string.dem_phong_dang_thue, 18));
     }
 
     @Test

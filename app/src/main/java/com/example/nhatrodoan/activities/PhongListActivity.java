@@ -99,6 +99,8 @@ public class PhongListActivity extends BaseActivity {
         adapter.setData(ds);
         tvTrong.setVisibility(ds.isEmpty() ? View.VISIBLE : View.GONE);
         tvTrong.setText(dangTim ? R.string.khong_tim_thay_phong : R.string.chua_co_day);
+        tvTrong.setCompoundDrawablesRelativeWithIntrinsicBounds(0,
+                dangTim ? R.drawable.hinh_khong_tim_thay : R.drawable.hinh_chua_co_phong, 0, 0);
     }
 
     /** null là xem mọi trạng thái. */

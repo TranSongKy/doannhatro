@@ -1,72 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một dãy: tên, nút sửa và xóa, các phòng bên trong, nút thêm phòng. -->
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Một dãy: tên, nút sửa và xóa, lưới thẻ phòng hai cột, nút thêm phòng. Không bọc thẻ vì phòng đã là thẻ. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/cach_thuong"
-    android:layout_marginBottom="@dimen/cach_thuong">
+    android:layout_marginBottom="@dimen/cach_thuong"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/cach_giua">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingVertical="@dimen/cach_vua">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="@dimen/cach_thuong"
-            android:paddingEnd="@dimen/cach_nho">
-
-            <TextView
-                android:id="@+id/tvTenDay"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textAppearance="?attr/textAppearanceTitleLarge" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSuaDay"
-                style="?attr/borderlessButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/sua" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnXoaDay"
-                style="?attr/borderlessButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/xoa" />
-        </LinearLayout>
-
-        <!-- Cuộn do danh sách dãy bên ngoài lo, danh sách này cao đúng bằng số phòng. -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvPhong"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/cach_nho">
 
         <TextView
-            android:id="@+id/tvChuaCoPhong"
-            android:layout_width="match_parent"
+            android:id="@+id/tvTenDay"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="@dimen/cach_thuong"
-            android:paddingVertical="@dimen/cach_vua"
-            android:text="@string/day_chua_co_phong"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:textColor="?attr/colorOnSurfaceVariant" />
+            android:layout_weight="1"
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnThemPhong"
-            style="?attr/borderlessButtonStyle"
+            android:id="@+id/btnSuaDay"
+            style="@style/Widget.NhaTro.Button.Hinh"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/cach_nho"
-            android:text="@string/them_phong" />
+            app:icon="@drawable/ic_edit" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnXoaDay"
+            style="@style/Widget.NhaTro.Button.Hinh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_delete" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+
+    <!-- Cuộn do danh sách dãy bên ngoài lo, danh sách này cao đúng bằng số phòng. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPhong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="false"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="2" />
+
+    <TextView
+        android:id="@+id/tvChuaCoPhong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/cach_nho"
+        android:paddingVertical="@dimen/cach_vua"
+        android:text="@string/day_chua_co_phong"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnThemPhong"
+        style="@style/Widget.NhaTro.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/them_phong"
+        app:icon="@drawable/ic_add" />
+</LinearLayout>

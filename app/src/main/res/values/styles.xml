@@ -47,7 +47,7 @@
     <style name="Widget.NhaTro.Button.Hinh" parent="Widget.Material3.Button.IconButton">
         <item name="android:minWidth">@dimen/vung_cham</item>
         <item name="android:minHeight">@dimen/vung_cham</item>
-        <item name="iconTint">?attr/colorPrimary</item>
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <style name="Widget.NhaTro.NutNoi" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
@@ -114,7 +114,7 @@
         <item name="contentPadding">@dimen/cach_thuong</item>
     </style>
 
-    <!-- Khối trời xanh có hình dãy phòng, chỉ dùng một lần ở trang chính chủ trọ -->
+    <!-- Khối trời xanh có hình dãy phòng: trang chính chủ trọ và màn đăng nhập -->
     <style name="Widget.NhaTro.Card.DayPhong">
         <item name="cardBackgroundColor">@color/canh_troi</item>
         <item name="cardElevation">0dp</item>
@@ -129,6 +129,20 @@
 
     <style name="Widget.NhaTro.Toolbar" parent="Widget.Material3.Toolbar.Surface">
         <item name="titleTextAppearance">?attr/textAppearanceHeadlineSmall</item>
+    </style>
+
+    <!-- Một dòng dẫn tới màn khác: hình, tên mục, mũi tên -->
+    <style name="Widget.NhaTro.MucMenu" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:minHeight">@dimen/cao_nut_chinh</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/cach_thuong</item>
+        <item name="android:paddingEnd">@dimen/cach_thuong</item>
+        <item name="android:drawablePadding">@dimen/cach_thuong</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="drawableTint">?attr/colorPrimary</item>
     </style>
 
     <!-- Nhãn trạng thái: hình, chữ và màu đi cùng nhau. Đổi trạng thái thì đổi cả bốn thuộc tính -->
@@ -200,5 +214,13 @@
         <item name="android:background">@drawable/bg_loi_nhac</item>
         <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
         <item name="android:textColor">?attr/colorOnTertiaryContainer</item>
+    </style>
+
+    <!-- Chuyển màn: mờ dần kèm nhích nhẹ -->
+    <style name="Animation.NhaTro.Man" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/man_vao</item>
+        <item name="android:activityOpenExitAnimation">@anim/man_yen</item>
+        <item name="android:activityCloseEnterAnimation">@anim/man_yen</item>
+        <item name="android:activityCloseExitAnimation">@anim/man_ra</item>
     </style>
 </resources>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Khối "tôi đang là ai", ba trang chính cùng dùng bằng thẻ include. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -8,36 +9,35 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/cach_thuong">
+        android:paddingTop="@dimen/cach_thuong"
+        android:paddingBottom="@dimen/cach_nho">
 
         <TextView
             android:id="@+id/tvTenDangNhap"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+            android:paddingHorizontal="@dimen/cach_thuong"
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
 
         <TextView
             android:id="@+id/tvVaiTro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/cach_nho"
+            android:layout_marginBottom="@dimen/cach_vua"
+            android:paddingHorizontal="@dimen/cach_thuong"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="?attr/colorOnSurfaceVariant" />
 
-        <com.google.android.material.button.MaterialButton
+        <TextView
             android:id="@+id/btnDoiMatKhau"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/cach_thuong"
-            android:text="@string/doi_mat_khau" />
+            style="@style/Widget.NhaTro.MucMenu"
+            android:text="@string/doi_mat_khau"
+            app:drawableStartCompat="@drawable/ic_lock" />
 
-        <com.google.android.material.button.MaterialButton
+        <TextView
             android:id="@+id/btnDangXuat"
-            style="?attr/borderlessButtonStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/cach_vua"
-            android:text="@string/dang_xuat" />
+            style="@style/Widget.NhaTro.MucMenu"
+            android:text="@string/dang_xuat"
+            app:drawableStartCompat="@drawable/ic_logout" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

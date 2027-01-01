@@ -15,12 +15,15 @@
             configChanges (có ở mọi màn hình): xoay máy thì Android chỉ sắp lại View, không hủy Activity.
             Nhờ vậy xoay đúng lúc đang ghi CSDL không làm mất kết quả và câu báo.
         -->
-        <!-- Màn hình duy nhất ứng dụng khác mở được. adjustResize để bàn phím không che ô nhập. -->
+        <!--
+            Màn hình duy nhất ứng dụng khác mở được. adjustResize để bàn phím không che ô nhập,
+            stateHidden để mới mở app thì thấy trọn màn đăng nhập, chạm vào ô mới bật bàn phím.
+        -->
         <activity
             android:name=".activities.LoginActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize|stateHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

@@ -1,19 +1,22 @@
 package com.example.nhatrodoan.adapters;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.utils.FormatUtils;
-import com.google.android.material.color.MaterialColors;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,9 +49,12 @@ public class PhongAdapter extends RecyclerView.Adapter<PhongAdapter.ViewHolder> 
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Phong p = ds.get(position);
         holder.tvMaPhong.setText(p.getMaPhong());
-        holder.tvGia.setText(holder.itemView.getContext().getString(
-                R.string.gia_moi_thang, FormatUtils.formatMoney(p.getGiaNiemYet())));
+        holder.tvGia.setText(FormatUtils.formatMoney(p.getGiaNiemYet()));
+        holder.imgCua.setImageResource(getHinhCua(p.getTrangThai()));
         showTrangThai(holder.tvTrangThai, p.getTrangThai());
+        // Thẻ hẹp nên chỉ ghi số tiền, TalkBack thì đọc đủ "một tháng".
+        holder.tvGia.setContentDescription(holder.itemView.getContext().getString(
+                R.string.gia_moi_thang, holder.tvGia.getText()));
         holder.itemView.setOnClickListener(v -> khiChon.accept(p));
     }
 
@@ -57,42 +63,56 @@ public class PhongAdapter extends RecyclerView.Adapter<PhongAdapter.ViewHolder> 
         return ds.size();
     }
 
-    /** Chữ và màu của nhãn trạng thái. Màn hình chi tiết phòng cũng gọi hàm này để hai nơi giống nhau. */
+    /** Chữ, hình và màu của nhãn trạng thái. Màn hình chi tiết phòng cũng gọi hàm này để hai nơi giống nhau. */
     public static void showTrangThai(TextView nhan, String trangThai) {
         switch (trangThai) {
             case Phong.TRANG_THAI_DANG_THUE:
-                // Phần lớn phòng ở trạng thái này nên để màu nhạt, cho phòng trống và bảo trì nổi lên.
-                showNhan(nhan, R.string.phong_dang_thue,
-                        com.google.android.material.R.attr.colorSurfaceContainerLowest,
-                        com.google.android.material.R.attr.colorOnSurfaceVariant);
+                showNhan(nhan, R.string.phong_dang_thue, R.drawable.nhan_dang_thue,
+                        R.color.dang_thue_nen, R.color.dang_thue_chu);
                 break;
             case Phong.TRANG_THAI_BAO_TRI:
-                showNhan(nhan, R.string.phong_bao_tri,
-                        com.google.android.material.R.attr.colorTertiaryContainer,
-                        com.google.android.material.R.attr.colorOnTertiaryContainer);
+                showNhan(nhan, R.string.phong_bao_tri, R.drawable.nhan_bao_tri,
+                        R.color.bao_tri_nen, R.color.bao_tri_chu);
                 break;
             default:
-                showNhan(nhan, R.string.phong_trong,
-                        com.google.android.material.R.attr.colorPrimaryContainer,
-                        com.google.android.material.R.attr.colorOnPrimaryContainer);
+                showNhan(nhan, R.string.phong_trong, R.drawable.nhan_trong,
+                        R.color.trong_nen, R.color.trong_chu);
         }
     }
 
-    private static void showNhan(TextView nhan, int idChu, int mauNen, int mauChu) {
+    private static void showNhan(TextView nhan, int idChu, int idHinh, int idMauNen, int idMauChu) {
+        Context context = nhan.getContext();
+        ColorStateList mauChu = ContextCompat.getColorStateList(context, idMauChu);
         nhan.setText(idChu);
-        nhan.setBackgroundTintList(ColorStateList.valueOf(MaterialColors.getColor(nhan, mauNen)));
-        nhan.setTextColor(MaterialColors.getColor(nhan, mauChu));
+        nhan.setTextColor(mauChu);
+        nhan.setBackgroundTintList(ContextCompat.getColorStateList(context, idMauNen));
+        nhan.setCompoundDrawablesRelativeWithIntrinsicBounds(idHinh, 0, 0, 0);
+        TextViewCompat.setCompoundDrawableTintList(nhan, mauChu);
+    }
+
+    /** Cánh cửa theo trạng thái: đóng sáng đèn, mở, hoặc dán băng. Trang chính cũng dùng hàm này. */
+    public static int getHinhCua(String trangThai) {
+        switch (trangThai) {
+            case Phong.TRANG_THAI_DANG_THUE:
+                return R.drawable.hinh_cua_dang_thue;
+            case Phong.TRANG_THAI_BAO_TRI:
+                return R.drawable.hinh_cua_bao_tri;
+            default:
+                return R.drawable.hinh_cua_trong;
+        }
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
         final TextView tvMaPhong;
+        final ImageView imgCua;
         final TextView tvGia;
         final TextView tvTrangThai;
 
         ViewHolder(View itemView) {
             super(itemView);
             tvMaPhong = itemView.findViewById(R.id.tvMaPhong);
+            imgCua = itemView.findViewById(R.id.imgCua);
             tvGia = itemView.findViewById(R.id.tvGia);
             tvTrangThai = itemView.findViewById(R.id.tvTrangThai);
         }
