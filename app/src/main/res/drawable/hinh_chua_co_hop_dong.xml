@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minh họa khi chưa có hợp đồng: tờ giấy còn trống chỗ ký và cây bút -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="112dp"
+    android:viewportWidth="160"
+    android:viewportHeight="112">
+    <path
+        android:fillColor="@color/canh_san"
+        android:pathData="M0,104h160v8h-160z" />
+    <path
+        android:fillColor="@color/canh_tuong"
+        android:pathData="M48,12h64a4,4 0,0 1,4 4v84a4,4 0,0 1,-4 4h-64a4,4 0,0 1,-4 -4v-84a4,4 0,0 1,4 -4z" />
+    <path
+        android:fillColor="@color/canh_mai_ngoi"
+        android:pathData="M56,24h32v6h-32z" />
+    <path
+        android:fillColor="@color/cua_bao_tri"
+        android:pathData="M56,40h48v4h-48z M56,50h48v4h-48z M56,60h30v4h-30z" />
+    <path
+        android:fillColor="@color/cua_dong"
+        android:pathData="M80,90h24v2h-24z" />
+    <path
+        android:fillColor="@color/cua_mo"
+        android:pathData="M122,44l8,5l-22,34l-9,5l1,-10z" />
+    <path
+        android:fillColor="@color/cua_den"
+        android:pathData="M122,44l3,-5l8,5l-3,5z" />
+</vector>

@@ -13,20 +13,24 @@ import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.DayPhongView;
+import com.example.nhatrodoan.utils.HopDongManager;
 import com.example.nhatrodoan.utils.NhaTroManager;
 import com.example.nhatrodoan.utils.UiText;
 
 import java.util.List;
 
-/** MH02 Trang chính chủ trọ: các dãy phòng hôm nay ra sao. Tiền nợ, nhắc việc, biểu đồ thêm ở MD08, MD10. */
+/** MH02 Trang chính chủ trọ: các dãy phòng hôm nay ra sao, hợp đồng nào sắp hết hạn. Tiền nợ, biểu đồ thêm ở MD08, MD10. */
 public class ChuTroMainActivity extends BaseMainActivity {
 
     private NhaTroManager manager;
+    private HopDongManager hopDongManager;
     private View theDayPhong;
     private TextView tvPhongTrong;
     private TextView tvDemPhong;
     private DayPhongView hinhDayPhong;
     private View imgChuaCoPhong;
+    private View theNhacHopDong;
+    private TextView tvNhacHopDong;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -35,31 +39,51 @@ public class ChuTroMainActivity extends BaseMainActivity {
             return;
         }
         manager = new NhaTroManager(this);
+        hopDongManager = new HopDongManager(this);
         theDayPhong = findViewById(R.id.theDayPhong);
         tvPhongTrong = findViewById(R.id.tvPhongTrong);
         tvDemPhong = findViewById(R.id.tvDemPhong);
         hinhDayPhong = findViewById(R.id.hinhDayPhong);
         imgChuaCoPhong = findViewById(R.id.imgChuaCoPhong);
+        theNhacHopDong = findViewById(R.id.theNhacHopDong);
+        tvNhacHopDong = findViewById(R.id.tvNhacHopDong);
 
         theDayPhong.setOnClickListener(v -> openDanhSachPhong());
         findViewById(R.id.btnDayPhong).setOnClickListener(v -> openDanhSachPhong());
         findViewById(R.id.btnNguoiThue).setOnClickListener(
                 v -> startActivity(new Intent(this, NguoiThueListActivity.class)));
+        theNhacHopDong.setOnClickListener(v -> openDanhSachHopDong());
+        findViewById(R.id.btnHopDong).setOnClickListener(v -> openDanhSachHopDong());
     }
 
-    /** Đọc ở onStart để thêm, sửa phòng xong quay lại thì hình dãy phòng luôn mới. */
+    /** Đọc ở onStart để thêm, sửa phòng hay hợp đồng xong quay lại thì số liệu luôn mới. */
     @Override
     protected void onStart() {
         super.onStart();
         if (!isFinishing()) {
             // Từ khóa rỗng, không lọc trạng thái: lấy mọi dãy kèm mọi phòng.
-            BackgroundTask.load(this, () -> manager.searchDayTro("", null), this::showDayPhong,
-                    e -> showMessage(getString(UiText.getLoi(e))));
+            BackgroundTask.load(this, () -> manager.searchDayTro("", null), this::showDayPhong, this::onLoadError);
+            BackgroundTask.load(this, () -> hopDongManager.getSapHetHan().size(),
+                    this::showNhacHopDong, this::onLoadError);
         }
+    }
+
+    private void onLoadError(RuntimeException e) {
+        showMessage(getString(UiText.getLoi(e)));
     }
 
     private void openDanhSachPhong() {
         startActivity(new Intent(this, PhongListActivity.class));
+    }
+
+    private void openDanhSachHopDong() {
+        startActivity(new Intent(this, HopDongListActivity.class));
+    }
+
+    /** Không có hợp đồng nào sắp hết hạn thì ẩn cả thẻ (FR68.3). */
+    private void showNhacHopDong(int soHopDong) {
+        theNhacHopDong.setVisibility(soHopDong == 0 ? View.GONE : View.VISIBLE);
+        tvNhacHopDong.setText(getString(R.string.nhac_sap_het_han, soHopDong));
     }
 
     private void showDayPhong(List<DayTro> ds) {

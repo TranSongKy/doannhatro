@@ -35,6 +35,13 @@ public final class InputValidator {
         }
     }
 
+    /** KT5: từ 0 trở lên. Ô để trống được đọc thành -1 nên cũng bị từ chối (KT1). */
+    public static void requireNotNegative(long so, String truong, int idThongBao) {
+        if (so < 0) {
+            throw new InputException(truong, idThongBao);
+        }
+    }
+
     /**
      * KT4: ngaySau không được trước ngayTruoc. Ngày dạng yyyy-MM-dd nên so theo
      * bảng chữ cái cũng là so theo thời gian.

@@ -75,7 +75,27 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Nợ quá hạn, nhắc việc, biểu đồ thu (MD08, MD10) và các mục sau thêm ở đây -->
+                <!-- Nhắc việc: chỉ hiện khi có hợp đồng sắp hết hạn (FR68.3) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/theNhacHopDong"
+                    style="@style/Widget.NhaTro.Card.Nhac"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/cach_thuong"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvNhacHopDong"
+                        style="@style/Widget.NhaTro.MucMenu"
+                        android:background="@null"
+                        android:paddingVertical="@dimen/cach_giua"
+                        android:textColor="?attr/colorOnTertiaryContainer"
+                        app:drawableEndCompat="@drawable/ic_chevron_right"
+                        app:drawableStartCompat="@drawable/ic_calendar"
+                        app:drawableTint="?attr/colorOnTertiaryContainer" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Nợ quá hạn, biểu đồ thu (MD08, MD10) và các mục sau thêm ở đây -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -100,6 +120,13 @@
                             android:text="@string/nguoi_thue"
                             app:drawableEndCompat="@drawable/ic_chevron_right"
                             app:drawableStartCompat="@drawable/ic_group" />
+
+                        <TextView
+                            android:id="@+id/btnHopDong"
+                            style="@style/Widget.NhaTro.MucMenu"
+                            android:text="@string/hop_dong"
+                            app:drawableEndCompat="@drawable/ic_chevron_right"
+                            app:drawableStartCompat="@drawable/ic_description" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

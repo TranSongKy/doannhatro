@@ -9,4 +9,16 @@
     <style name="Widget.NhaTro.TrangThai.HetHan" parent="Widget.NhaTro.TrangThai.QuaHan">
         <item name="drawableStartCompat">@drawable/nhan_het_han</item>
     </style>
+
+    <!-- Một dòng thông tin chỉ để xem: nhãn nhỏ ở trên, nội dung ở dưới -->
+    <style name="Widget.NhaTro.ThongTin" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+    </style>
+
+    <style name="Widget.NhaTro.ThongTin.Nhan">
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
 </resources>

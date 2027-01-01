@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:focusableInTouchMode="true"
@@ -119,16 +120,52 @@
                     android:orientation="vertical"
                     android:visibility="gone">
 
+                    <!-- Lịch sử hợp đồng (FR08.1). Chạm một dòng thì mở hợp đồng đó. -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:text="@string/hop_dong_cua_phong"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        tools:targetApi="28" />
+
+                    <TextView
+                        android:id="@+id/tvChuaCoHopDong"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/phong_chua_co_hop_dong"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <!--
+                        Danh sách phải cao đủ mọi dòng để cả màn cuộn chung một khối. Từ Android 6, ScrollView
+                        gợi ý chiều cao màn hình và RecyclerView chỉ vẽ đủ tới đó, các dòng sau bị mất.
+                        RelativeLayout không truyền gợi ý này xuống nên RecyclerView vẽ đủ.
+                    -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvHopDong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                    </RelativeLayout>
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnBaoTri"
                         style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_lon" />
 
                     <TextView
                         android:id="@+id/tvKhongBaoTri"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_thuong"
                         android:text="@string/bao_tri_dang_thue"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textColor="?attr/colorOnSurfaceVariant" />

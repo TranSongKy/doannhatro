@@ -64,6 +64,13 @@ public class FakeNguoiThueDao extends NguoiThueDao {
     }
 
     @Override
+    public List<NguoiThue> getDangOByPhong(long idPhong) {
+        List<NguoiThue> ds = getAll();
+        ds.removeIf(n -> n.isDaRoi() || n.getIdPhong() != idPhong);
+        return ds;
+    }
+
+    @Override
     public List<NguoiThue> getDangOChuaCoTaiKhoan() {
         List<NguoiThue> ds = getAll();
         ds.removeIf(n -> n.isDaRoi() || coTaiKhoan.contains(n.getId()));

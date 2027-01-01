@@ -14,7 +14,6 @@ import com.example.nhatrodoan.models.TaiKhoan;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
@@ -269,7 +268,7 @@ public class NhaTroManager {
             InputValidator.requireDateOrder(n.getNgayVao(), n.getNgayRoi(), true,
                     TRUONG_NGAY_ROI, R.string.loi_ngay_roi_truoc_ngay_vao);
             // Có ngày rời là vào nhóm "đã rời" ngay, nên chưa tới ngày thì chưa được ghi.
-            InputValidator.requireDateOrder(n.getNgayRoi(), getHomNay(), true,
+            InputValidator.requireDateOrder(n.getNgayRoi(), DateUtils.today(), true,
                     TRUONG_NGAY_ROI, R.string.loi_ngay_roi_sau_hom_nay);
         }
     }
@@ -303,11 +302,6 @@ public class NhaTroManager {
             throw new StateException(R.string.loi_khong_tim_thay_phong);
         }
         return p;
-    }
-
-    /** Để riêng một hàm cho unit test thay bằng ngày cố định. */
-    String getHomNay() {
-        return FormatUtils.toNgay(Calendar.getInstance());
     }
 
     private NguoiThue requireNguoiThue(long id) {

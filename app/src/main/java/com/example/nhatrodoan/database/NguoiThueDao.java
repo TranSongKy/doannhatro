@@ -37,6 +37,12 @@ public class NguoiThueDao {
         return ds.isEmpty() ? null : ds.get(0);
     }
 
+    /** Người đang ở một phòng, để chọn người đại diện hợp đồng (KT7). */
+    public List<NguoiThue> getDangOByPhong(long idPhong) {
+        return query("WHERE n.idPhong = ? AND n.ngayRoi IS NULL ORDER BY n.hoTen",
+                String.valueOf(idPhong));
+    }
+
     /**
      * Người đang ở chưa có tài khoản, dùng cho Admin. Cố ý chỉ đọc mã, họ tên, phòng: Admin không được
      * xem số điện thoại và số giấy tờ (SRS mục 2), nên các thuộc tính khác để trống.

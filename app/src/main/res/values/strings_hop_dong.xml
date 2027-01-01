@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của module MD04 Hợp đồng. Để riêng cho dễ chép sang bản portion. -->
+<resources>
+    <string name="hop_dong">Hợp đồng</string>
+
+    <!-- MH07 Danh sách hợp đồng -->
+    <string name="lap_hop_dong">Lập hợp đồng</string>
+    <string name="nhom_het_han">Hết hạn: %1$d hợp đồng</string>
+    <string name="nhom_sap_het_han">Sắp hết hạn: %1$d hợp đồng</string>
+    <string name="nhom_con_han">Còn hạn: %1$d hợp đồng</string>
+    <string name="nhom_da_ket_thuc">Đã kết thúc: %1$d hợp đồng</string>
+    <string name="tu_den">Từ %1$s đến %2$s</string>
+    <string name="con_ngay">Còn %1$d ngày</string>
+    <string name="het_han_hom_nay">Hôm nay là ngày cuối</string>
+    <string name="qua_ngay">Đã qua %1$d ngày</string>
+    <string name="ket_thuc_khach_tra_phong">Trả phòng ngày %1$s</string>
+    <string name="ket_thuc_doi_cach_thu">Đổi cách thu ngày %1$s</string>
+    <string name="chua_co_hop_dong">Chưa có hợp đồng nào. Bấm \"Lập hợp đồng\" để bắt đầu.</string>
+
+    <!-- Hợp đồng ở màn phòng (MH04) -->
+    <string name="hop_dong_cua_phong">Hợp đồng của phòng</string>
+    <string name="phong_chua_co_hop_dong">Phòng này chưa có hợp đồng nào.</string>
+
+    <!-- Nhắc việc ở trang chính (FR68.3) -->
+    <string name="nhac_sap_het_han">%1$d hợp đồng sắp hết hạn</string>
+
+    <!-- MH08 Lập hợp đồng -->
+    <string name="phong">Phòng</string>
+    <string name="phong_trong_goi_y">Chỉ gồm các phòng đang trống</string>
+    <string name="nguoi_dai_dien">Người đại diện</string>
+    <string name="nguoi_dai_dien_goi_y">Chọn trong những người đang ở phòng này</string>
+    <string name="phong_chua_co_nguoi">Phòng này chưa có ai đang ở. Hãy thêm người thuê vào phòng trước.</string>
+    <string name="ngay_bat_dau">Ngày bắt đầu</string>
+    <string name="ngay_ket_thuc">Ngày kết thúc</string>
+    <string name="gia_thue">Giá thuê một tháng</string>
+    <string name="cach_thu">Cách thu tiền phòng</string>
+    <string name="cach_thu_goi_y">Lưu rồi thì không đổi được</string>
+    <string name="tra_truoc">Trả trước</string>
+    <string name="tra_sau">Trả sau</string>
+    <string name="tien_coc">Tiền cọc</string>
+    <string name="tien_coc_goi_y">Không thu cọc thì nhập 0</string>
+    <string name="so_xe">Số xe gửi</string>
+    <string name="so_xe_goi_y">Không gửi xe thì nhập 0</string>
+    <string name="chi_so_dien_ban_dau">Chỉ số điện lúc nhận phòng</string>
+    <string name="chi_so_nuoc_ban_dau">Chỉ số nước lúc nhận phòng</string>
+    <string name="khong_con_phong_trong">Không còn phòng trống nào để lập hợp đồng.</string>
+
+    <!-- MH08 Xem hợp đồng -->
+    <string name="hop_dong_phong">Hợp đồng %1$s</string>
+    <string name="gia_thue_ngan">Giá thuê</string>
+    <string name="gia_tu_thang">Từ tháng %1$s: %2$s</string>
+    <string name="gia_truoc_thang">Trước tháng %1$s: %2$s</string>
+    <string name="thoi_han">Thời hạn</string>
+    <string name="so_xe_gia_tri">%1$d xe</string>
+    <string name="gia_han">Gia hạn</string>
+    <string name="doi_gia_thue">Đổi giá thuê</string>
+    <string name="doi_nguoi_dai_dien">Đổi người đại diện</string>
+    <string name="doi_so_xe">Đổi số xe</string>
+    <string name="ngay_ket_thuc_moi">Ngày kết thúc mới</string>
+    <string name="thang_ap_dung">Tính từ tháng</string>
+    <string name="thang">Tháng %1$s</string>
+    <string name="so_xe_ap_dung">Chỉ tính cho hóa đơn lập từ bây giờ</string>
+    <string name="xoa_hop_dong">Xóa hợp đồng nhập sai</string>
+    <string name="xoa_hop_dong_hoi">Xóa hợp đồng phòng %1$s?</string>
+    <string name="xoa_hop_dong_giai_thich">Chỉ xóa khi nhập sai. Hợp đồng đã xóa không lấy lại được, phòng sẽ về trạng thái trống.</string>
+
+    <!-- Xong việc -->
+    <string name="da_lap_hop_dong">Đã lập hợp đồng phòng %1$s.</string>
+    <string name="da_gia_han">Đã gia hạn tới %1$s.</string>
+    <string name="da_doi_nguoi_dai_dien">Đã đổi người đại diện sang %1$s.</string>
+    <string name="da_doi_so_xe">Đã đổi số xe thành %1$d.</string>
+    <string name="da_doi_gia_thue">Đã lưu giá %1$s từ tháng %2$s.</string>
+    <string name="da_xoa_hop_dong">Đã xóa hợp đồng phòng %1$s.</string>
+
+    <!-- Lỗi -->
+    <string name="loi_hop_dong_thieu_phong">Hãy chọn phòng.</string>
+    <string name="loi_phong_khong_trong">Phòng này không còn trống. Hãy chọn phòng khác.</string>
+    <string name="loi_thieu_nguoi_dai_dien">Hãy chọn người đại diện. Phòng chưa có ai thì thêm người thuê trước.</string>
+    <string name="loi_dai_dien_khong_o_phong">Người đại diện phải là người đang ở phòng này.</string>
+    <string name="loi_thieu_ngay_bat_dau">Hãy chọn ngày bắt đầu.</string>
+    <string name="loi_thieu_ngay_ket_thuc">Hãy chọn ngày kết thúc.</string>
+    <string name="loi_ngay_ket_thuc">Ngày kết thúc phải sau ngày bắt đầu.</string>
+    <string name="loi_gia_thue">Hãy nhập giá thuê lớn hơn 0.</string>
+    <string name="loi_gia_thue_qua_lon">Giá thuê không được quá 100 triệu đồng một tháng.</string>
+    <string name="loi_thang_ap_dung">Hãy chọn tháng bắt đầu tính giá mới.</string>
+    <string name="loi_thieu_cach_thu">Hãy chọn cách thu.</string>
+    <string name="loi_tien_coc">Hãy nhập tiền cọc, không thu thì nhập 0.</string>
+    <string name="loi_so_xe">Hãy nhập số xe, không gửi thì nhập 0.</string>
+    <string name="loi_chi_so_dien">Hãy nhập chỉ số điện trên đồng hồ.</string>
+    <string name="loi_chi_so_nuoc">Hãy nhập chỉ số nước trên đồng hồ.</string>
+    <string name="loi_khong_tim_thay_hop_dong">Hợp đồng này không còn nữa.</string>
+    <string name="loi_hop_dong_da_ket_thuc">Hợp đồng này đã kết thúc nên không sửa, xóa được.</string>
+</resources>

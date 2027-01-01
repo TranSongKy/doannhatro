@@ -50,6 +50,7 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.matcher.ViewMatchers.Visibility;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.example.nhatrodoan.DuLieuMau;
 import com.example.nhatrodoan.R;
@@ -179,12 +180,12 @@ public class NguoiThueTest {
         waitVisible(R.string.khong_tim_thay_nguoi_thue);
     }
 
-    /** Đổi người đại diện là việc của MD04, ở đây sửa thẳng CSDL để thử trước và sau khi đổi. */
+    /** Trọn luồng S3 bằng thao tác trên màn hình: bị chặn, sang hợp đồng đổi người đại diện, quay lại ghi được. */
     @Test
     public void s3_dangDungTen_khongGhiNgayRoi_doiNguoiDaiDienXongThiDuoc() {
         long daiDien = mau.insertNguoiThue(idB01, "Mẫu Đại Diện", "0900000001", null);
         long oGhep = mau.insertNguoiThue(idB01, "Mẫu Ở Ghép", "0900000002", null);
-        mau.insertHopDong(idB01, daiDien, "2099-12-31", null);
+        long idHopDong = mau.insertHopDong(idB01, daiDien, "2099-12-31", null);
         openList();
         openNguoi("Mẫu Đại Diện");
         chooseDate(R.id.edtNgayRoi, 2026, 12, 31);
@@ -196,7 +197,20 @@ public class NguoiThueTest {
         saveAndWaitError(R.string.loi_chuyen_phong_khi_dang_dung_ten);
         assertEquals(2, mau.count("NguoiThue", "ngayRoi IS NULL AND idPhong = ?", String.valueOf(idB01)));
 
-        mau.doiNguoiDaiDien(idB01, oGhep);
+
+        Activity hoSo = getResumed();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(
+                () -> hoSo.startActivity(HopDongDetailActivity.newIntentXem(hoSo, idHopDong)));
+        waitActivity(HopDongDetailActivity.class);
+        scrollClick(R.id.btnDoiNguoi);
+        waitUntil(() -> inDialog(android.R.id.button1).check(matches(isEnabled())));
+        chooseItem(inDialog(R.id.actNguoiDaiDien), "Mẫu Ở Ghép");
+        inDialog(android.R.id.button1).perform(click());
+        waitText(context.getString(R.string.da_doi_nguoi_dai_dien, "Mẫu Ở Ghép"));
+        assertEquals(1, mau.count("HopDong", "idNguoiDaiDien = ?", String.valueOf(oGhep)));
+        pressBackUnconditionally();
+        waitActivity(NguoiThueDetailActivity.class);
+
         choosePhong("B01, Dãy B");
         chooseDate(R.id.edtNgayRoi, 2026, 12, 31);
         scrollClick(R.id.btnLuu);

@@ -81,7 +81,8 @@ public class PhongAdapter extends RecyclerView.Adapter<PhongAdapter.ViewHolder> 
         }
     }
 
-    private static void showNhan(TextView nhan, int idChu, int idHinh, int idMauNen, int idMauChu) {
+    /** HopDongAdapter cũng dùng, để nhãn phòng và nhãn hợp đồng luôn vẽ giống nhau. */
+    static void showNhan(TextView nhan, int idChu, int idHinh, int idMauNen, int idMauChu) {
         Context context = nhan.getContext();
         ColorStateList mauChu = ContextCompat.getColorStateList(context, idMauChu);
         nhan.setText(idChu);

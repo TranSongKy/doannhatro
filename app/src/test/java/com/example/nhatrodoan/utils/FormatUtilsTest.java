@@ -41,6 +41,22 @@ public class FormatUtilsTest {
         assertEquals(Long.MAX_VALUE, FormatUtils.parseMoney("99999999999999999999"));
     }
 
+    /** Khác parseMoney ở chỗ để trống ra -1, để phân biệt với nhập số 0. */
+    @Test
+    public void parseNumber_phanBietDeTrongVaSo0() {
+        assertEquals(0, FormatUtils.parseNumber("0"));
+        assertEquals(1250, FormatUtils.parseNumber(" 1250 "));
+        assertEquals(-1, FormatUtils.parseNumber(""));
+        assertEquals(-1, FormatUtils.parseNumber(null));
+        assertEquals(-1, FormatUtils.parseNumber("-5"));
+        assertEquals(Long.MAX_VALUE, FormatUtils.parseNumber("99999999999999999999"));
+    }
+
+    @Test
+    public void formatMonth_thangTruocNamSau() {
+        assertEquals("01/2027", FormatUtils.formatMonth("2027-01"));
+    }
+
     @Test
     public void ngay_doiQuaLaiGiuaCsdlVaManHinh() {
         assertEquals("31/12/2026", FormatUtils.formatDate("2026-12-31"));

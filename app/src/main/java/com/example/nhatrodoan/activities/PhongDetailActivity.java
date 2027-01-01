@@ -12,15 +12,19 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.nhatrodoan.R;
+import com.example.nhatrodoan.adapters.HopDongAdapter;
 import com.example.nhatrodoan.adapters.PhongAdapter;
 import com.example.nhatrodoan.models.DayTro;
+import com.example.nhatrodoan.models.HopDong;
 import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.FormatUtils;
+import com.example.nhatrodoan.utils.HopDongManager;
 import com.example.nhatrodoan.utils.NhaTroManager;
 import com.example.nhatrodoan.utils.TextChangeWatcher;
 import com.example.nhatrodoan.utils.UiText;
@@ -33,7 +37,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.ArrayList;
 import java.util.List;
 
-/** MH04: thêm phòng, hoặc xem, sửa, xóa, bật tắt bảo trì một phòng đã có. */
+/** MH04: thêm phòng, hoặc xem, sửa, xóa, bật tắt bảo trì một phòng đã có và xem lịch sử hợp đồng của nó. */
 public class PhongDetailActivity extends BaseActivity {
 
     private static final String EXTRA_ID_PHONG = "idPhong";
@@ -42,6 +46,8 @@ public class PhongDetailActivity extends BaseActivity {
     private static final String KEY_DA_DIEN = "daDienForm";
 
     private NhaTroManager manager;
+    private HopDongManager hopDongManager;
+    private HopDongAdapter hopDongAdapter;
     private FormErrors loi;
     private MaterialToolbar toolbar;
     private View thanhCho;
@@ -87,6 +93,7 @@ public class PhongDetailActivity extends BaseActivity {
         }
         setContentView(R.layout.activity_phong_detail);
         manager = new NhaTroManager(this);
+        hopDongManager = new HopDongManager(this);
         idPhong = getIntent().getLongExtra(EXTRA_ID_PHONG, 0);
         idDayTro = getIntent().getLongExtra(EXTRA_ID_DAY, 0);
         if (savedInstanceState != null) {
@@ -95,7 +102,15 @@ public class PhongDetailActivity extends BaseActivity {
         }
         bindViews();
         setButtonsEnabled(false);
-        loadData();
+    }
+
+    /** Đọc ở onStart để gia hạn hay xóa hợp đồng xong quay lại thì trạng thái phòng và lịch sử luôn mới. */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (!isFinishing()) {
+            loadData();
+        }
     }
 
     private void bindViews() {
@@ -108,6 +123,10 @@ public class PhongDetailActivity extends BaseActivity {
         btnLuu = findViewById(R.id.btnLuu);
         btnBaoTri = findViewById(R.id.btnBaoTri);
         btnXoa = findViewById(R.id.btnXoa);
+
+        hopDongAdapter = new HopDongAdapter(true,
+                h -> startActivity(HopDongDetailActivity.newIntentXem(this, h.getId())));
+        this.<RecyclerView>findViewById(R.id.rvHopDong).setAdapter(hopDongAdapter);
 
         loi = new FormErrors(findViewById(R.id.tvLoi));
         loi.addField(NhaTroManager.TRUONG_DAY, findViewById(R.id.tilDay));
@@ -148,7 +167,13 @@ public class PhongDetailActivity extends BaseActivity {
             daDienForm = true;
         }
         showPhong(p);
+        BackgroundTask.load(this, () -> hopDongManager.getByPhong(idPhong), this::showHopDong, this::onLoadError);
         onFormReady();
+    }
+
+    private void showHopDong(List<HopDong> ds) {
+        hopDongAdapter.setData(ds);
+        findViewById(R.id.tvChuaCoHopDong).setVisibility(ds.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void onFormReady() {

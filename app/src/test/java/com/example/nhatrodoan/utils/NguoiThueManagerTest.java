@@ -27,7 +27,8 @@ import java.util.function.Consumer;
 /** Phần người thuê của NhaTroManager. Tên, số điện thoại, số giấy tờ là DỮ LIỆU MẪU. */
 public class NguoiThueManagerTest {
 
-    private static final String HOM_NAY = "2027-01-01";
+    private static final String HOM_NAY = DateUtils.today();
+    private static final String HOM_QUA = NgayMau.cachHomNay(-1);
 
     private FakeNguoiThueDao nguoiThueDao;
     private SessionManager session;
@@ -42,12 +43,7 @@ public class NguoiThueManagerTest {
         FakePhongDao phongDao = new FakePhongDao(db, dayTroDao);
         nguoiThueDao = new FakeNguoiThueDao(db, phongDao);
         session = new SessionManager();
-        manager = new NhaTroManager(db, dayTroDao, phongDao, nguoiThueDao, session) {
-            @Override
-            String getHomNay() {
-                return HOM_NAY;
-            }
-        };
+        manager = new NhaTroManager(db, dayTroDao, phongDao, nguoiThueDao, session);
         loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
 
         DayTro d = new DayTro();
@@ -118,7 +114,7 @@ public class NguoiThueManagerTest {
     @Test
     public void ngayRoi_homQuaVaHomNayThiDuoc_ngayMaiTuChoi() {
         NguoiThue n = create(0, "Mẫu An");
-        n.setNgayRoi("2027-01-02");
+        n.setNgayRoi(NgayMau.cachHomNay(1));
         InputException loi = assertThrows(InputException.class, () -> manager.saveNguoiThue(n));
         assertEquals(NhaTroManager.TRUONG_NGAY_ROI, loi.getTruong());
         assertEquals(R.string.loi_ngay_roi_sau_hom_nay, loi.getIdThongBao());
@@ -127,7 +123,7 @@ public class NguoiThueManagerTest {
         n.setNgayRoi(HOM_NAY);
         manager.saveNguoiThue(n);
         NguoiThue homQua = create(0, "Mẫu Bình");
-        homQua.setNgayRoi("2026-12-31");
+        homQua.setNgayRoi(HOM_QUA);
         manager.saveNguoiThue(homQua);
         assertEquals(2, manager.searchNguoiThue("").size());
     }
@@ -180,7 +176,7 @@ public class NguoiThueManagerTest {
         nguoiThueDao.coHopDongConHieuLuc.add(daiDien);
 
         NguoiThue roi = manager.getNguoiThue(daiDien);
-        roi.setNgayRoi("2026-12-31");
+        roi.setNgayRoi(HOM_QUA);
         assertState(R.string.loi_roi_khi_dang_dung_ten, () -> manager.saveNguoiThue(roi));
         NguoiThue chuyen = manager.getNguoiThue(daiDien);
         chuyen.setIdPhong(idB02);
@@ -196,7 +192,7 @@ public class NguoiThueManagerTest {
 
         // Người ở ghép thì ghi ngày rời được ngay.
         NguoiThue ghepRoi = manager.getNguoiThue(oGhep);
-        ghepRoi.setNgayRoi("2026-12-31");
+        ghepRoi.setNgayRoi(HOM_QUA);
         manager.saveNguoiThue(ghepRoi);
         assertTrue(manager.getNguoiThue(oGhep).isDaRoi());
 
@@ -211,7 +207,7 @@ public class NguoiThueManagerTest {
     @Test
     public void fr11_1_xoa_coRangBuocThiBaoDungLyDo_sachThiXoa() {
         long dangDungTen = add("Mẫu An", "1", idB01, null);
-        long tungDungTen = add("Mẫu Bình", "2", idB01, "2026-12-31");
+        long tungDungTen = add("Mẫu Bình", "2", idB01, HOM_QUA);
         long coTaiKhoan = add("Mẫu Chi", "3", idB01, null);
         long coSuCo = add("Mẫu Dung", "4", idB01, null);
         long sach = add("Mẫu Giang", "5", idB01, null);

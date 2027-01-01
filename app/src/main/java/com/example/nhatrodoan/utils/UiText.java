@@ -1,6 +1,7 @@
 package com.example.nhatrodoan.utils;
 
 import com.example.nhatrodoan.R;
+import com.example.nhatrodoan.models.HopDong;
 import com.example.nhatrodoan.models.TaiKhoan;
 
 /** Đổi mã lưu trong CSDL và ngoại lệ thành câu tiếng Việt trong strings.xml. */
@@ -23,6 +24,10 @@ public final class UiText {
     public static int getTrangThai(String trangThai) {
         return TaiKhoan.TRANG_THAI_KHOA.equals(trangThai)
                 ? R.string.trang_thai_khoa : R.string.trang_thai_hoat_dong;
+    }
+
+    public static int getCachThu(String cachThu) {
+        return HopDong.CACH_THU_TRA_TRUOC.equals(cachThu) ? R.string.tra_truoc : R.string.tra_sau;
     }
 
     public static int getLoi(RuntimeException e) {

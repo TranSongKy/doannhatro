@@ -29,9 +29,17 @@ public final class FormatUtils {
      * Long.MAX_VALUE. Cả hai đều bị Manager từ chối, nên không cần ném lỗi ở đây.
      */
     public static long parseMoney(String chu) {
+        return Math.max(0, parseNumber(chu));
+    }
+
+    /**
+     * Giống parseMoney nhưng để trống thì trả về -1. Dùng cho ô được nhập số 0 (tiền cọc, số xe,
+     * chỉ số), để phân biệt "nhập 0" với "quên nhập".
+     */
+    public static long parseNumber(String chu) {
         String so = chu == null ? "" : chu.trim();
         if (!so.matches("[0-9]+")) {
-            return 0;
+            return -1;
         }
         return so.length() > SO_CHU_SO_TOI_DA ? Long.MAX_VALUE : Long.parseLong(so);
     }
@@ -42,6 +50,11 @@ public final class FormatUtils {
             return "";
         }
         return ngay.substring(8) + "/" + ngay.substring(5, 7) + "/" + ngay.substring(0, 4);
+    }
+
+    /** 2027-01 thành 01/2027. */
+    public static String formatMonth(String thang) {
+        return thang.substring(5) + "/" + thang.substring(0, 4);
     }
 
     /**

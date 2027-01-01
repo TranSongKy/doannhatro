@@ -7,11 +7,14 @@ import android.database.sqlite.SQLiteDatabase;
 
 import com.example.nhatrodoan.database.DatabaseHelper;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.SessionManager;
+
+import java.util.Calendar;
 
 /**
  * DỮ LIỆU MẪU chỉ dùng cho test trên máy ảo: 2 dãy, 20 phòng của case giả định Nhà trọ Minh Khang.
- * Chèn thẳng vào CSDL, không qua Manager, để dựng được cả tình huống của module chưa có (hợp đồng, sự cố).
+ * Chèn thẳng vào CSDL, không qua Manager, để dựng được cả tình huống của module chưa có (hóa đơn, sự cố).
  * CẢNH BÁO: clearAll() xóa hết dữ liệu trong ứng dụng.
  */
 public class DuLieuMau {
@@ -65,6 +68,10 @@ public class DuLieuMau {
         }
     }
 
+    public void batBaoTri(long idPhong) {
+        db.execSQL("UPDATE Phong SET baoTri = 1 WHERE id = ?", new Object[]{idPhong});
+    }
+
     public long insertDay(String ten) {
         ContentValues v = new ContentValues();
         v.put("tenDay", ten);
@@ -95,11 +102,11 @@ public class DuLieuMau {
     }
 
     /** @param lyDoKetThuc null là hợp đồng còn hiệu lực */
-    public void insertHopDong(long idPhong, String ngayKetThuc, String lyDoKetThuc) {
-        insertHopDong(idPhong, insertNguoiThue(idPhong, null), ngayKetThuc, lyDoKetThuc);
+    public long insertHopDong(long idPhong, String ngayKetThuc, String lyDoKetThuc) {
+        return insertHopDong(idPhong, insertNguoiThue(idPhong, null), ngayKetThuc, lyDoKetThuc);
     }
 
-    public void insertHopDong(long idPhong, long idNguoiDaiDien, String ngayKetThuc, String lyDoKetThuc) {
+    public long insertHopDong(long idPhong, long idNguoiDaiDien, String ngayKetThuc, String lyDoKetThuc) {
         ContentValues v = new ContentValues();
         v.put("idPhong", idPhong);
         v.put("idNguoiDaiDien", idNguoiDaiDien);
@@ -112,13 +119,26 @@ public class DuLieuMau {
         v.put("chiSoNuocBanDau", 0);
         v.put("giaMoi", 1_700_000);
         v.put("lyDoKetThuc", lyDoKetThuc);
-        db.insertOrThrow("HopDong", null, v);
+        // Hợp đồng đã kết thúc thì trả phòng đúng ngày hết hạn.
+        v.put("ngayTraPhong", lyDoKetThuc == null ? null : ngayKetThuc);
+        return db.insertOrThrow("HopDong", null, v);
     }
 
-    /** Đổi người đứng tên hợp đồng còn hiệu lực của phòng, thay cho chức năng của MD04. */
-    public void doiNguoiDaiDien(long idPhong, long idNguoiMoi) {
-        db.execSQL("UPDATE HopDong SET idNguoiDaiDien = ? WHERE idPhong = ? AND lyDoKetThuc IS NULL",
-                new Object[]{idNguoiMoi, idPhong});
+    /** Hóa đơn là của MD07, ở đây chỉ cần một dòng để thử khóa ngoại. */
+    public void insertHoaDon(long idHopDong) {
+        ContentValues v = new ContentValues();
+        v.put("idHopDong", idHopDong);
+        v.put("loaiHoaDon", "THEO_KY");
+        v.put("ky", "2026-12");
+        v.put("ngayLap", "2026-12-31");
+        db.insertOrThrow("HoaDon", null, v);
+    }
+
+    /** Ngày cách hôm nay chừng này ngày, số âm là đã qua. Dùng cho phần sắp hết hạn. */
+    public static String cachHomNay(int soNgay) {
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DAY_OF_MONTH, soNgay);
+        return FormatUtils.toNgay(c);
     }
 
     /** Tài khoản không đăng nhập được, chỉ để có dòng trong bảng. */
