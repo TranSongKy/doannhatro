@@ -27,6 +27,7 @@ import static com.example.nhatrodoan.activities.ManHinhHelper.waitVisible;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 import android.app.Instrumentation;
@@ -40,6 +41,7 @@ import android.net.Uri;
 import android.view.View;
 import android.widget.AutoCompleteTextView;
 
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
@@ -249,6 +251,22 @@ public class HoaDonTest {
         assertEquals(khoi.getHeight(), doc.getHeight());
     }
 
+    /** M7-02: máy để giao diện tối thì ảnh gửi người thuê vẫn y như ảnh của máy để giao diện sáng. */
+    @Test
+    public void anhChiaSe_luonNenSang() {
+        mau.insertChiSo(idB01, thangTruoc(2), 1342, 318);
+        long id = manager.insertTheoKy(idB01, thangTruoc(2), null);
+        Bitmap mayDeSang = shareAnh(id);
+        setNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        try {
+            Bitmap mayDeToi = shareAnh(id);
+            assertEquals("Góc dưới bên trái là nền thẻ", Color.WHITE, mayDeToi.getPixel(1, mayDeToi.getHeight() - 2));
+            assertTrue("Hai ảnh giống nhau từng điểm", mayDeSang.sameAs(mayDeToi));
+        } finally {
+            setNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        }
+    }
+
     /** App khác chỉ đọc được ảnh qua địa chỉ content://. */
     @Test
     public void anhChiaSe_docDuocQuaFileProvider() throws IOException {
@@ -303,7 +321,15 @@ public class HoaDonTest {
         mau.insertChiSo(id, thangTruoc(1), 1300, 320);
         open(new Intent(context, HoaDonListActivity.class));
         clickDong(text(R.string.can_luu_bang_gia));
-        waitVisible(R.string.loi_hoa_don_thieu_gia);
+        waitInDialog(R.string.bang_gia);
+        for (int o : new int[]{R.id.edtGiaNuoc, R.id.edtGiaInternet, R.id.edtGiaRac, R.id.edtGiaGuiXe}) {
+            type(o, "15000");
+        }
+        recreateScreen();
+        waitInDialog(R.string.bang_gia);
+        inDialog(android.R.id.button1).perform(click());
+        waitText(text(R.string.da_luu_bang_gia));
+        waitText(text(R.string.du_so_lieu));
     }
 
     /** FR49, FR94.2: hóa đơn nhận phòng nằm ở tháng vào ở, không có nút xóa. Ba nhãn thu tiền hiện đúng. */
@@ -361,6 +387,21 @@ public class HoaDonTest {
         scrollClick(idNut);
         waitUntil(() -> assertEquals(1, theoDoi.getHits()));
         may.removeMonitor(theoDoi);
+    }
+
+    /** Mở hóa đơn, bấm chia sẻ ảnh rồi đọc lại file vừa tạo. */
+    private Bitmap shareAnh(long id) {
+        open(HoaDonDetailActivity.newIntentXem(context, id));
+        waitThe("2.692.372đ");
+        checkMoBangChon(R.id.btnChiaSeAnh);
+        File[] anh = new File(context.getCacheDir(), "hoa_don").listFiles();
+        closeAllScreens();
+        return BitmapFactory.decodeFile(anh[0].getPath());
+    }
+
+    private static void setNightMode(int cheDo) {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(
+                () -> AppCompatDelegate.setDefaultNightMode(cheDo));
     }
 
     private static void waitThe(String tong) {

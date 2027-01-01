@@ -27,7 +27,7 @@ public final class HoaDonImage {
     private HoaDonImage() {
     }
 
-    /** Chạy ở luồng giao diện vì đang đọc View. Khối phải đang hiện trên màn thì mới có kích thước. */
+    /** Chạy ở luồng giao diện vì đang đọc View. Khối phải được xếp xong (layout) thì mới có kích thước. */
     public static Bitmap draw(View khoi, int mauNen) {
         Bitmap anh = Bitmap.createBitmap(khoi.getWidth(), khoi.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(anh);

@@ -9,23 +9,16 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.nhatrodoan.R;
-import com.example.nhatrodoan.adapters.ChiTietHoaDonAdapter;
-import com.example.nhatrodoan.adapters.DayTroAdapter;
-import com.example.nhatrodoan.adapters.HoaDonAdapter;
 import com.example.nhatrodoan.models.ChiTietHoaDon;
 import com.example.nhatrodoan.models.HoaDon;
-import com.example.nhatrodoan.models.HopDong;
 import com.example.nhatrodoan.models.TaiKhoan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
@@ -49,7 +42,7 @@ public class HoaDonDetailActivity extends BaseActivity {
     private static final String EXTRA_KY = "ky";
 
     private HoaDonManager manager;
-    private ChiTietHoaDonAdapter adapter;
+    private TheHoaDon theHoaDon;
     private FormErrors loi;
     private MaterialToolbar toolbar;
     private View thanhCho;
@@ -95,8 +88,7 @@ public class HoaDonDetailActivity extends BaseActivity {
         edtTienPhong = findViewById(R.id.edtTienPhong);
         btnLuu = findViewById(R.id.btnLuu);
         btnChiaSeAnh = findViewById(R.id.btnChiaSeAnh);
-        adapter = new ChiTietHoaDonAdapter();
-        this.<RecyclerView>findViewById(R.id.rvKhoan).setAdapter(adapter);
+        theHoaDon = new TheHoaDon(findViewById(R.id.khoiHoaDon));
         loi = new FormErrors(findViewById(R.id.tvLoi));
         loi.addField(HoaDonManager.TRUONG_TIEN_PHONG, tilTienPhong);
 
@@ -111,7 +103,6 @@ public class HoaDonDetailActivity extends BaseActivity {
         // Lưu xong rồi màn mới bị dựng lại thì phải mở hóa đơn đã lưu, không mở lại bản xem trước.
         idHoaDon = savedInstanceState != null
                 ? savedInstanceState.getLong(KEY_ID) : getIntent().getLongExtra(KEY_ID, 0);
-        setHuongKhoiTong(getResources().getConfiguration());
         loadHoaDon(this::showHoaDon);
     }
 
@@ -126,50 +117,21 @@ public class HoaDonDetailActivity extends BaseActivity {
                 khiXong, this::onLoadError);
     }
 
-    // ----- Thẻ hóa đơn -----
-
     private void showHoaDon(HoaDon hd) {
         hoaDon = hd;
-        HopDong h = hd.getHopDong();
         thanhCho.setVisibility(View.INVISIBLE);
         toolbar.setTitle(hd.isDaLap() ? R.string.hoa_don : R.string.xem_truoc_hoa_don);
-        setInfo(R.id.tvPhong, getString(R.string.phong_ma, h.getMaPhong()));
-        setInfo(R.id.tvKy, HoaDonText.getTieuDe(this, hd));
-        setInfo(R.id.tvTenNhaTro, tenNhaTro);
-        setVisible(R.id.tvTenNhaTro, tenNhaTro != null);
-        setInfo(R.id.tvNguoiDaiDien, h.getTenNguoiDaiDien());
-        setInfo(R.id.tvNgayLap, FormatUtils.formatDate(hd.getNgayLap()));
-        setInfo(R.id.tvHanDong, FormatUtils.formatDate(HoaDonCalculator.getHanDong(h, hd)));
-
-        setVisible(R.id.tvTrangThai, hd.isDaLap());
+        theHoaDon.show(hd, tenNhaTro);
         setVisible(R.id.khoiXemTruoc, !hd.isDaLap());
         setVisible(R.id.khoiDaLuu, hd.isDaLap());
         if (hd.isDaLap()) {
-            HoaDonAdapter.showTrangThai(findViewById(R.id.tvTrangThai), hd);
             // Hóa đơn nhận phòng chỉ bị xóa cùng hợp đồng (FR94.2).
             setVisible(R.id.btnXoa, !HoaDon.LOAI_NHAN_PHONG.equals(hd.getLoaiHoaDon()));
-            showKhoan();
         } else {
             tilTienPhong.setVisibility(isSuaDuocTienPhong() ? View.VISIBLE : View.GONE);
             showTienPhongDaSua();
         }
         setVisible(R.id.khoiHoaDon, true);
-    }
-
-    private void showKhoan() {
-        adapter.setData(hoaDon);
-        setInfo(R.id.tvTongTien, FormatUtils.formatMoney(HoaDonCalculator.calcTongTien(hoaDon)));
-    }
-
-    /** Cùng mức với lưới phòng: chỗ nào hai cột phòng không vừa thì chữ "Tổng cộng" và số tiền cũng không vừa một dòng. */
-    private void setHuongKhoiTong(Configuration may) {
-        boolean hep = DayTroAdapter.getSoCot(may.screenWidthDp, may.fontScale) == 1;
-        this.<LinearLayout>findViewById(R.id.khoiTong).setOrientation(
-                hep ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
-    }
-
-    private void setInfo(int id, String chu) {
-        this.<TextView>findViewById(id).setText(chu);
     }
 
     private void setVisible(int id, boolean hien) {
@@ -198,7 +160,7 @@ public class HoaDonDetailActivity extends BaseActivity {
             tilTienPhong.setHelperText(
                     HoaDonText.getGoiYTienPhong(this, hoaDon.getHopDong(), getThangTienPhong(), daGo));
         }
-        showKhoan();
+        theHoaDon.showKhoan(hoaDon);
     }
 
     private void onSaveClick() {
@@ -247,12 +209,9 @@ public class HoaDonDetailActivity extends BaseActivity {
     }
 
     private void shareAnh() {
-        View nhan = findViewById(R.id.tvTrangThai);
-        // Nhãn nợ thay đổi theo ngày, còn ảnh đã gửi thì không, nên ảnh không có nhãn.
-        nhan.setVisibility(View.INVISIBLE);
-        Bitmap anh = HoaDonImage.draw(
-                findViewById(R.id.noiDungHoaDon), ContextCompat.getColor(this, R.color.the_nen));
-        nhan.setVisibility(View.VISIBLE);
+        View khoiAnh = TheHoaDon.createKhoiAnh(
+                this, hoaDon, tenNhaTro, findViewById(R.id.noiDungHoaDon).getWidth());
+        Bitmap anh = HoaDonImage.draw(khoiAnh, ContextCompat.getColor(khoiAnh.getContext(), R.color.the_nen));
         btnChiaSeAnh.setEnabled(false);
         BackgroundTask.load(this, () -> HoaDonImage.save(getApplicationContext(), anh), uri -> {
             btnChiaSeAnh.setEnabled(true);
@@ -304,7 +263,7 @@ public class HoaDonDetailActivity extends BaseActivity {
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        setHuongKhoiTong(newConfig);
+        theHoaDon.setHuongKhoiTong(newConfig);
     }
 
     @Override

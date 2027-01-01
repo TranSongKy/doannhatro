@@ -148,7 +148,7 @@ public class ChiSoDienNuocActivity extends BaseActivity {
     }
 
     private void openDialog(ChiSoDienNuoc c, @Nullable Bundle state) {
-        dialog = new ChiSoDienNuocDialog(this, manager, c, cauBao -> {
+        dialog = new ChiSoDienNuocDialog(this, manager, c, this::loadChiSo, cauBao -> {
             showMessage(cauBao);
             loadChiSo();
         });

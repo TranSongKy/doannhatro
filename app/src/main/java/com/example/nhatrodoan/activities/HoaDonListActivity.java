@@ -29,6 +29,7 @@ import java.util.List;
 public class HoaDonListActivity extends BaseActivity {
 
     private static final String KEY_KY = "ky";
+    private static final String KEY_BANG_GIA = "hopBangGia";
 
     private HoaDonManager manager;
     private HoaDonAdapter adapter;
@@ -36,6 +37,7 @@ public class HoaDonListActivity extends BaseActivity {
     private TextView tvTrong;
     private TextInputLayout tilKy;
     private MaterialAutoCompleteTextView actKy;
+    private DichVuDialog hopBangGia;
 
     /** Tháng đang xem, null là chưa biết, phải hỏi HoaDonManager. */
     private String ky;
@@ -56,8 +58,15 @@ public class HoaDonListActivity extends BaseActivity {
                 v -> getOnBackPressedDispatcher().onBackPressed());
         adapter = new HoaDonAdapter(this::onHoaDonClick);
         this.<RecyclerView>findViewById(R.id.rvHoaDon).setAdapter(adapter);
+        hopBangGia = new DichVuDialog(this, manager, () -> {
+            showMessage(getString(R.string.da_luu_bang_gia));
+            loadHoaDon();
+        }, this::onLoadError);
         if (savedInstanceState != null) {
             ky = savedInstanceState.getString(KEY_KY);
+            if (savedInstanceState.containsKey(KEY_BANG_GIA)) {
+                hopBangGia.open(savedInstanceState.getBundle(KEY_BANG_GIA));
+            }
         }
     }
 
@@ -131,7 +140,7 @@ public class HoaDonListActivity extends BaseActivity {
         } else if (HoaDon.CAN_CHOT_CHI_SO.equals(hd.getCanLamTruoc())) {
             startActivity(ChiSoDienNuocActivity.newIntent(this, hd.getKyCanLamTruoc()));
         } else {
-            showMessage(getString(R.string.loi_hoa_don_thieu_gia));
+            hopBangGia.open(null);
         }
     }
 
@@ -149,5 +158,16 @@ public class HoaDonListActivity extends BaseActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(KEY_KY, ky);
+        if (hopBangGia != null && hopBangGia.isShowing()) {
+            outState.putBundle(KEY_BANG_GIA, hopBangGia.saveState());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (hopBangGia != null) {
+            hopBangGia.dismiss();
+        }
+        super.onDestroy();
     }
 }

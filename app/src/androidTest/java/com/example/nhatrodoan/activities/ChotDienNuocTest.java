@@ -9,6 +9,7 @@ import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
@@ -161,6 +162,26 @@ public class ChotDienNuocTest {
         waitText(text(R.string.kem_tinh_lai_hoa_don, text(R.string.da_sua_chi_so, "B01", ten(2))));
         assertEquals("100 kWh × 2.091đ", 1, mau.count("ChiTietHoaDon",
                 "loaiKhoan = 'DIEN' AND chiSoCu = 1250 AND chiSoMoi = 1350 AND donGia = 2091 AND thanhTien = 209100"));
+    }
+
+    /** M7-01: sửa số lúc nhận phòng thì hộp của tháng mở lại ngay, nên câu báo phải nằm trong hộp đó. */
+    @Test
+    public void suaSoLucNhanPhong_baoTinhLaiHoaDonNgayTrongHop() {
+        mau.insertBangGiaCase();
+        mau.insertChiSo(idB01, thangTruoc(2), 1342, 318);
+        new HoaDonManager(context).insertTheoKy(idB01, thangTruoc(2), null);
+        openManChot(thangTruoc(2));
+        clickDong(text(R.string.dien_da_dung, 1250, 1342, 92));
+        clickSuaLucNhanPhong();
+        type(R.id.edtChiSoDien, "1242");
+        save();
+        String cauBao = text(R.string.kem_tinh_lai_hoa_don, text(R.string.da_sua_so_luc_nhan_phong, "B01"));
+        waitDialog(cauBao);
+        inDialog(R.id.tvCauBao).check(matches(isCompletelyDisplayed()));
+        recreateScreen();
+        waitDialog(cauBao);
+        assertEquals("100 kWh × 2.091đ", 1, mau.count("ChiTietHoaDon",
+                "loaiKhoan = 'DIEN' AND chiSoCu = 1242 AND thanhTien = 209100"));
     }
 
     /** FR38.1, FR38.2: số đã nằm trong hóa đơn của tháng sau thì không sửa được nữa. */

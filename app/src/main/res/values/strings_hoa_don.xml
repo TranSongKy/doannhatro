@@ -11,7 +11,7 @@
     <string name="du_so_lieu">Đã đủ số liệu. Chạm để lập hóa đơn.</string>
     <string name="can_lap_ky_truoc">Chưa lập tháng %1$s. Chạm để lập tháng đó trước.</string>
     <string name="can_chot_chi_so">Chưa chốt điện nước. Chạm để chốt.</string>
-    <string name="can_luu_bang_gia">Chưa có bảng giá dịch vụ.</string>
+    <string name="can_luu_bang_gia">Chưa có bảng giá dịch vụ. Chạm để nhập.</string>
     <string name="thang_chua_co_hoa_don">Tháng này chưa có hóa đơn nào.</string>
     <string name="chua_co_hoa_don">Chưa có hóa đơn nào. Phòng có hợp đồng thì mới lập được hóa đơn.</string>
 

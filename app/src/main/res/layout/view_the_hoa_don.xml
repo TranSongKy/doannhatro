@@ -136,7 +136,7 @@
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             </RelativeLayout>
 
-            <!-- Máy hẹp đang phóng to chữ thì Activity xếp dọc khối này, để số tiền không bị ngắt đôi -->
+            <!-- Máy hẹp đang phóng to chữ thì TheHoaDon xếp dọc khối này, để số tiền không bị ngắt đôi -->
             <LinearLayout
                 android:id="@+id/khoiTong"
                 android:layout_width="match_parent"
