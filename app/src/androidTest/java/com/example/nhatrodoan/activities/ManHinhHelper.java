@@ -79,18 +79,28 @@ final class ManHinhHelper {
     }
 
     static void waitText(String chu) {
-        waitUntil(() -> onView(withText(chu)).check(matches(isDisplayed())));
+        waitUntil(() -> withoutScreenshot(onView(withText(chu))).check(matches(isDisplayed())));
     }
 
     /** Lỗi có thể nằm khuất cần cuộn, nên chỉ cần nó đang được hiện. */
     static void waitVisible(int idChuoi) {
-        waitUntil(() -> onView(withText(idChuoi))
+        waitUntil(() -> withoutScreenshot(onView(withText(idChuoi)))
                 .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
     }
 
     static void waitInDialog(int idChuoi) {
-        waitUntil(() -> onView(withText(idChuoi)).inRoot(isDialog())
+        waitUntil(() -> withoutScreenshot(onView(withText(idChuoi)).inRoot(isDialog()))
                 .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+    }
+
+    /**
+     * Còn đang chờ thì chưa thấy là bình thường. Mặc định Espresso chụp màn hình mỗi lần như vậy, máy ảo chậm
+     * mất 5 giây, đủ để Snackbar hiện xong rồi tắt mà test không thấy.
+     */
+    private static ViewInteraction withoutScreenshot(ViewInteraction o) {
+        return o.withFailureHandler((loi, dieuKien) -> {
+            throw new AssertionError(loi);
+        });
     }
 
     static ViewInteraction inDialog(int id) {
