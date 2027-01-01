@@ -38,6 +38,7 @@
     <string name="cach_thu_goi_y">Lưu rồi thì không đổi được</string>
     <string name="tra_truoc">Trả trước</string>
     <string name="tra_sau">Trả sau</string>
+    <string name="tien_phong_thang_dau">Tiền phòng tháng đầu</string>
     <string name="tien_coc">Tiền cọc</string>
     <string name="tien_coc_goi_y">Không thu cọc thì nhập 0</string>
     <string name="so_xe">Số xe gửi</string>
@@ -67,6 +68,7 @@
 
     <!-- Xong việc -->
     <string name="da_lap_hop_dong">Đã lập hợp đồng phòng %1$s.</string>
+    <string name="da_lap_hop_dong_va_hoa_don">Đã lập hợp đồng và hóa đơn nhận phòng cho phòng %1$s.</string>
     <string name="da_doi_ngay_ket_thuc">Ngày kết thúc mới: %1$s.</string>
     <string name="da_doi_nguoi_dai_dien">Đã đổi người đại diện sang %1$s.</string>
     <string name="da_doi_so_xe">Đã đổi số xe thành %1$d.</string>

@@ -31,11 +31,6 @@ public class ChiTietHoaDon {
         this.thanhTien = thanhTien;
     }
 
-    /** Dòng tính theo đồng hồ. */
-    public boolean isTheoChiSo() {
-        return LOAI_DIEN.equals(loaiKhoan) || LOAI_NUOC.equals(loaiKhoan);
-    }
-
     public long getId() {
         return id;
     }

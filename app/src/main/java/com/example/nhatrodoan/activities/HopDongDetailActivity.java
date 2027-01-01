@@ -121,8 +121,11 @@ public class HopDongDetailActivity extends BaseActivity {
         loi.clear();
         setSaving(true);
         HopDong h = form.getHopDong();
-        BackgroundTask.run(this, () -> manager.insert(h, null),
-                () -> closeWithMessage(getString(R.string.da_lap_hop_dong, form.getMaPhong())),
+        Long tienPhongDaSua = form.getTienPhongDaSua();
+        // Trả trước thì hóa đơn nhận phòng được lập cùng lúc (FR49).
+        int idCauBao = form.isTraTruoc() ? R.string.da_lap_hop_dong_va_hoa_don : R.string.da_lap_hop_dong;
+        BackgroundTask.run(this, () -> manager.insert(h, tienPhongDaSua),
+                () -> closeWithMessage(getString(idCauBao, form.getMaPhong())),
                 e -> {
                     setSaving(false);
                     loi.show(e);
@@ -226,7 +229,7 @@ public class HopDongDetailActivity extends BaseActivity {
     // ----- Phần chung -----
 
     private void onLoadError(RuntimeException e) {
-        closeWithMessage(getString(UiText.getLoi(e)));
+        closeWithMessage(UiText.getCauLoi(this, e));
     }
 
     /** Dùng Toast vì màn hình này đóng ngay, Snackbar sẽ mất theo. */

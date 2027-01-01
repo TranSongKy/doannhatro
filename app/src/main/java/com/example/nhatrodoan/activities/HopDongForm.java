@@ -12,8 +12,12 @@ import com.example.nhatrodoan.models.NguoiThue;
 import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.DateField;
+import com.example.nhatrodoan.utils.DateUtils;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.FormatUtils;
+import com.example.nhatrodoan.utils.HoaDonCalculator;
+import com.example.nhatrodoan.utils.HoaDonManager;
+import com.example.nhatrodoan.utils.HoaDonText;
 import com.example.nhatrodoan.utils.HopDongManager;
 import com.example.nhatrodoan.utils.TextChangeWatcher;
 import com.example.nhatrodoan.utils.UiText;
@@ -24,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Mười ô của form lập hợp đồng ở MH08. Tách khỏi Activity để Activity chỉ lo đọc, ghi, đóng mở màn hình. */
+/** Các ô của form lập hợp đồng ở MH08. Tách khỏi Activity để Activity chỉ lo đọc, ghi, đóng mở màn hình. */
 class HopDongForm {
 
     private static final String KEY_PHONG = "idPhong";
@@ -46,6 +50,8 @@ class HopDongForm {
     private final DateField oNgayBatDau;
     private final DateField oNgayKetThuc;
     private final EditText edtGiaThue;
+    private final TextInputLayout tilTienPhongDau;
+    private final EditText edtTienPhongDau;
     private final EditText edtTienCoc;
     private final EditText edtSoXe;
     private final EditText edtChiSoDien;
@@ -71,6 +77,8 @@ class HopDongForm {
         oNgayBatDau = new DateField(khoi.findViewById(R.id.tilNgayBatDau), false);
         oNgayKetThuc = new DateField(khoi.findViewById(R.id.tilNgayKetThuc), false);
         edtGiaThue = khoi.findViewById(R.id.edtGiaThue);
+        tilTienPhongDau = khoi.findViewById(R.id.tilTienPhongDau);
+        edtTienPhongDau = khoi.findViewById(R.id.edtTienPhongDau);
         edtTienCoc = khoi.findViewById(R.id.edtTienCoc);
         edtSoXe = khoi.findViewById(R.id.edtSoXe);
         edtChiSoDien = khoi.findViewById(R.id.edtChiSoDien);
@@ -82,6 +90,7 @@ class HopDongForm {
         loi.addField(HopDongManager.TRUONG_NGAY_KET_THUC, khoi.findViewById(R.id.tilNgayKetThuc));
         loi.addField(HopDongManager.TRUONG_GIA_THUE, khoi.findViewById(R.id.tilGiaThue));
         loi.addField(HopDongManager.TRUONG_CACH_THU, khoi.findViewById(R.id.tilCachThu));
+        loi.addField(HoaDonManager.TRUONG_TIEN_PHONG, tilTienPhongDau);
         loi.addField(HopDongManager.TRUONG_TIEN_COC, khoi.findViewById(R.id.tilTienCoc));
         loi.addField(HopDongManager.TRUONG_SO_XE, khoi.findViewById(R.id.tilSoXe));
         loi.addField(HopDongManager.TRUONG_CHI_SO_DIEN, khoi.findViewById(R.id.tilChiSoDien));
@@ -90,9 +99,15 @@ class HopDongForm {
         actPhong.setOnItemClickListener((ds, dong, viTri, id) -> onPhongChosen(dsPhong.get(viTri)));
         actNguoiDaiDien.setOnItemClickListener(
                 (ds, dong, viTri, id) -> idNguoiDaiDien = dsNguoi.get(viTri).getId());
-        actCachThu.setOnItemClickListener((ds, dong, viTri, id) -> cachThu = CAC_CACH_THU[viTri]);
+        actCachThu.setOnItemClickListener((ds, dong, viTri, id) -> {
+            cachThu = CAC_CACH_THU[viTri];
+            showTienPhongDau();
+        });
         showTienDaGo(khoi.findViewById(R.id.tilGiaThue), R.string.gia_niem_yet_goi_y);
         showTienDaGo(khoi.findViewById(R.id.tilTienCoc), R.string.tien_coc_goi_y);
+        oNgayBatDau.setOnChange(this::showTienPhongDau);
+        edtGiaThue.addTextChangedListener(new TextChangeWatcher(this::showTienPhongDau));
+        edtTienPhongDau.addTextChangedListener(new TextChangeWatcher(this::showTienPhongDau));
 
         List<String> dsCachThu = new ArrayList<>();
         for (String c : CAC_CACH_THU) {
@@ -179,6 +194,31 @@ class HopDongForm {
         o.setText(tenDangChon, false);
     }
 
+    // ----- Tiền phòng tháng đầu (FR47.1, FR49) -----
+
+    /** Chỉ cần ô này khi trả trước và vào ở giữa tháng: lúc đó app lập luôn hóa đơn nhận phòng tính theo ngày. */
+    private void showTienPhongDau() {
+        HopDong h = getHopDong();
+        boolean canO = isTraTruoc() && h.getNgayBatDau() != null && h.getGiaMoi() > 0
+                && HoaDonCalculator.isTinhTheoNgay(h, DateUtils.getMonth(h.getNgayBatDau()));
+        tilTienPhongDau.setVisibility(canO ? View.VISIBLE : View.GONE);
+        if (canO) {
+            tilTienPhongDau.setHelperText(HoaDonText.getGoiYTienPhong(activity, h,
+                    DateUtils.getMonth(h.getNgayBatDau()),
+                    FormatUtils.parseNumber(edtTienPhongDau.getText().toString())));
+        }
+    }
+
+    /** null là giữ số app tính. Ô đang ẩn thì bỏ số gõ từ trước. */
+    Long getTienPhongDaSua() {
+        long daGo = FormatUtils.parseNumber(edtTienPhongDau.getText().toString());
+        return tilTienPhongDau.getVisibility() == View.VISIBLE && daGo >= 0 ? daGo : null;
+    }
+
+    boolean isTraTruoc() {
+        return HopDong.CACH_THU_TRA_TRUOC.equals(cachThu);
+    }
+
     // ----- Lấy dữ liệu đã nhập -----
 
     HopDong getHopDong() {
@@ -232,6 +272,7 @@ class HopDongForm {
         if (cachThu != null) {
             actCachThu.setText(activity.getString(UiText.getCachThu(cachThu)), false);
         }
+        showTienPhongDau();
     }
 
     void reopenCalendar() {

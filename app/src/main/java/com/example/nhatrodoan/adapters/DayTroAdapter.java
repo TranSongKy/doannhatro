@@ -81,7 +81,7 @@ public class DayTroAdapter extends RecyclerView.Adapter<DayTroAdapter.ViewHolder
     }
 
     /** Hai cột, riêng máy hẹp đang phóng to chữ thì một cột để giá không bị xuống dòng. */
-    static int getSoCot(int rongDp, float coChu) {
+    public static int getSoCot(int rongDp, float coChu) {
         return rongDp / coChu < RONG_TOI_THIEU_HAI_COT ? 1 : 2;
     }
 

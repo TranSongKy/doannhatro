@@ -1,6 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Chữ của MH10 Danh sách hóa đơn, MH11 Chi tiết hóa đơn (MD07). Để riêng cho dễ chép sang bản portion. -->
 <resources>
+    <string name="hoa_don">Hóa đơn</string>
+
+    <!-- MH10 Danh sách hóa đơn -->
+    <string name="hoa_don_cua_thang">Hóa đơn của tháng</string>
+    <string name="lap_duoc_tu_ngay">Tháng này chưa hết. Lập hóa đơn được từ ngày %1$s.</string>
+    <string name="nhom_chua_lap">Chưa lập: %1$d phòng</string>
+    <string name="nhom_da_lap">Đã lập: %1$d hóa đơn</string>
+    <string name="du_so_lieu">Đã đủ số liệu. Chạm để lập hóa đơn.</string>
+    <string name="can_lap_ky_truoc">Chưa lập tháng %1$s. Chạm để lập tháng đó trước.</string>
+    <string name="can_chot_chi_so">Chưa chốt điện nước. Chạm để chốt.</string>
+    <string name="can_luu_bang_gia">Chưa có bảng giá dịch vụ.</string>
+    <string name="thang_chua_co_hoa_don">Tháng này chưa có hóa đơn nào.</string>
+    <string name="chua_co_hoa_don">Chưa có hóa đơn nào. Phòng có hợp đồng thì mới lập được hóa đơn.</string>
+
+    <!-- Thẻ hóa đơn (MH11) -->
+    <string name="nhan_phong_thang">Nhận phòng tháng %1$s</string>
+    <string name="ngay_lap">Ngày lập</string>
+    <string name="han_dong">Hạn đóng</string>
+    <string name="tong_cong">Tổng cộng</string>
+    <string name="khoan_tien_phong">Tiền phòng</string>
+    <string name="khoan_dien">Điện</string>
+    <string name="khoan_nuoc">Nước</string>
+    <string name="khoan_internet">Internet</string>
+    <string name="khoan_rac">Rác</string>
+    <string name="khoan_gui_xe">Gửi xe</string>
+    <!-- \u00A0 là dấu cách không ngắt dòng, để số và đơn vị luôn đi liền nhau -->
+    <string name="cach_tinh_dien">%1$d → %2$d, %3$d\u00A0kWh\u00A0×\u00A0%4$s</string>
+    <string name="cach_tinh_nuoc">%1$d → %2$d, %3$d\u00A0m³\u00A0×\u00A0%4$s</string>
+    <string name="cach_tinh_gui_xe">%1$d\u00A0xe\u00A0×\u00A0%2$s</string>
+    <string name="cach_tinh_theo_ngay">Tháng %1$s, %2$s × %3$d/%4$d\u00A0ngày</string>
+    <string name="cach_tinh_thoa_thuan">Tháng %1$s, %2$d/%3$d\u00A0ngày, theo thỏa thuận</string>
+    <string name="cach_tinh_tra_truoc">Tháng %1$s, trả trước</string>
+
+    <!-- MH11 Xem trước rồi lưu -->
+    <string name="xem_truoc_hoa_don">Xem trước</string>
+    <string name="sua_tien_phong">Tiền phòng đã thỏa thuận</string>
+    <string name="tien_phong_goi_y">Ở %1$d/%2$d ngày nên app tính %3$s. Để trống nếu giữ số này.</string>
+    <string name="luu_hoa_don">Lưu hóa đơn</string>
+    <string name="da_luu_hoa_don">Đã lưu hóa đơn phòng %1$s, %2$s.</string>
+
+    <!-- MH11 Chia sẻ, xóa -->
+    <string name="chia_se_anh">Chia sẻ ảnh</string>
+    <string name="chia_se_chu">Chia sẻ dạng chữ</string>
+    <string name="chia_se_hoa_don">Chia sẻ hóa đơn</string>
+    <string name="chia_se_dong_dau">Hóa đơn phòng %1$s, %2$s</string>
+    <string name="chia_se_cap">%1$s: %2$s</string>
+    <string name="chia_se_cach_tinh">%1$s (%2$s): %3$s</string>
+    <string name="loi_tao_anh">Chưa tạo được ảnh hóa đơn. Hãy xóa bớt dữ liệu cho máy trống chỗ rồi thử lại.</string>
+    <string name="xoa_hoa_don">Xóa hóa đơn lập sai</string>
+    <string name="xoa_hoa_don_hoi">Xóa hóa đơn phòng %1$s, %2$s?</string>
+    <string name="xoa_hoa_don_giai_thich">Hóa đơn đã xóa không lấy lại được. Chỉ số điện nước đã chốt vẫn còn, nên lập lại được ngay.</string>
+    <string name="da_xoa_hoa_don">Đã xóa hóa đơn phòng %1$s, %2$s.</string>
+
     <!-- Câu lỗi -->
     <string name="loi_hoa_don_chua_het_thang">Tháng %1$s chưa hết. Lập hóa đơn được từ ngày %2$s.</string>
     <string name="loi_hoa_don_da_lap">Phòng này đã có hóa đơn tháng %1$s.</string>

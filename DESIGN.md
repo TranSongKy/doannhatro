@@ -137,14 +137,14 @@ Lưới 8dp, có nửa bước 4 và 12.
 | Mật khẩu, ngày, danh sách chọn | `.MatKhau`, `.Ngay`, `.Chon` | |
 | Ô tìm | `.TextInputLayout.Tim` | Nền trắng, có nút xóa từ khóa |
 | Nút lọc | `Widget.NhaTro.Chip.Loc` | Ô đang chọn nền xanh đậm |
-| Nhãn trạng thái | `Widget.NhaTro.TrangThai.*` | Phòng: gọi `PhongAdapter.showTrangThai()`. Hóa đơn: `.No .QuaHan .DaThu`. Hợp đồng: gọi `HopDongAdapter.showTrangThai()` với khối `view_nhan_hop_dong` (nhãn và câu "Còn 12 ngày"); còn hạn thì không có nhãn |
+| Nhãn trạng thái | `Widget.NhaTro.TrangThai.*` | Phòng: gọi `PhongAdapter.showTrangThai()`. Hóa đơn: gọi `HoaDonAdapter.showTrangThai()`, ba kiểu `.No .QuaHan .DaThu`. Hợp đồng: gọi `HopDongAdapter.showTrangThai()` với khối `view_nhan_hop_dong` (nhãn và câu "Còn 12 ngày"); còn hạn thì không có nhãn |
 | Cặp tên và giá trị | `Widget.NhaTro.ThongTin.Nhan`, `Widget.NhaTro.ThongTin` | Màn chỉ xem: tên 14sp màu phụ ở trên, giá trị 16sp ở dưới, cùng một thẻ. Mục sửa được có nút bút chì bên phải |
 | Thẻ thường | `Widget.NhaTro.Card` | Danh sách người, tài khoản: mỗi người một thẻ, tên ở dòng đầu |
 | Thẻ thống kê | `.Card.ThongKe` | Nhãn 14sp, số 28sp, một câu giải thích. Không xếp 3 thẻ giống nhau một hàng |
 | Khối dãy phòng | `.Card.DayPhong` và `DayPhongView` | Chỉ ở trang chính chủ trọ. Mái dốc 16dp (`hinh_mai_doc`) chìa ra hai bên tường 8dp. Màn đăng nhập dùng nền này với `hinh_day_tro` |
 | Thẻ nhắc | `.Card.Nhac` | Việc sắp tới hạn, chạm cả thẻ để xem. Số đếm nằm ngay trong câu, không có việc thì ẩn |
 | Thẻ phòng | `.Card.Phong` | Hai cột; về một cột khi bề ngang màn (dp) chia cỡ chữ dưới 300 (`DayTroAdapter.getSoCot`), để giá không xuống dòng. Mái phẳng 8dp, tường có mã phòng và cửa, dưới là giá và nhãn. Chạm cả thẻ. Dãy không bọc thêm thẻ bên ngoài |
-| Thẻ hóa đơn | `.Card.HoaDon` và `Widget.NhaTro.HoaDon.*` | Mái và tường như thẻ phòng; mỗi khoản một dòng, cách tính ở dưới; tổng lớn nhất |
+| Thẻ hóa đơn | `.Card.HoaDon` và `Widget.NhaTro.HoaDon.*` | Mái và tường như thẻ phòng; mỗi khoản một dòng, cách tính ở dưới; tổng lớn nhất. Dùng layout `view_the_hoa_don` và `HoaDonText`. Máy hẹp phóng to chữ thì "Tổng cộng" nằm trên số tiền |
 | Màn trống | `Widget.NhaTro.Trong` | Hình 160 × 112dp và một câu nói rõ làm gì tiếp |
 | Hộp thoại xóa | `ThemeOverlay.NhaTro.HopThoai.Xoa` | Tiêu đề hỏi đúng tên thứ bị xóa, câu dưới nói hậu quả, nút "Hủy" và "Xóa" |
 

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- focusableInTouchMode: màn nhận tiêu điểm trước, nên mới mở thì ô chọn tháng chưa sáng viền -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        app:navigationContentDescription="@string/quay_lai"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/hoa_don" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/thanhCho"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilKy"
+        style="@style/Widget.NhaTro.TextInputLayout.Chon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/cach_thuong"
+        android:layout_marginTop="@dimen/cach_vua"
+        android:hint="@string/hoa_don_cua_thang">
+
+        <!-- saveEnabled="false": Activity tự nhớ tháng đang chọn, khỏi lệch giữa chữ trong ô và danh sách -->
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/actKy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="none"
+            android:saveEnabled="false" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:id="@+id/tvTrong"
+        style="@style/Widget.NhaTro.Trong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/thang_chua_co_hoa_don"
+        android:visibility="gone"
+        app:drawableTopCompat="@drawable/hinh_chua_co_hop_dong" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvHoaDon"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/cach_vua"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/cach_thuong"
+        android:paddingBottom="@dimen/cho_nut_noi"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+</LinearLayout>

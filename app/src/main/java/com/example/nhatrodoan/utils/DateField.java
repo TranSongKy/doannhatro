@@ -21,6 +21,7 @@ public class DateField {
     /** yyyy-MM-dd, null là chưa chọn. */
     private String ngay;
     private DatePickerDialog lich;
+    private Runnable khiDoi;
 
     /** @param boTrongDuoc true thì trong lịch có thêm nút "Bỏ ngày" */
     public DateField(TextInputLayout o, boolean boTrongDuoc) {
@@ -37,6 +38,14 @@ public class DateField {
     public void setNgay(String ngay) {
         this.ngay = ngay;
         edt.setText(FormatUtils.formatDate(ngay));
+        if (khiDoi != null) {
+            khiDoi.run();
+        }
+    }
+
+    /** @param khiDoi việc cần làm mỗi khi ô có ngày khác, ví dụ tính lại tiền theo ngày */
+    public void setOnChange(Runnable khiDoi) {
+        this.khiDoi = khiDoi;
     }
 
     private void openCalendar() {

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        app:navigationContentDescription="@string/quay_lai"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/hoa_don" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/thanhCho"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/cach_thuong">
+
+            <!-- Ẩn tới khi đọc xong hóa đơn -->
+            <LinearLayout
+                android:id="@+id/khoiHoaDon"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="@dimen/be_rong_toi_da">
+
+                <include layout="@layout/view_the_hoa_don" />
+
+                <!-- Xem trước: chưa lưu gì vào máy (FR40.7) -->
+                <LinearLayout
+                    android:id="@+id/khoiXemTruoc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Chỉ hiện khi tháng đó ở không trọn (FR47.1) -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilTienPhong"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_thuong"
+                        android:hint="@string/sua_tien_phong">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edtTienPhong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone|flagNoExtractUi"
+                            android:importantForAutofill="no"
+                            android:inputType="number"
+                            android:maxLength="10"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:id="@+id/tvLoi"
+                        style="@style/Widget.NhaTro.Loi" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLuu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_thuong"
+                        android:text="@string/luu_hoa_don" />
+                </LinearLayout>
+
+                <!-- Hóa đơn đã lưu -->
+                <LinearLayout
+                    android:id="@+id/khoiDaLuu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChiaSeAnh"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_thuong"
+                        android:text="@string/chia_se_anh"
+                        app:icon="@drawable/ic_share" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChiaSeChu"
+                        style="@style/Widget.NhaTro.Button.Phu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_vua"
+                        android:text="@string/chia_se_chu"
+                        app:icon="@drawable/ic_description" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnXoa"
+                        style="@style/Widget.NhaTro.Button.Text.Xoa"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_lon"
+                        android:text="@string/xoa_hoa_don" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>
