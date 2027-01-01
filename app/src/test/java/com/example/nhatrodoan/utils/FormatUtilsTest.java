@@ -38,4 +38,12 @@ public class FormatUtilsTest {
         assertEquals(0, FormatUtils.parseMoney("1,5"));
         assertEquals(Long.MAX_VALUE, FormatUtils.parseMoney("99999999999999999999"));
     }
+
+    @Test
+    public void ngay_doiQuaLaiGiuaCsdlVaManHinh() {
+        assertEquals("31/12/2026", FormatUtils.formatDate("2026-12-31"));
+        assertEquals("05/01/2026", FormatUtils.formatDate("2026-01-05"));
+        assertEquals("", FormatUtils.formatDate(null));
+        assertEquals("2026-01-05", FormatUtils.toNgay(2026, 1, 5));
+    }
 }

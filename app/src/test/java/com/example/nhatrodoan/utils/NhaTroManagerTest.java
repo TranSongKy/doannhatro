@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.database.FakeDayTroDao;
+import com.example.nhatrodoan.database.FakeNguoiThueDao;
 import com.example.nhatrodoan.database.FakeNhaTroDb;
 import com.example.nhatrodoan.database.FakePhongDao;
 import com.example.nhatrodoan.models.DayTro;
@@ -34,7 +35,8 @@ public class NhaTroManagerTest {
         dayTroDao = new FakeDayTroDao(db);
         phongDao = new FakePhongDao(db, dayTroDao);
         session = new SessionManager();
-        manager = new NhaTroManager(db, dayTroDao, phongDao, session);
+        manager = new NhaTroManager(db, dayTroDao, phongDao,
+                new FakeNguoiThueDao(db, phongDao), session);
         loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
     }
 

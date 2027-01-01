@@ -5,8 +5,10 @@ import android.content.Context;
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.database.DatabaseHelper;
 import com.example.nhatrodoan.database.DayTroDao;
+import com.example.nhatrodoan.database.NguoiThueDao;
 import com.example.nhatrodoan.database.PhongDao;
 import com.example.nhatrodoan.models.DayTro;
+import com.example.nhatrodoan.models.NguoiThue;
 import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.models.TaiKhoan;
 
@@ -16,8 +18,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Xử lý dãy và phòng. Chỉ chủ trọ được dùng, hàm nào cũng kiểm quyền trước.
- * Dãy, phòng không nằm trong danh sách phải ghi nhật ký (FR108.1).
+ * Xử lý dãy, phòng, người thuê. Chỉ chủ trọ được dùng, hàm nào cũng kiểm quyền trước.
+ * Cả ba không nằm trong danh sách phải ghi nhật ký (FR108.1).
  */
 public class NhaTroManager {
 
@@ -26,6 +28,12 @@ public class NhaTroManager {
     public static final String TRUONG_DAY = "idDayTro";
     public static final String TRUONG_MA_PHONG = "maPhong";
     public static final String TRUONG_GIA = "giaNiemYet";
+    public static final String TRUONG_HO_TEN = "hoTen";
+    public static final String TRUONG_SO_DIEN_THOAI = "soDienThoai";
+    public static final String TRUONG_SO_GIAY_TO = "soGiayTo";
+    public static final String TRUONG_PHONG = "idPhong";
+    public static final String TRUONG_NGAY_VAO = "ngayVao";
+    public static final String TRUONG_NGAY_ROI = "ngayRoi";
 
     /** 100 triệu đồng một tháng. Chặn trường hợp gõ thừa nhiều số 0. */
     public static final long GIA_TOI_DA = 100_000_000L;
@@ -33,6 +41,7 @@ public class NhaTroManager {
     private final DatabaseHelper dbHelper;
     private final DayTroDao dayTroDao;
     private final PhongDao phongDao;
+    private final NguoiThueDao nguoiThueDao;
     private final SessionManager session;
 
     public NhaTroManager(Context context) {
@@ -40,15 +49,17 @@ public class NhaTroManager {
     }
 
     private NhaTroManager(DatabaseHelper dbHelper, SessionManager session) {
-        this(dbHelper, new DayTroDao(dbHelper), new PhongDao(dbHelper), session);
+        this(dbHelper, new DayTroDao(dbHelper), new PhongDao(dbHelper),
+                new NguoiThueDao(dbHelper), session);
     }
 
     /** Unit test dùng hàm tạo này để đưa DAO giả vào. */
     NhaTroManager(DatabaseHelper dbHelper, DayTroDao dayTroDao, PhongDao phongDao,
-                  SessionManager session) {
+                  NguoiThueDao nguoiThueDao, SessionManager session) {
         this.dbHelper = dbHelper;
         this.dayTroDao = dayTroDao;
         this.phongDao = phongDao;
+        this.nguoiThueDao = nguoiThueDao;
         this.session = session;
     }
 
@@ -183,6 +194,99 @@ public class NhaTroManager {
         });
     }
 
+    // ----- Người thuê (FR11, FR13) -----
+
+    /**
+     * Người thuê có tên, số điện thoại hoặc mã phòng chứa từ khóa.
+     * Người đang ở đứng trước, người đã rời đứng sau (FR13.1).
+     *
+     * @param tuKhoa rỗng là lấy tất cả
+     */
+    public List<NguoiThue> searchNguoiThue(String tuKhoa) {
+        requireChuTro();
+        List<NguoiThue> ketQua = new ArrayList<>();
+        for (NguoiThue n : nguoiThueDao.getAll()) {
+            if (contains(n.getHoTen(), tuKhoa) || contains(n.getSoDienThoai(), tuKhoa)
+                    || contains(n.getMaPhong(), tuKhoa)) {
+                ketQua.add(n);
+            }
+        }
+        return ketQua;
+    }
+
+    public NguoiThue getNguoiThue(long id) {
+        requireChuTro();
+        return requireNguoiThue(id);
+    }
+
+    /** Thêm người thuê khi id = 0, ngược lại là sửa. */
+    public void saveNguoiThue(NguoiThue n) {
+        requireChuTro();
+        requireNhapDu(n);
+        dbHelper.runInTransaction(() -> {
+            requirePhong(n.getIdPhong());
+            if (n.getId() == 0) {
+                nguoiThueDao.insert(n);
+            } else {
+                requireNguoiDaiDienOLai(n);
+                nguoiThueDao.update(n);
+            }
+        });
+    }
+
+    /** Chỉ xóa người chưa từng đứng tên hợp đồng, chưa gửi sự cố, chưa có tài khoản (FR11.1). */
+    public void deleteNguoiThue(long id) {
+        requireChuTro();
+        dbHelper.runInTransaction(() -> {
+            if (nguoiThueDao.hasHopDong(id)) {
+                throw new StateException(R.string.loi_xoa_nguoi_thue_co_hop_dong);
+            }
+            // Ai gửi sự cố cũng có tài khoản, nên kiểm sự cố trước để báo lý do sát hơn.
+            if (nguoiThueDao.hasSuCo(id)) {
+                throw new StateException(R.string.loi_xoa_nguoi_thue_co_su_co);
+            }
+            if (nguoiThueDao.hasTaiKhoan(id)) {
+                throw new StateException(R.string.loi_xoa_nguoi_thue_co_tai_khoan);
+            }
+            nguoiThueDao.delete(id);
+        });
+    }
+
+    /** KT1 và KT4. Cắt luôn khoảng trắng thừa ở hai đầu. */
+    private static void requireNhapDu(NguoiThue n) {
+        n.setHoTen(InputValidator.requireText(
+                n.getHoTen(), TRUONG_HO_TEN, R.string.loi_thieu_ho_ten));
+        n.setSoDienThoai(InputValidator.requireText(
+                n.getSoDienThoai(), TRUONG_SO_DIEN_THOAI, R.string.loi_thieu_so_dien_thoai));
+        n.setSoGiayTo(InputValidator.requireText(
+                n.getSoGiayTo(), TRUONG_SO_GIAY_TO, R.string.loi_thieu_so_giay_to));
+        if (n.getIdPhong() == 0) {
+            throw new InputException(TRUONG_PHONG, R.string.loi_thieu_phong);
+        }
+        InputValidator.requireText(n.getNgayVao(), TRUONG_NGAY_VAO, R.string.loi_thieu_ngay_vao);
+        if (n.isDaRoi()) {
+            InputValidator.requireDateOrder(n.getNgayVao(), n.getNgayRoi(), true,
+                    TRUONG_NGAY_ROI, R.string.loi_ngay_roi_truoc_ngay_vao);
+        }
+    }
+
+    /**
+     * Người đang đứng tên hợp đồng còn hiệu lực thì chưa ghi được ngày rời (FR11.2) và chưa chuyển
+     * được phòng, vì người đại diện phải đang ở đúng phòng của hợp đồng (KT7).
+     */
+    private void requireNguoiDaiDienOLai(NguoiThue dangLuu) {
+        NguoiThue hienTai = requireNguoiThue(dangLuu.getId());
+        if (!nguoiThueDao.hasHopDongConHieuLuc(dangLuu.getId())) {
+            return;
+        }
+        if (dangLuu.isDaRoi()) {
+            throw new StateException(R.string.loi_roi_khi_dang_dung_ten);
+        }
+        if (dangLuu.getIdPhong() != hienTai.getIdPhong()) {
+            throw new StateException(R.string.loi_chuyen_phong_khi_dang_dung_ten);
+        }
+    }
+
     // ----- Hàm phụ -----
 
     private void requireChuTro() {
@@ -195,6 +299,14 @@ public class NhaTroManager {
             throw new StateException(R.string.loi_khong_tim_thay_phong);
         }
         return p;
+    }
+
+    private NguoiThue requireNguoiThue(long id) {
+        NguoiThue n = nguoiThueDao.getById(id);
+        if (n == null) {
+            throw new StateException(R.string.loi_khong_tim_thay_nguoi_thue);
+        }
+        return n;
     }
 
     private void requireDayTro(long id) {

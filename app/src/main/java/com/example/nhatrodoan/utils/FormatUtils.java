@@ -4,7 +4,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/** Đổi qua lại giữa số tiền và chữ trên màn hình (NFR08). */
+/** Đổi qua lại giữa số tiền, ngày và chữ trên màn hình (NFR08). */
 public final class FormatUtils {
 
     /** Nhiều chữ số hơn mức này thì kiểu long không chứa nổi. */
@@ -33,5 +33,22 @@ public final class FormatUtils {
             return 0;
         }
         return so.length() > SO_CHU_SO_TOI_DA ? Long.MAX_VALUE : Long.parseLong(so);
+    }
+
+    /** 2026-12-31 thành 31/12/2026. null thành chuỗi rỗng. */
+    public static String formatDate(String ngay) {
+        if (ngay == null) {
+            return "";
+        }
+        return ngay.substring(8) + "/" + ngay.substring(5, 7) + "/" + ngay.substring(0, 4);
+    }
+
+    /**
+     * Ghép thành dạng lưu trong CSDL, ví dụ 2026-01-05. Phải có số 0 ở đầu thì so hai ngày
+     * theo bảng chữ cái mới đúng là so theo thời gian. Tháng ở đây đếm từ 1.
+     */
+    public static String toNgay(int nam, int thang, int ngay) {
+        // Locale.US để luôn ra chữ số 0-9, dù máy đang đặt ngôn ngữ nào.
+        return String.format(Locale.US, "%04d-%02d-%02d", nam, thang, ngay);
     }
 }
