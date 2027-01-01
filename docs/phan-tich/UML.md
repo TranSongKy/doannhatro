@@ -645,8 +645,8 @@ sequenceDiagram
 1. Đọc ở `onStart()` chứ không ở `onCreate()`, để sửa phòng hay hợp đồng xong quay lại thì số liệu luôn mới.
 2. Từ khóa rỗng và trạng thái null nghĩa là lấy mọi dãy, mọi phòng. Trang chính dùng lại hàm của MH03, không cần hàm đọc riêng.
 3. Ba số phòng đếm ngay trên danh sách vừa đọc, nên luôn khớp với số cửa trên hình.
-4. Sai vai trò thì bị từ chối và báo lỗi như SQ3, không vẽ lại. Tổng nợ và biểu đồ (FR68.2, FR68.4) thêm ở MD10.
-5. Hai lần đọc là hai việc riêng ở luồng nền, việc nào xong thì hiện phần đó. Lời nhắc chốt điện nước (FR105.1) là lần đọc thứ ba, cùng cách làm: `HoaDonManager.getNhacChot()` rồi `showNhacChot()`, không vẽ lại. Không có hợp đồng nào sắp hết hạn thì ẩn thẻ nhắc (FR68.3).
+4. Sai vai trò thì bị từ chối và báo lỗi như SQ3, không vẽ lại. Biểu đồ (FR68.4) thêm ở MD10.
+5. Hai lần đọc là hai việc riêng ở luồng nền, việc nào xong thì hiện phần đó. Lời nhắc chốt điện nước (FR105.1) là lần đọc thứ ba, cùng cách làm: `HoaDonManager.getNhacChot()` rồi `showNhacChot()`, không vẽ lại. Khách nợ quá hạn (FR68.2) là lần đọc thứ tư: `ThuTienManager.getHoaDonConNo()` rồi `showNo()`. Không có hợp đồng nào sắp hết hạn thì ẩn thẻ nhắc (FR68.3).
 
 ## 3. Class diagram
 
@@ -811,13 +811,13 @@ classDiagram
 
 - **Hình thoi đặc** giữa HoaDon và ChiTietHoaDon là quan hệ hợp thành: xóa hóa đơn thì các dòng mất theo, dòng không tồn tại riêng được. Các quan hệ khác là liên kết thường.
 - Hóa đơn nhận phòng chỉ có 1 dòng tiền phòng, hóa đơn theo kỳ có 6 dòng, hóa đơn cuối có 5 hoặc 6 dòng.
-- Khi đọc một hóa đơn, `HoaDonDao` nạp kèm danh sách dòng vào đối tượng HoaDon. Danh sách này thể hiện quan hệ hợp thành trên hình, không phải cột trong bảng. Các lần thanh toán thì mới cộng thành `daThu`, danh sách từng lần đọc ở MD08.
+- Khi đọc một hóa đơn, `HoaDonDao` nạp kèm danh sách dòng vào đối tượng HoaDon. Danh sách này thể hiện quan hệ hợp thành trên hình, không phải cột trong bảng. Các lần thanh toán thì mới cộng thành `daThu`, danh sách từng lần đọc riêng bằng `ThuTienManager.getThanhToan()`.
 
 ### 3.2 CD2a. Màn hình của chủ trọ và lớp xử lý
 
 Mũi tên nét đứt là "dùng". Hàm của các lớp Manager ghi ở CD2c.
 
-**Ảnh:** `uml/CD2a.png`. DayTroAdapter tạo PhongAdapter để hiện các phòng trong từng dãy. MH08, MH10, MH11, MH12 còn dùng CongNguoiThueManager khi người đăng nhập là người thuê, vẽ ở CD2b. ChuTroMainActivity lấy lời nhắc ngày chốt từ HoaDonManager, vì phải đếm phòng chưa chốt. ConfirmDeleteDialog chỉ hỏi lại, việc xóa do Activity truyền vào nên hộp này không gọi Manager nào. DayPhongView (package `utils`) kế thừa LinearLayout, đọc DayTro và Phong ở CD1 để vẽ mỗi phòng một hình cửa (FR68.1), PhongAdapter dùng lại hàm chọn hình cửa của lớp này. HopDongForm là phần nhập khi lập hợp đồng, HopDongDialog là hộp gia hạn, đổi giá, đổi người đại diện, đổi số xe, tách ra để HopDongDetailActivity không quá dài. HopDongDialog dùng lại các hàm tĩnh của HopDongForm, HopDongAdapter dùng lại hàm hiện nhãn màu của PhongAdapter. ChiSoDienNuocActivity, ChiSoDienNuocDialog và DichVuDialog cũng gọi vài hàm tĩnh của HopDongForm, HoaDonAdapter, ChiTietHoaDonAdapter và HopDongForm lấy chữ từ HoaDonText, không vẽ dây để hình đỡ rối. HoaDonDetailActivity dùng lại hàm hiện nhãn màu của HoaDonAdapter.
+**Ảnh:** `uml/CD2a.png`. DayTroAdapter tạo PhongAdapter để hiện các phòng trong từng dãy. MH08, MH10, MH11, MH12 còn dùng CongNguoiThueManager khi người đăng nhập là người thuê, vẽ ở CD2b. ChuTroMainActivity lấy lời nhắc ngày chốt từ HoaDonManager, vì phải đếm phòng chưa chốt. ConfirmDeleteDialog chỉ hỏi lại, việc xóa do Activity truyền vào nên hộp này không gọi Manager nào. DayPhongView (package `utils`) kế thừa LinearLayout, đọc DayTro và Phong ở CD1 để vẽ mỗi phòng một hình cửa (FR68.1), PhongAdapter dùng lại hàm chọn hình cửa của lớp này. HopDongForm là phần nhập khi lập hợp đồng, HopDongDialog là hộp gia hạn, đổi giá, đổi người đại diện, đổi số xe, tách ra để HopDongDetailActivity không quá dài. HopDongDialog dùng lại các hàm tĩnh của HopDongForm, HopDongAdapter dùng lại hàm hiện nhãn màu của PhongAdapter. ChiSoDienNuocActivity, ChiSoDienNuocDialog, ThuTienDialog và DichVuDialog cũng gọi vài hàm tĩnh của HopDongForm, HoaDonAdapter, CongNoAdapter, ChiTietHoaDonAdapter và HopDongForm lấy chữ từ HoaDonText, không vẽ dây để hình đỡ rối. TheHoaDon đổ dữ liệu vào thẻ hóa đơn, dùng cho cả thẻ trên màn hình lẫn thẻ vẽ thành ảnh, và dùng lại hàm hiện nhãn màu của HoaDonAdapter. ThuTienDialog là hộp ghi một lần thu (FR58). HoaDonListActivity có hai cách xem: theo tháng dùng HoaDonAdapter, nợ quá hạn dùng CongNoAdapter (FR63), và mở DichVuDialog khi phòng chưa lập được hóa đơn vì thiếu đơn giá.
 
 <!-- CD2a -->
 ```mermaid
@@ -833,6 +833,7 @@ classDiagram
     -openDanhSachHopDong() void
     -showNhacChot(NhacChot nhac) void
     -openChotDienNuoc(String ky) void
+    -showNo(List~HoaDon~ ds) void
   }
   class PhongListActivity {
     +onConfigurationChanged(Configuration cauHinh) void
@@ -860,6 +861,8 @@ classDiagram
   class HoaDonAdapter
   <<adapter>> HoaDonAdapter
   HoaDonAdapter : +showTrangThai(TextView nhan, HoaDon hd) void$
+  class CongNoAdapter
+  <<adapter>> CongNoAdapter
   class ChiTietHoaDonAdapter
   <<adapter>> ChiTietHoaDonAdapter
   class ThanhToanAdapter
@@ -887,9 +890,10 @@ classDiagram
   ChiSoDienNuocAdapter <.. ChiSoDienNuocActivity
   ChiSoDienNuocActivity ..> HoaDonManager
   HoaDonAdapter <.. HoaDonListActivity
+  CongNoAdapter <.. HoaDonListActivity
   HoaDonListActivity ..> HoaDonManager
   HoaDonListActivity ..> ThuTienManager
-  ChiTietHoaDonAdapter <.. HoaDonDetailActivity
+  ChiTietHoaDonAdapter <.. TheHoaDon
   ThanhToanAdapter <.. HoaDonDetailActivity
   HoaDonDetailActivity ..> HoaDonManager
   HoaDonDetailActivity ..> ThuTienManager
@@ -929,7 +933,14 @@ classDiagram
   HoaDonDetailActivity ..> HoaDonText
   HoaDonDetailActivity ..> HoaDonImage
   HoaDonDetailActivity ..> ConfirmDeleteDialog
-  HoaDonDetailActivity ..> HoaDonAdapter
+  HoaDonListActivity ..> DichVuDialog
+  class TheHoaDon
+  HoaDonDetailActivity ..> TheHoaDon
+  TheHoaDon ..> HoaDonAdapter
+  TheHoaDon ..> HoaDonText
+  class ThuTienDialog
+  HoaDonDetailActivity ..> ThuTienDialog
+  ThuTienDialog ..> ThuTienManager
 ```
 
 ### 3.3 CD2b. Màn hình đăng nhập, Admin và người thuê
@@ -949,7 +960,10 @@ classDiagram
   }
   class HopDongDetailActivity
   class HoaDonListActivity {
+    ~newIntentXemNo(Context context) Intent$
     -loadHoaDon() void
+    -loadNo() void
+    -showNo(List~HoaDon~ ds) void
     -onHoaDonClick(HoaDon hd) void
     -showMessage(String cauBao) void
   }
@@ -958,6 +972,9 @@ classDiagram
     ~newIntentXem(Context context, long idHoaDon) Intent$
     -loadHoaDon(Consumer~HoaDon~ khiXong) void
     -onSaveClick() void
+    -showHopThuTien(Bundle state) void
+    -confirmXoaLanThu(ThanhToan tt) void
+    -onThuTienChanged(String viecVuaLam) void
     -shareChu() void
     -shareAnh() void
     -confirmDelete() void
@@ -989,7 +1006,10 @@ classDiagram
   HopDongDetailActivity ..> CongNguoiThueManager
   HoaDonAdapter <.. HoaDonListActivity
   HoaDonListActivity ..> CongNguoiThueManager
-  ChiTietHoaDonAdapter <.. HoaDonDetailActivity
+  ChiTietHoaDonAdapter <.. TheHoaDon
+  class TheHoaDon
+  HoaDonDetailActivity ..> TheHoaDon
+  TheHoaDon ..> HoaDonAdapter
   ThanhToanAdapter <.. HoaDonDetailActivity
   HoaDonDetailActivity ..> CongNguoiThueManager
   SuCoAdapter <.. SuCoActivity
@@ -1127,12 +1147,13 @@ classDiagram
     +delete(long id) void
     ~setTienPhongDaSua(HoaDon hd, Long tienPhong) void$
     ~getTenHoaDon(HoaDon hd) String$
+    ~setHopDong(List~HoaDon~ ds, List~HopDong~ dsHopDong) void$
   }
   class ThuTienManager {
     +insert(ThanhToan t) void
     +delete(long id) void
+    +getThanhToan(long idHoaDon) List~ThanhToan~
     +getHoaDonConNo() List~HoaDon~
-    +getTongNo() long
     +getDoanhThuNam(int nam) long[]
   }
   class CongNguoiThueManager {
@@ -1164,6 +1185,8 @@ classDiagram
     +calcKhoanGiam(long tienPhongNgayConLai, long conLai) long$
     +calcConLai(HoaDon hd) long$
     +calcCanHoan(HoaDon hd) long$
+    +calcTongNo(List~HoaDon~ ds) long$
+    +countPhong(List~HoaDon~ ds) int$
     +calcCanHoanConLai(List~HoaDon~ ds) long$
     +calcCocConLai(HopDong h, List~HoaDon~ ds) long$
     +getTrangThaiThu(HopDong h, HoaDon hd, String homNay) String$
@@ -1175,6 +1198,7 @@ classDiagram
     +getTenKhoan(String loaiKhoan) int$
     +getCachTinh(Context context, HoaDon hd, ChiTietHoaDon ct) String$
     +getGoiYTienPhong(Context context, HopDong h, String thang, long daGo) String$
+    +getDaDongMotPhan(Context context, HoaDon hd) String$
     +buildShareText(Context context, HoaDon hd, String tenNhaTro) String$
   }
   class HoaDonImage {
@@ -1214,6 +1238,7 @@ classDiagram
   }
   HoaDonManager ..> NhacChot
   HopDongManager ..> HoaDonManager
+  ThuTienManager ..> HoaDonManager
   HoaDonText ..> HoaDonCalculator
 ```
 
@@ -1222,11 +1247,11 @@ classDiagram
 | InputValidator | `requireText()`, `requirePassword()`, `requirePositive()`, `requireNotNegative()`, `requireDateOrder()` | Kiểm nhập liệu KT1 đến KT5 (FR73). KT6 kiểm trong HoaDonManager, KT7 trong HopDongManager vì phải đọc CSDL |
 | DateUtils | `today()`, `countDays()`, `getMonth()`, `getNextMonth()`, `getPreviousMonth()`, `getSoNgayTrongThang()` | Cả app lấy ngày hôm nay ở đúng hàm `today()`. Tính số ngày giữa hai ngày, tháng của một ngày, tháng kế tiếp, tháng liền trước, số ngày của một tháng. Không dùng class Android |
 | FormatUtils | `formatMoney()`, `parseMoney()`, `parseNumber()`, `formatDate()`, `formatMonth()`, `toNgay()` | Hiện 2.692.372đ và 31/12/2026 (NFR08), đổi chữ đã gõ thành số tiền, ghép năm, tháng, ngày chọn trong lịch thành 2026-12-31 để lưu. `toNgay(Calendar)` cho ngày hôm nay, `DateUtils.today()` gọi hàm này. `parseNumber()` trả về -1 khi ô để trống, để phân biệt với số 0 |
-| DateField | `getNgay()`, `setNgay()`, `setOnChange()`, `reopenCalendar()`, `closeCalendar()` | Ô ngày trên form: chạm vào thì mở lịch, không gõ tay. `setOnChange()` để tính lại tiền phòng tháng đầu khi đổi ngày. Dùng ở MH06, MH08 |
+| DateField | `getNgay()`, `setNgay()`, `setOnChange()`, `reopenCalendar()`, `closeCalendar()` | Ô ngày trên form: chạm vào thì mở lịch, không gõ tay. `setOnChange()` để tính lại tiền phòng tháng đầu khi đổi ngày. Dùng ở MH06, MH08, MH11 |
 | BackgroundTask | `load()`, `run()` | Chạy việc đọc, ghi CSDL ở luồng nền rồi trả kết quả về luồng giao diện, để màn hình không đơ |
 | InputException, StateException | `getIdThongBao()`, `getThamSo()`, `getTruong()` (chỉ InputException) | Kế thừa IllegalArgumentException và IllegalStateException, mang theo câu thông báo và các giá trị điền vào câu, ví dụ chỉ số cũ (FR35.3). InputException còn cho biết ô nào sai |
 | FormErrors | `addField()`, `show()`, `clear()` | Đặt câu lỗi ngay dưới ô bị sai |
-| UiText | `getVaiTro()`, `getTrangThai()`, `getCachThu()`, `getLoi()`, `getCauLoi()` | Đổi mã trong CSDL và ngoại lệ thành câu tiếng Việt trong `strings.xml` |
+| UiText | `getVaiTro()`, `getTrangThai()`, `getCachThu()`, `getHinhThuc()`, `getLoi()`, `getCauLoi()` | Đổi mã trong CSDL và ngoại lệ thành câu tiếng Việt trong `strings.xml` |
 | TextChangeWatcher | `afterTextChanged()` | Chạy một việc mỗi khi chữ trong ô đổi: tìm khi đang gõ, hiện lại số tiền dưới ô giá |
 
 Các lớp trong bảng này không vẽ trên CD2c vì nhỏ và dùng ở nhiều nơi. `updateTrangThai()`, `resetPassword()` và `TaiKhoanActivity.onToggleClick()` viết ở MD13. Các hàm sự cố của NhaTroManager viết ở MD11. Mức giá tối đa ở KT5 là hằng số `GIA_TOI_DA` của NhaTroManager, HopDongManager dùng cùng mức này cho giá thuê, HoaDonManager dùng cho đơn giá dịch vụ.
@@ -1234,6 +1259,8 @@ Các lớp trong bảng này không vẽ trên CD2c vì nhỏ và dùng ở nhi�
 Với HopDongManager, `insert()` lưu hợp đồng trả trước kèm luôn hóa đơn nhận phòng trong một transaction (FR49), nên dùng lại `setTienPhongDaSua()` và `getTenHoaDon()` của HoaDonManager. Tham số tiền phòng là số chủ trọ đã sửa, null thì lấy số app tính (FR47.1). `finish()` viết ở MD09. `getThangCoTheDoiGia()` đọc hóa đơn rồi trả về các tháng chọn được khi đổi giá (FR22.2). `requireDoiThangDuoc()` chặn dời tháng khi giá đang áp dụng chưa lên hóa đơn, trừ khi giá mới bằng giá trước (FR22.1).
 
 Với HoaDonManager, code đã có phần bảng giá, chỉ số và hóa đơn theo kỳ. `previewCuoi()`, `calcTienPhongNgayConLai()` và `insertCuoi()` viết ở MD09. `updateChiSo()` và `updateChiSoBanDau()` trả về true khi có hóa đơn vừa được tính lại (FR38.3). `getHoaDonTheoKy()` trả về cả phòng chưa lập lẫn đã lập hóa đơn. `insertTheoKy()` không nhận bản xem trước mà tính lại từ CSDL, chỉ lấy tiền phòng đã sửa từ màn hình, rồi trả về mã hóa đơn. `getChiSoTheoKy()` trả về cả phòng chưa chốt lẫn đã chốt, kèm số cũ. HoaDonCalculator là lớp chỉ có hàm tĩnh, `calcKhoanGiam()`, `calcCanHoanConLai()` và `calcCocConLai()` viết ở MD09. `getTrangThaiThu()` nhận ngày hôm nay từ ngoài truyền vào để JUnit thử được nhiều ngày.
+
+Với ThuTienManager, `insert()` đọc lại số còn lại ngay trong transaction nên không thu quá được, kể cả khi bấm hai lần (FR58). `getHoaDonConNo()` trả về hóa đơn đã qua hạn mà chưa thu đủ (FR63). Tổng nợ và số phòng nợ tính từ chính danh sách đó bằng `calcTongNo()` và `countPhong()` của HoaDonCalculator, nên chỉ đọc CSDL một lần. `setHopDong()` của HoaDonManager gắn hợp đồng vào từng hóa đơn, hai Manager dùng chung. `getDoanhThuNam()` viết ở MD10.
 
 Hai lớp phục vụ chia sẻ hóa đơn (FR57). `HoaDonText` soạn chữ, thẻ trên màn hình và bản chia sẻ dạng chữ cùng lấy ở đây nên luôn khớp nhau. `HoaDonImage` vẽ khối hóa đơn thành ảnh ở luồng giao diện, lưu thành tệp PNG ở luồng nền, rồi trả về địa chỉ qua FileProvider của AndroidX (khai trong AndroidManifest) để ứng dụng khác được phép đọc đúng ảnh đó.
 
@@ -1250,7 +1277,7 @@ Mỗi bảng một DAO. Hình ghi các hàm chính.
 
 `NguoiThueDao` cũng vậy: `getAll()` rồi lọc trong NhaTroManager. Các hàm `has...()` kiểm điều kiện xóa, ghi ngày rời và chuyển phòng (FR11.1, FR11.2), nên NhaTroManager không cần TaiKhoanDao. `getDangOChuaCoTaiKhoan()` chỉ đọc mã, họ tên và phòng, vì Admin không được xem số điện thoại và số giấy tờ. `getDangOByPhong()` để chọn người đại diện (KT7). `getConHieuLuc()` và `getByNguoiDaiDien()` của HopDongDao viết khi MD09 hoặc MD12 cần.
 
-`ChiSoDienNuocDao` đọc cả chuỗi tháng để HoaDonManager ghép chỉ số cũ, `delete()` viết khi module sau cần. `HopDongDao.updateChiSoBanDau()` tách riêng để sửa hợp đồng bình thường không đụng tới hai chỉ số ban đầu. `HoaDonDao` tự gọi `ChiTietHoaDonDao` để đọc và ghi các dòng, nên Manager chỉ làm việc với HoaDonDao. `getByIdAndNguoiDaiDien()` viết ở MD12. `CauHinhDao` mới có `get()`, mới đọc tên nhà trọ và ngày chốt, phần còn lại viết ở MD13.
+`ChiSoDienNuocDao` đọc cả chuỗi tháng để HoaDonManager ghép chỉ số cũ, `delete()` viết khi module sau cần. `HopDongDao.updateChiSoBanDau()` tách riêng để sửa hợp đồng bình thường không đụng tới hai chỉ số ban đầu. `HoaDonDao` tự gọi `ChiTietHoaDonDao` để đọc và ghi các dòng, nên Manager chỉ làm việc với HoaDonDao. `getByIdAndNguoiDaiDien()` viết ở MD12, `ThanhToanDao.sumByNgayTra()` viết ở MD10. `CauHinhDao` mới có `get()`, mới đọc tên nhà trọ và ngày chốt, phần còn lại viết ở MD13.
 
 **Ảnh:** `uml/CD2d.png`. DatabaseHelper kế thừa SQLiteOpenHelper có sẵn của Android.
 
@@ -1296,8 +1323,9 @@ classDiagram
   }
   class ThanhToanDao {
     +getByHoaDon(long idHoaDon) List~ThanhToan~
+    +getById(long id) ThanhToan
     +sumByNgayTra(String tu, String den) long
-    +insert(ThanhToan t) long
+    +insert(ThanhToan t) void
     +delete(long id) void
   }
   class ChiSoDienNuocDao {
@@ -1387,7 +1415,7 @@ classDiagram
 | NhaTroManager | DayTroDao, PhongDao, NguoiThueDao, SuCoDao |
 | HopDongManager | HopDongDao, HoaDonDao, NguoiThueDao, PhongDao |
 | HoaDonManager | HoaDonDao, ChiSoDienNuocDao, DichVuDao, HopDongDao, CauHinhDao |
-| ThuTienManager | ThanhToanDao, HoaDonDao, HopDongDao, PhongDao |
+| ThuTienManager | ThanhToanDao, HoaDonDao, HopDongDao |
 | CongNguoiThueManager | NguoiThueDao, PhongDao, HopDongDao, HoaDonDao, SuCoDao |
 | NhatKyLogger | NhatKyHoatDongDao |
 | HoaDonDao | ChiTietHoaDonDao |
@@ -1409,7 +1437,7 @@ classDiagram
 | MH07 Danh sách hợp đồng | HopDongListActivity | HopDongAdapter | HopDongManager |
 | MH08 Chi tiết hợp đồng | HopDongDetailActivity | Không | HopDongManager, NhaTroManager, HoaDonManager, CongNguoiThueManager |
 | MH09 Chốt điện nước | ChiSoDienNuocActivity | ChiSoDienNuocAdapter | HoaDonManager |
-| MH10 Danh sách hóa đơn | HoaDonListActivity | HoaDonAdapter | HoaDonManager, ThuTienManager, CongNguoiThueManager |
+| MH10 Danh sách hóa đơn | HoaDonListActivity | HoaDonAdapter, CongNoAdapter | HoaDonManager, ThuTienManager, CongNguoiThueManager |
 | MH11 Chi tiết hóa đơn, thu tiền | HoaDonDetailActivity | ChiTietHoaDonAdapter, ThanhToanAdapter | HoaDonManager, ThuTienManager, CongNguoiThueManager |
 | MH12 Sự cố | SuCoActivity | SuCoAdapter | NhaTroManager, CongNguoiThueManager |
 | MH13 Trang chính người thuê | NguoiThueMainActivity | Không | CongNguoiThueManager |
@@ -1417,9 +1445,9 @@ classDiagram
 | MH15 Tài khoản | TaiKhoanActivity | TaiKhoanAdapter | TaiKhoanManager |
 | MH16 Cấu hình và sao lưu | CauHinhActivity | Không | HeThongManager |
 
-Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14), `TaiKhoanDialog` (tạo tài khoản, sửa vai trò, MH15), `DayTroDialog` (thêm, sửa dãy, MH03), `ConfirmDeleteDialog` (hỏi lại trước khi xóa, MH03, MH04, MH06, MH08, MH11), `HopDongDialog` (gia hạn, đổi giá, đổi người đại diện, đổi số xe, MH08), `ChiSoDienNuocDialog` (chốt và sửa chỉ số, MH09) và `DichVuDialog` (bảng giá, MH02). Các hộp thoại nhỏ khác như ghi thanh toán, nhập ngày trả phòng dựng ngay trong Activity.
+Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14), `TaiKhoanDialog` (tạo tài khoản, sửa vai trò, MH15), `DayTroDialog` (thêm, sửa dãy, MH03), `ConfirmDeleteDialog` (hỏi lại trước khi xóa, MH03, MH04, MH06, MH08, MH11), `HopDongDialog` (gia hạn, đổi giá, đổi người đại diện, đổi số xe, MH08), `ChiSoDienNuocDialog` (chốt và sửa chỉ số, MH09) `ThuTienDialog` (ghi một lần thu, MH11) và `DichVuDialog` (bảng giá, MH02, MH10). Các hộp thoại nhỏ khác như nhập ngày trả phòng dựng ngay trong Activity.
 
-Mỗi màn hình là một `Activity`, không dùng `Fragment`, để luồng chuyển trang dễ giải thích. Khi chia sẻ hóa đơn dạng ảnh, `HoaDonDetailActivity` đưa khối hóa đơn đang hiện cho `HoaDonImage`, dạng chữ lấy từ `HoaDonText.buildShareText()`.
+Mỗi màn hình là một `Activity`, không dùng `Fragment`, để luồng chuyển trang dễ giải thích. Khi chia sẻ hóa đơn dạng ảnh, `HoaDonDetailActivity` lấy một thẻ dựng riêng từ `TheHoaDon.createKhoiAnh()`, luôn nền sáng và không có nhãn nợ, đưa cho `HoaDonImage` vẽ, dạng chữ lấy từ `HoaDonText.buildShareText()`.
 
 ## 4. ERD và từ điển dữ liệu
 
@@ -1731,8 +1759,8 @@ Thứ tự code: phân quyền, các module chủ trọ, người thuê, rồi A
 | 4. MD04 Hợp đồng | UC14, UC15, UC16, UC17 | HopDongListActivity, HopDongDetailActivity, HopDongForm, HopDongDialog, HopDongManager | HopDong | MD02, MD03 |
 | 5. MD05 Bảng giá | UC20 | DichVuDialog, HoaDonManager | DichVu | MD01 |
 | 6. MD06 Chốt điện nước | UC21, UC22 | ChiSoDienNuocActivity, ChiSoDienNuocDialog, HoaDonManager, NhacChot | ChiSoDienNuoc | MD04 |
-| 7. MD07 Hóa đơn | UC23, UC24, UC25 | HoaDonListActivity, HoaDonDetailActivity, HoaDonManager, HoaDonCalculator, HoaDonText, HoaDonImage | HoaDon, ChiTietHoaDon | MD04, MD05, MD06 |
-| 8. MD08 Thu tiền | UC26, UC29, UC30 | HoaDonDetailActivity, ThuTienManager | ThanhToan | MD07 |
+| 7. MD07 Hóa đơn | UC23, UC24, UC25 | HoaDonListActivity, HoaDonDetailActivity, TheHoaDon, HoaDonManager, HoaDonCalculator, HoaDonText, HoaDonImage | HoaDon, ChiTietHoaDon | MD04, MD05, MD06 |
+| 8. MD08 Thu tiền | UC26, UC29, UC30 | HoaDonListActivity, HoaDonDetailActivity, ThuTienDialog, CongNoAdapter, ThuTienManager | ThanhToan | MD07 |
 | 9. MD09 Trả phòng | UC18, UC19, UC27, UC28 | HopDongDetailActivity, HoaDonManager, HopDongManager, ThuTienManager | HopDong, HoaDon, ThanhToan, NguoiThue | MD07, MD08 |
 | 10. MD10 Báo cáo | UC31 | ChuTroMainActivity, DayPhongView, NhaTroManager, ThuTienManager | ThanhToan, HoaDon, Phong | MD02, MD04, MD08 |
 | 11. MD11 Sự cố | UC13 | SuCoActivity, NhaTroManager | SuCo | MD02 |
@@ -1754,7 +1782,7 @@ Phần phải chờ module sau mới thử đủ:
 | MD08 | Chặn xóa thanh toán (FR66.1, FR65.2) | MD09 |
 | MD10 | Doanh thu có trừ cọc, không có cấn trừ (FR67) | MD09 |
 
-Trang chính của ba vai trò (MH02, MH13, MH14) dựng khung trống ngay ở MD01 để có chỗ điều hướng tới, nội dung thêm dần ở MD10, MD12, MD13. Riêng hình dãy phòng và ba số phòng của MH02 (FR68.1) đã làm sớm cùng lúc thiết kế lại giao diện, thẻ nhắc hợp đồng sắp hết hạn (FR68.3) làm ở MD04, lời nhắc chốt điện nước (FR105.1) làm ở MD06.
+Trang chính của ba vai trò (MH02, MH13, MH14) dựng khung trống ngay ở MD01 để có chỗ điều hướng tới, nội dung thêm dần ở MD10, MD12, MD13. Riêng hình dãy phòng và ba số phòng của MH02 (FR68.1) đã làm sớm cùng lúc thiết kế lại giao diện, thẻ nhắc hợp đồng sắp hết hạn (FR68.3) làm ở MD04, lời nhắc chốt điện nước (FR105.1) làm ở MD06, thẻ khách nợ quá hạn (FR68.2) làm ở MD08.
 
 ## 6. Kết quả kiểm
 
@@ -1819,6 +1847,6 @@ Kết quả script đối chiếu với SRS lần 4:
 **Phỏng đoán:**
 
 8. Ký hiệu UML theo chuẩn chung (P8), thư viện và SQLiteOpenHelper (P5), quy tắc tiền (P7), công tơ không bị thay (P13).
-9. Phần MD01 đến MD07 và hình dãy phòng ở trang chính đã sửa theo code. Tên hàm của các module còn lại là thiết kế trước khi viết code, code đổi tên hàm nào thì sửa lại sơ đồ đó.
+9. Phần MD01 đến MD08 và hình dãy phòng ở trang chính đã sửa theo code. Tên hàm của các module còn lại là thiết kế trước khi viết code, code đổi tên hàm nào thì sửa lại sơ đồ đó.
 
 Chưa làm trong lần này: đặc tả use case, activity diagram, sequence cho các chức năng của chủ trọ như lập hóa đơn và trả phòng.

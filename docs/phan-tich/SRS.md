@@ -250,7 +250,7 @@ Tiêu chí chấp nhận:
 Tiêu chí chấp nhận:
 - FR67.1 Chọn một năm thì thấy biểu đồ doanh thu 12 tháng của năm đó. (cũ FR69)
 - FR68.1 Trang chính hiện thêm số phòng đang thuê, số phòng bảo trì, và mỗi phòng một hình cửa theo trạng thái trống, đang thuê hoặc bảo trì (FR09), xếp theo dãy.
-- FR68.2 Cạnh tổng nợ hiện số phòng có hóa đơn đã qua hạn đóng và nút mở danh sách nợ (FR63). Nhãn của tổng này là "Khách nợ quá hạn".
+- FR68.2 Cạnh tổng nợ hiện số phòng có hóa đơn đã qua hạn đóng và nút mở danh sách nợ (FR63). Nhãn của tổng này là "Khách nợ quá hạn". Phần này làm ở MD08, cùng danh sách nợ.
 - FR68.3 Khi có ít nhất một hợp đồng sắp hết hạn theo FR19, trang chính hiện số hợp đồng đó. Không có thì không hiện.
 - FR68.4 Trang chính hiện biểu đồ cột tiền thu 12 tháng, cùng cách tính với FR67.1.
 
@@ -523,9 +523,9 @@ Mỗi lần trình bày chọn một hoặc vài module, với điều kiện c�
 | MD05 Bảng giá | FR32 | MD01 | Sửa 5 đơn giá |
 | MD06 Chốt điện nước | FR35, 38 | MD04 | Tự lấy số cũ, chặn số sai |
 | MD07 Hóa đơn | FR40, 45, 47, 49, 57, 94 | MD04, MD05, MD06 | Lập hóa đơn, xem trước, chia sẻ |
-| MD08 Thu tiền | FR58, 63, 66 | MD07 | Thu một phần, danh sách nợ |
+| MD08 Thu tiền | FR58, 63, 66 | MD07 | Thu một phần, danh sách nợ, thẻ khách nợ quá hạn ở trang chính |
 | MD09 Trả phòng | FR27, 50, 51, 64, 65 | MD07, MD08 | Hóa đơn cuối, trừ cọc, cấn trừ, kết thúc hợp đồng |
-| MD10 Báo cáo | FR67, 68 | MD02, MD04, MD08 | Doanh thu, phòng trống, tổng nợ |
+| MD10 Báo cáo | FR67, 68 | MD02, MD04, MD08 | Doanh thu, biểu đồ thu, phòng trống. Tổng nợ (FR68.2) đã làm ở MD08 |
 | MD11 Sự cố | FR70, 71 | MD02 | Ghi và theo dõi sự cố |
 | MD12 Người thuê sử dụng | FR109, 110, 111, 112 | MD01, MD03, MD04, MD07, MD08, MD11 | Người thuê chỉ thấy dữ liệu của mình |
 | MD13 Admin | FR103, 104, 105, 106, 107, 108 | MD01 | Khóa tài khoản, sao lưu, nhật ký |
@@ -542,6 +542,7 @@ Ghi chú khi trình diễn từng phần:
 3. Bảng nhật ký và hàm ghi nhật ký (FR108) làm sẵn từ MD01, module nào cũng gọi hàm đó. MD13 chỉ thêm màn hình xem.
 4. Mỗi lần thêm module thì nạp lại bộ dữ liệu mẫu, không dùng tiếp dữ liệu của lần trước. Ví dụ hợp đồng trả trước lưu khi chưa có MD07 sẽ thiếu hóa đơn nhận phòng, tức thiếu tiền phòng tháng đầu.
 5. FR57.1 bỏ dòng tên nhà trọ khi cấu hình chung chưa có.
+6. FR68 xếp vào MD10 nhưng làm dần theo dữ liệu đã có: thẻ "Khách nợ quá hạn" (FR68.2) làm ở MD08, biểu đồ tiền thu (FR68.4) và doanh thu (FR67) làm ở MD10.
 
 ## 12. Thông tin CSDL cần có (gợi ý cho ERD, chưa phải thiết kế)
 
@@ -657,3 +658,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, khớp code MD04, 01/01/2027 | Thêm FR19.2, FR21.4, FR21.5, FR22.2. FR22.1 ghi rõ lần đổi giá chưa dùng sửa được những gì. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD05 và MD06, 01/01/2027 | FR105.1 ghi rõ ngày chốt ứng với tháng nào và khi nào lời nhắc ẩn, sửa ca P12. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD07, 01/01/2027 | FR22.1 thêm câu về dời tháng đổi giá khi giá mới bằng giá trước. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD08, 01/01/2027 | Ghi rõ thẻ "Khách nợ quá hạn" (FR68.2) làm ở MD08, biểu đồ và doanh thu vẫn ở MD10. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
