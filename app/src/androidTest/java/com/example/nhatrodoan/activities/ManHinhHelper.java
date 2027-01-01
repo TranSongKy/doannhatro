@@ -18,6 +18,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.hasToString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 import android.app.UiAutomation;
@@ -28,6 +29,7 @@ import android.os.SystemClock;
 import android.view.Display;
 import android.view.Surface;
 import android.view.View;
+import android.view.accessibility.AccessibilityManager;
 import android.widget.AutoCompleteTextView;
 import android.widget.DatePicker;
 
@@ -77,18 +79,28 @@ final class ManHinhHelper {
     }
 
     static void waitText(String chu) {
-        waitUntil(() -> onView(withText(chu)).check(matches(isDisplayed())));
+        waitUntil(() -> withoutScreenshot(onView(withText(chu))).check(matches(isDisplayed())));
     }
 
     /** Lỗi có thể nằm khuất cần cuộn, nên chỉ cần nó đang được hiện. */
     static void waitVisible(int idChuoi) {
-        waitUntil(() -> onView(withText(idChuoi))
+        waitUntil(() -> withoutScreenshot(onView(withText(idChuoi)))
                 .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
     }
 
     static void waitInDialog(int idChuoi) {
-        waitUntil(() -> onView(withText(idChuoi)).inRoot(isDialog())
+        waitUntil(() -> withoutScreenshot(onView(withText(idChuoi)).inRoot(isDialog()))
                 .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+    }
+
+    /**
+     * Còn đang chờ thì chưa thấy là bình thường. Mặc định Espresso chụp màn hình mỗi lần như vậy, máy ảo chậm
+     * mất 5 giây, đủ để Snackbar hiện xong rồi tắt mà test không thấy.
+     */
+    private static ViewInteraction withoutScreenshot(ViewInteraction o) {
+        return o.withFailureHandler((loi, dieuKien) -> {
+            throw new AssertionError(loi);
+        });
     }
 
     static ViewInteraction inDialog(int id) {
@@ -130,15 +142,23 @@ final class ManHinhHelper {
     }
 
     /**
-     * Chọn một dòng trong ô thả xuống. Xoay máy bằng UiAutomation, hay Espresso chụp màn hình khi phép kiểm
-     * trượt, đều làm máy bật chế độ trợ năng. Lúc đó máy ảo chậm thì danh sách của Material mở rồi tự đóng,
-     * nên đóng mất thì mở lại.
+     * Chạm một lần vào ô thả xuống rồi chọn một dòng. Đừng bọc hàm này trong waitUntil: ô phải chạm hai lần
+     * mới mở là lỗi của app, thử lại sẽ che mất.
+     * Ngoại lệ: xoay máy bằng UiAutomation, hay Espresso chụp màn hình khi phép kiểm trượt, làm máy bật chế độ
+     * trợ năng. Lúc đó máy ảo chậm thì danh sách của Material mở rồi tự đóng, nên chỉ khi ấy mới mở hộ.
      */
     static void chooseItem(ViewInteraction o, String chu) {
+        boolean[] daMo = new boolean[1];
+        // onClick chạy sau khi danh sách mở và trước khi trợ năng kịp đóng, nên ghi được là đã mở thật chưa.
+        o.check((v, loi) -> v.setOnClickListener(
+                oDuocCham -> daMo[0] = ((AutoCompleteTextView) oDuocCham).isPopupShowing()));
         o.perform(scrollTo(), click());
+        assertTrue("Chạm một lần mà danh sách không mở", daMo[0]);
         o.check((v, loi) -> {
             AutoCompleteTextView oChon = (AutoCompleteTextView) v;
             if (!oChon.isPopupShowing()) {
+                AccessibilityManager troNang = v.getContext().getSystemService(AccessibilityManager.class);
+                assertTrue("Danh sách tự đóng dù trợ năng đang tắt", troNang.isEnabled());
                 oChon.showDropDown();
             }
         });

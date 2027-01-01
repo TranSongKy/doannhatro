@@ -41,6 +41,7 @@
     <string name="loi_chua_co_phong">Chưa có phòng nào. Hãy thêm phòng ở mục \"Dãy và phòng\" trước.</string>
     <string name="loi_thieu_ngay_vao">Hãy chọn ngày vào.</string>
     <string name="loi_ngay_roi_truoc_ngay_vao">Ngày rời không được trước ngày vào.</string>
+    <string name="loi_ngay_roi_sau_hom_nay">Ngày rời không được sau hôm nay. Khi nào người này dọn đi thì hãy ghi.</string>
     <string name="loi_khong_tim_thay_nguoi_thue">Người thuê này không còn nữa.</string>
     <string name="loi_roi_khi_dang_dung_ten">Người này đang đứng tên hợp đồng nên chưa ghi ngày rời được. Hãy đổi người đại diện của hợp đồng trước.</string>
     <string name="loi_chuyen_phong_khi_dang_dung_ten">Người này đang đứng tên hợp đồng của phòng hiện tại nên chưa chuyển phòng được. Hãy đổi người đại diện của hợp đồng trước.</string>

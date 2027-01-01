@@ -2,6 +2,7 @@ package com.example.nhatrodoan.utils;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.util.Calendar;
 import java.util.Locale;
 
 /** Đổi qua lại giữa số tiền, ngày và chữ trên màn hình (NFR08). */
@@ -50,5 +51,10 @@ public final class FormatUtils {
     public static String toNgay(int nam, int thang, int ngay) {
         // Locale.US để luôn ra chữ số 0-9, dù máy đang đặt ngôn ngữ nào.
         return String.format(Locale.US, "%04d-%02d-%02d", nam, thang, ngay);
+    }
+
+    /** Ngày của c, theo múi giờ của máy. Calendar đếm tháng từ 0 nên phải cộng 1. */
+    public static String toNgay(Calendar c) {
+        return toNgay(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
     }
 }
