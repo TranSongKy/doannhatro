@@ -66,7 +66,7 @@
     <string name="loi_khong_tim_thay_hoa_don">Hóa đơn này không còn nữa.</string>
     <string name="loi_xoa_hoa_don_nhan_phong">Hóa đơn nhận phòng chỉ xóa được cùng với hợp đồng.</string>
     <string name="loi_xoa_hoa_don_cu">Chỉ xóa được hóa đơn mới nhất. Hãy xóa hóa đơn tháng %1$s trước.</string>
-    <string name="loi_xoa_hoa_don_da_thu">Hóa đơn đã có lần thanh toán nên không xóa được.</string>
+    <string name="loi_xoa_hoa_don_da_thu">Hóa đơn đã thu tiền nên không xóa được. Ghi thu nhầm thì hãy xóa lần thu đó trước.</string>
     <string name="loi_xoa_hoa_don_co_khoan_giam">Hóa đơn đã có khoản giảm khi trả phòng nên không xóa được.</string>
     <string name="loi_xoa_hoa_don_khac_gia">Hóa đơn này tính theo giá thuê %1$s. Giá trong hợp đồng cho tháng đó nay là %2$s, lập lại sẽ sai tiền nên không xóa được.</string>
 </resources>

@@ -22,6 +22,12 @@
         <item name="drawableTint">@color/da_thu_chu</item>
     </style>
 
+    <!-- Nút "Xem nợ" ở trang chính: cùng màu với nhãn Quá hạn -->
+    <style name="Widget.NhaTro.Button.Phu.QuaHan">
+        <item name="android:backgroundTint">@color/qua_han_nen</item>
+        <item name="android:textColor">@color/qua_han_chu</item>
+    </style>
+
     <!-- Thẻ hóa đơn: cùng mái ngói và mảng tường với thẻ phòng, thân thẻ là các dòng tiền -->
     <style name="Widget.NhaTro.Card.HoaDon" />
 

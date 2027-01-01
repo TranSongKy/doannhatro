@@ -6,16 +6,19 @@ import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.example.nhatrodoan.database.DatabaseHelper;
+import com.example.nhatrodoan.models.HopDong;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.models.ThanhToan;
 import com.example.nhatrodoan.utils.DateUtils;
 import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.SessionManager;
+import com.example.nhatrodoan.utils.ThuTienManager;
 
 import java.util.Calendar;
 
 /**
  * DỮ LIỆU MẪU chỉ dùng cho test trên máy ảo: 2 dãy, 20 phòng của case giả định Nhà trọ Minh Khang.
- * Chèn thẳng vào CSDL, không qua Manager, để dựng được cả tình huống của module chưa có (thanh toán, sự cố).
+ * Chèn thẳng vào CSDL, không qua Manager, để dựng được cả tình huống của module chưa có (trả phòng, sự cố).
  * CẢNH BÁO: clearAll() xóa hết dữ liệu trong ứng dụng.
  */
 public class DuLieuMau {
@@ -25,9 +28,11 @@ public class DuLieuMau {
     private static final String DA_QUA_HAN = "2020-12-31";
     private static final String CON_HAN = "2099-12-31";
 
+    private final Context context;
     private final SQLiteDatabase db;
 
     public DuLieuMau(Context context) {
+        this.context = context;
         db = DatabaseHelper.getInstance(context).getWritableDatabase();
     }
 
@@ -73,6 +78,12 @@ public class DuLieuMau {
     public void updateHopDong(long id, long gia, int soXe, String cachThu, String ngayBatDau) {
         db.execSQL("UPDATE HopDong SET giaMoi = ?, soXe = ?, cachThu = ?, ngayBatDau = ? WHERE id = ?",
                 new Object[]{gia, soXe, cachThu, ngayBatDau, id});
+    }
+
+    /** Khách trả phòng mà chưa có hóa đơn cuối. Phần trả phòng thật thuộc MD09. */
+    public void ketThucHopDong(long id, String ngayTraPhong) {
+        db.execSQL("UPDATE HopDong SET lyDoKetThuc = ?, ngayTraPhong = ? WHERE id = ?",
+                new Object[]{HopDong.LY_DO_KHACH_TRA_PHONG, ngayTraPhong, id});
     }
 
     public void insertChiSo(long idHopDong, String ky, int dien, int nuoc) {
@@ -200,9 +211,14 @@ public class DuLieuMau {
                 new String[]{String.valueOf(idHopDong)});
     }
 
+    /** Ghi thu tiền mặt hôm nay, qua ThuTienManager như app thật nên phải đăng nhập chủ trọ trước. */
     public void insertThanhToan(long idHoaDon, long soTien) {
-        db.execSQL("INSERT INTO ThanhToan (idHoaDon, soTien, ngayTra, hinhThuc) VALUES (?, ?, ?, 'TIEN_MAT')",
-                new Object[]{idHoaDon, soTien, DateUtils.today()});
+        ThanhToan tt = new ThanhToan();
+        tt.setIdHoaDon(idHoaDon);
+        tt.setSoTien(soTien);
+        tt.setNgayTra(DateUtils.today());
+        tt.setHinhThuc(ThanhToan.HINH_THUC_TIEN_MAT);
+        new ThuTienManager(context).insert(tt);
     }
 
     /** Ngày cách hôm nay chừng này ngày, số âm là đã qua. Dùng cho phần sắp hết hạn. */

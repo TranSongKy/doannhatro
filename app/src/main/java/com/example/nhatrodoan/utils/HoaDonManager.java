@@ -387,15 +387,20 @@ public class HoaDonManager {
     /** Mọi hóa đơn đã lập, trong cùng hợp đồng thì cũ đứng trước. */
     public List<HoaDon> getAll() {
         requireChuTro();
-        Map<Long, HopDong> hopDong = new HashMap<>();
-        for (HopDong h : hopDongDao.getAll()) {
-            hopDong.put(h.getId(), h);
-        }
         List<HoaDon> ds = hoaDonDao.getAll();
-        for (HoaDon hd : ds) {
-            hd.setHopDong(hopDong.get(hd.getIdHopDong()));
-        }
+        setHopDong(ds, hopDongDao.getAll());
         return ds;
+    }
+
+    /** Gắn hợp đồng vào từng hóa đơn, để biết mã phòng, người đại diện và hạn đóng. */
+    static void setHopDong(List<HoaDon> ds, List<HopDong> dsHopDong) {
+        Map<Long, HopDong> theoId = new HashMap<>();
+        for (HopDong h : dsHopDong) {
+            theoId.put(h.getId(), h);
+        }
+        for (HoaDon hd : ds) {
+            hd.setHopDong(theoId.get(hd.getIdHopDong()));
+        }
     }
 
     /**

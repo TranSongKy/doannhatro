@@ -22,6 +22,44 @@
         android:layout_height="wrap_content"
         android:indeterminate="true" />
 
+    <!-- Chữ to quá một hàng thì nút tự xuống hàng -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/cgCheDo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/cach_thuong"
+        app:checkedChip="@id/chipTheoThang"
+        app:chipSpacingHorizontal="@dimen/cach_vua"
+        app:chipSpacingVertical="0dp"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipTheoThang"
+            style="@style/Widget.NhaTro.Chip.Loc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/loc_theo_thang" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipNoQuaHan"
+            style="@style/Widget.NhaTro.Chip.Loc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/loc_no_qua_han" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <!-- Chỉ hiện khi đang lọc nợ và có nợ -->
+    <TextView
+        android:id="@+id/tvTongNo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/cach_thuong"
+        android:layout_marginTop="@dimen/cach_vua"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorError"
+        android:visibility="gone" />
+
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilKy"
         style="@style/Widget.NhaTro.TextInputLayout.Chon"

@@ -30,6 +30,16 @@ public final class HoaDonText {
                 getTieuDe(context, hd).toLowerCase(Locale.ROOT));
     }
 
+    /** "Đã đóng 1.000.000đ, còn 1.692.372đ" của hóa đơn thu một phần (FR58.4). Hóa đơn khác thì chuỗi rỗng. */
+    public static String getDaDongMotPhan(Context context, HoaDon hd) {
+        long conLai = HoaDonCalculator.calcConLai(hd);
+        if (hd.getDaThu() == 0 || conLai == 0) {
+            return "";
+        }
+        return context.getString(R.string.da_dong_con,
+                FormatUtils.formatMoney(hd.getDaThu()), FormatUtils.formatMoney(conLai));
+    }
+
     public static int getTenKhoan(String loaiKhoan) {
         switch (loaiKhoan) {
             case ChiTietHoaDon.LOAI_TIEN_PHONG:

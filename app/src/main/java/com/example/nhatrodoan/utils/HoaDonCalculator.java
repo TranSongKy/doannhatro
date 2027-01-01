@@ -6,8 +6,10 @@ import com.example.nhatrodoan.models.DichVu;
 import com.example.nhatrodoan.models.HoaDon;
 import com.example.nhatrodoan.models.HopDong;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Mọi phép tính tiền của app (QT3 đến QT6, FR40 đến FR49). Chỉ nhận số và đối tượng rồi trả kết quả,
@@ -223,6 +225,24 @@ public final class HoaDonCalculator {
     public static long calcCanHoan(HoaDon hd) {
         long tienPhongNgayConLai = hd.getTienPhongNgayConLai() == null ? 0 : hd.getTienPhongNgayConLai();
         return Math.max(0, tienPhongNgayConLai + hd.getDaThu() - calcTongTien(hd));
+    }
+
+    /** Tổng số còn lại của các hóa đơn này. Đưa vào danh sách quá hạn thì ra "Khách nợ quá hạn" (FR68.2). */
+    public static long calcTongNo(List<HoaDon> ds) {
+        long tong = 0;
+        for (HoaDon hd : ds) {
+            tong += calcConLai(hd);
+        }
+        return tong;
+    }
+
+    /** Phòng nợ nhiều hóa đơn, hay có cả nợ của hợp đồng cũ, vẫn chỉ đếm một lần. */
+    public static int countPhong(List<HoaDon> ds) {
+        Set<Long> cacPhong = new HashSet<>();
+        for (HoaDon hd : ds) {
+            cacPhong.add(hd.getHopDong().getIdPhong());
+        }
+        return cacPhong.size();
     }
 
     /** Ngày cuối cùng còn trong hạn (FR63.1). Không tính từ ngày lập (FR40.8). */

@@ -73,7 +73,7 @@ Luôn đủ ba thứ: hình, chữ, màu. Người mù màu vẫn phân biệt �
 
 Hóa đơn thì nói "Quá hạn", hợp đồng thì nói "Hết hạn". Không dùng lẫn.
 
-Hóa đơn "Nợ" đã đóng một phần thì ghi thêm dòng "Đã đóng 1.000.000đ, còn 1.692.372đ". Tổng ở trang chính chỉ cộng hóa đơn Quá hạn nên ghi là **"Khách nợ quá hạn"**, không ghi "Khách còn nợ".
+Hóa đơn "Nợ" hoặc "Quá hạn" đã đóng một phần thì ghi thêm dòng "Đã đóng 1.000.000đ, còn 1.692.372đ". Ở danh sách nợ quá hạn, số còn lại đã nằm bên phải bằng chữ đỏ nên chỉ ghi "Đã đóng 1.000.000đ". Tổng ở trang chính chỉ cộng hóa đơn Quá hạn nên ghi là **"Khách nợ quá hạn"**, không ghi "Khách còn nợ".
 
 Tương phản đã tính: chữ trên nền thấp nhất 5,39 (sáng) và 7,02 (tối), mức cần là 4,5.
 
@@ -128,6 +128,7 @@ Lưới 8dp, có nửa bước 4 và 12.
 |---|---|---|
 | Nút chính | `Widget.NhaTro.Button` | Mỗi màn một nút |
 | Nút phụ | `Widget.NhaTro.Button.Phu` | Cạnh hoặc dưới nút chính |
+| Nút xem nợ | `.Button.Phu.QuaHan` | Nền và chữ màu Quá hạn. Chỉ dùng ở thẻ "Khách nợ quá hạn" |
 | Nút viền, nút chữ | `.Button.Outlined`, `.Button.Text` | Việc ít làm |
 | Nút xóa | `.Button.Text.Xoa` | Chữ đỏ, cuối màn, luôn hỏi lại |
 | Nút chỉ có hình | `.Button.Hinh` | Màu xanh chính. Bắt buộc có `contentDescription`. Ở tên dãy: thêm phòng, sửa, xóa, theo đúng thứ tự này |
@@ -145,6 +146,8 @@ Lưới 8dp, có nửa bước 4 và 12.
 | Thẻ nhắc | `.Card.Nhac` | Việc sắp tới hạn, chạm cả thẻ để xem. Số đếm nằm ngay trong câu, không có việc thì ẩn |
 | Thẻ phòng | `.Card.Phong` | Hai cột; về một cột khi bề ngang màn (dp) chia cỡ chữ dưới 300 (`DayTroAdapter.getSoCot`), để giá không xuống dòng. Mái phẳng 8dp, tường có mã phòng và cửa, dưới là giá và nhãn. Chạm cả thẻ. Dãy không bọc thêm thẻ bên ngoài |
 | Thẻ hóa đơn | `.Card.HoaDon` và `Widget.NhaTro.HoaDon.*` | Mái và tường như thẻ phòng; mỗi khoản một dòng, cách tính ở dưới; tổng lớn nhất. Dùng layout `view_the_hoa_don` và lớp `TheHoaDon`. Ảnh gửi người thuê luôn theo bản sáng. Máy hẹp phóng to chữ thì "Tổng cộng" nằm trên số tiền |
+| Thẻ thu tiền | `.Card`, dòng `item_thanh_toan` | Ở màn hóa đơn, ngay dưới thẻ hóa đơn: đã đóng và còn lại, nút "Ghi thu tiền" là nút chính của màn, rồi các lần thu. Mỗi lần thu ghi số tiền ở trên, ngày và hình thức ở dưới, nút xóa bên phải. Khách đóng dư thì có khối nhắc "Cần hoàn lại người thuê" |
+| Nợ quá hạn | `item_cong_no` | Mỗi hợp đồng một nhóm: phòng và người đại diện, tổng nợ khi có từ hai hóa đơn, rồi mỗi hóa đơn một thẻ. Hợp đồng đã kết thúc thì ghi rõ |
 | Màn trống | `Widget.NhaTro.Trong` | Hình 160 × 112dp và một câu nói rõ làm gì tiếp |
 | Hộp thoại xóa | `ThemeOverlay.NhaTro.HopThoai.Xoa` | Tiêu đề hỏi đúng tên thứ bị xóa, câu dưới nói hậu quả, nút "Hủy" và "Xóa" |
 
@@ -159,7 +162,7 @@ Nhãn đổi theo dữ liệu thì Java phải đổi cùng lúc nền, màu ch�
 Một ý: dãy trọ hôm nay ra sao. Từ trên xuống:
 
 1. Khối trời xanh: "Còn 1 phòng trống", "18 phòng đang thuê, 1 phòng bảo trì", các dãy cửa. Chạm vào thì mở danh sách phòng.
-2. "Khách nợ quá hạn": tổng tiền màu đỏ, số phòng, nút "Xem nợ".
+2. "Khách nợ quá hạn": tổng tiền màu đỏ, số phòng, nút "Xem nợ". Không ai nợ thì vẫn hiện 0đ bằng màu chữ thường và không có nút. Máy hẹp phóng to chữ thì nút xuống dưới số tiền.
 3. Nhắc việc, chỉ hiện khi có: hợp đồng sắp hết hạn, tới ngày chốt điện nước.
 4. Hai nút lớn "Chốt điện nước" và "Hóa đơn".
 5. Cột tiền thu 12 tháng.
@@ -179,7 +182,7 @@ Phần nào chưa có module thì chưa hiện. Không đặt số giả để l
 - Mới mở màn thì chưa ô nào sáng viền và bàn phím chưa bật. Hộp thoại chỉ có vài ô thì được chọn sẵn ô đầu.
 - Giá tiền gõ số trơn, dưới ô hiện lại dạng 1.800.000đ.
 - Danh sách đặt trong màn cuộn thì bọc `RecyclerView` bằng `RelativeLayout`, nếu không Android 7 chỉ hiện vài dòng đầu.
-- Câu báo xong việc gọi `BaseActivity.showSnackbar(neo, cauBao)`: nó nằm ngay trên nút hoặc ô `neo`, không để che nút cuối trang. Còn hộp thoại đang mở thì câu báo phải nằm trong hộp (`Widget.NhaTro.LoiNhac`), vì phần sau hộp bị mờ.
+- Câu báo xong việc gọi `BaseActivity.showSnackbar(neo, cauBao)`: nó nằm ngay trên nút hoặc ô `neo`, không để che nút cuối trang. Câu báo có thể che dòng chữ ngay trên nút, nên phải nói luôn kết quả ("Đã ghi thu 200.000đ, còn 992.372đ."). Còn hộp thoại đang mở thì câu báo phải nằm trong hộp (`Widget.NhaTro.LoiNhac`), vì phần sau hộp bị mờ.
 - Việc xóa nằm cuối màn, chữ đỏ, hỏi lại trước khi xóa.
 
 ## 10. Giọng văn

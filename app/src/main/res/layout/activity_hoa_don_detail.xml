@@ -89,8 +89,64 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
+                    <!-- Thu tiền (FR58, FR66). Không nằm trong thẻ hóa đơn nên không lên ảnh chia sẻ -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cach_thuong">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/cach_thuong">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/thu_tien"
+                                android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+                            <TextView
+                                android:id="@+id/tvDaDong"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                            <!-- Chỉ hiện khi đã đóng nhiều hơn số phải đóng, ví dụ sửa chỉ số làm tổng giảm (FR38.3) -->
+                            <TextView
+                                android:id="@+id/tvCanHoan"
+                                style="@style/Widget.NhaTro.LoiNhac"
+                                android:layout_marginVertical="@dimen/cach_vua" />
+
+                            <!-- Đóng đủ thì ẩn. Nút đứng trên danh sách để câu báo không che nút xóa -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnGhiThu"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/cach_giua"
+                                android:text="@string/ghi_thu_tien" />
+
+                            <!-- RelativeLayout để RecyclerView đo đủ mọi dòng khi nằm trong ScrollView trên Android 7 -->
+                            <RelativeLayout
+                                android:id="@+id/khoiLanThu"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/cach_vua">
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvLanThu"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:nestedScrollingEnabled="false"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnChiaSeAnh"
+                        style="@style/Widget.NhaTro.Button.Phu"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/cach_thuong"

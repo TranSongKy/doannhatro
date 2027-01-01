@@ -19,6 +19,7 @@ import com.example.nhatrodoan.database.FakeNguoiThueDao;
 import com.example.nhatrodoan.database.FakeNhaTroDb;
 import com.example.nhatrodoan.database.FakeNhatKyHoatDongDao;
 import com.example.nhatrodoan.database.FakePhongDao;
+import com.example.nhatrodoan.database.FakeThanhToanDao;
 import com.example.nhatrodoan.models.CauHinh;
 import com.example.nhatrodoan.models.ChiSoDienNuoc;
 import com.example.nhatrodoan.models.ChiTietHoaDon;
@@ -30,6 +31,7 @@ import com.example.nhatrodoan.models.NguoiThue;
 import com.example.nhatrodoan.models.NhatKyHoatDong;
 import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.models.ThanhToan;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -58,6 +60,7 @@ public class HoaDonManagerTest {
     private SessionManager session;
     private NhaTroManager nhaTroManager;
     private HopDongManager hopDongManager;
+    private ThuTienManager thuTienManager;
     private HoaDonManager manager;
     /** Hợp đồng phòng B01, trả sau, từ ngày 1 của 3 tháng trước, giá 2.200.000đ, 2 xe, số đầu 1250 và 310. */
     private long idB01;
@@ -79,6 +82,8 @@ public class HoaDonManagerTest {
                 db, hopDongDao, phongDao, nguoiThueDao, hoaDonDao, nhatKy, session);
         manager = new HoaDonManager(db, new FakeDichVuDao(db), hopDongDao, new FakeChiSoDienNuocDao(db),
                 cauHinhDao, hoaDonDao, nhatKy, session);
+        thuTienManager = new ThuTienManager(
+                db, new FakeThanhToanDao(db, hoaDonDao), hoaDonDao, hopDongDao, nhatKy, session);
         loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
         DayTro d = new DayTro();
         d.setTenDay("Dãy B");
@@ -299,7 +304,7 @@ public class HoaDonManagerTest {
         long id = lap(idB01, -3);
         assertEquals(2_880_562, HoaDonCalculator.calcTongTien(manager.getById(id)));
         hoaDonDao.getRow(id).setNgayLap("2020-01-01");
-        hoaDonDao.getRow(id).setDaThu(2_880_562);
+        thu(id, 2_880_562);
         saveBangGia(9_999L, 99_999L);
 
         assertTrue("Phải báo là hóa đơn đã tính lại", manager.updateChiSo(createChiSo(idB01, -3, 1342, 318)));
@@ -342,7 +347,7 @@ public class HoaDonManagerTest {
         chot(idB01, -3, 1442, 318);
         long id = lap(idB01, -3);
         long tongCu = HoaDonCalculator.calcTongTien(manager.getById(id));
-        hoaDonDao.getRow(id).setDaThu(tongCu);
+        thu(id, tongCu);
         assertTrue(manager.updateChiSoBanDau(idB01, 1350, 310));
         HoaDon hd = manager.getById(id);
         assertEquals(Integer.valueOf(1350), dien(hd).getChiSoCu());
@@ -406,9 +411,9 @@ public class HoaDonManagerTest {
     public void xoa_daThu_hoacCoKhoanGiam_hoacDaKetThuc_tuChoi() {
         chot(idB01, -3, 1342, 318);
         long id = lap(idB01, -3);
-        hoaDonDao.getRow(id).setDaThu(1);
+        thu(id, 1);
         assertTuChoi(R.string.loi_xoa_hoa_don_da_thu, () -> manager.delete(id));
-        hoaDonDao.getRow(id).setDaThu(0);
+        xoaMoiLanThu(id);
         hoaDonDao.getRow(id).setKhoanGiam(1);
         assertTuChoi(R.string.loi_xoa_hoa_don_co_khoan_giam, () -> manager.delete(id));
         hoaDonDao.getRow(id).setKhoanGiam(0);
@@ -555,6 +560,22 @@ public class HoaDonManagerTest {
             }
         }
         throw new AssertionError("Không thấy chỉ số");
+    }
+
+    /** Ghi thu qua ThuTienManager như app thật, không sửa thẳng số đã thu. */
+    private void thu(long idHoaDon, long soTien) {
+        ThanhToan tt = new ThanhToan();
+        tt.setIdHoaDon(idHoaDon);
+        tt.setSoTien(soTien);
+        tt.setNgayTra(DateUtils.today());
+        tt.setHinhThuc(ThanhToan.HINH_THUC_TIEN_MAT);
+        thuTienManager.insert(tt);
+    }
+
+    private void xoaMoiLanThu(long idHoaDon) {
+        for (ThanhToan tt : thuTienManager.getThanhToan(idHoaDon)) {
+            thuTienManager.delete(tt.getId());
+        }
     }
 
     private long tienPhong(long idHoaDon) {

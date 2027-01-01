@@ -13,6 +13,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.example.nhatrodoan.DuLieuMau;
 import com.example.nhatrodoan.models.ChiTietHoaDon;
 import com.example.nhatrodoan.models.HoaDon;
+import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.utils.SessionManager;
 
 import org.junit.After;
 import org.junit.Before;
@@ -37,6 +39,7 @@ public class HoaDonDaoTest {
     @Before
     public void setUp() {
         mau.clearAll();
+        mau.loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
         long day = mau.insertDay("Dãy B");
         idB01 = mau.insertHopDongTuThang(mau.insertPhong(day, "B01", 2_200_000), "2026-11");
         idB02 = mau.insertHopDongTuThang(mau.insertPhong(day, "B02", 2_200_000), "2026-11");
@@ -45,6 +48,7 @@ public class HoaDonDaoTest {
     @After
     public void tearDown() {
         mau.clearAll();
+        SessionManager.getInstance().clear();
     }
 
     @Test

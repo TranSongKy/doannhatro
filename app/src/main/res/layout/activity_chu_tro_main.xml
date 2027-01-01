@@ -75,6 +75,56 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Nợ quá hạn (FR68.2). Ẩn tới khi đọc xong để không hiện số sai -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/theNo"
+                    style="@style/Widget.NhaTro.Card.ThongKe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/cach_thuong"
+                    android:visibility="invisible">
+
+                    <!-- Máy hẹp đang phóng to chữ thì xếp dọc, để số tiền không bị ngắt đôi.
+                         Cột chữ để wrap_content chứ không 0dp, vì lúc xếp dọc 0dp sẽ làm mất chữ. -->
+                    <LinearLayout
+                        android:id="@+id/khoiNo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Widget.NhaTro.ThongTin.Nhan"
+                                android:text="@string/khach_no_qua_han" />
+
+                            <TextView
+                                android:id="@+id/tvTongNo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+                            <TextView
+                                android:id="@+id/tvSoPhongNo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodyLarge" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnXemNo"
+                            style="@style/Widget.NhaTro.Button.Phu.QuaHan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/xem_no" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Nhắc việc: chỉ hiện khi có hợp đồng sắp hết hạn (FR68.3) -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/theNhacHopDong"
@@ -142,7 +192,7 @@
                         app:icon="@drawable/ic_receipt_long" />
                 </LinearLayout>
 
-                <!-- Nợ quá hạn, biểu đồ thu (MD08, MD10) và các mục sau thêm ở đây -->
+                <!-- Biểu đồ thu (MD10) và các mục sau thêm ở đây -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

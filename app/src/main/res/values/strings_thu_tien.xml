@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của phần thu tiền và nợ quá hạn (MD08): MH02, MH10, MH11. Để riêng cho dễ chép sang bản portion. -->
+<resources>
+    <!-- MH02 Thẻ nợ quá hạn -->
+    <string name="khach_no_qua_han">Khách nợ quá hạn</string>
+    <string name="so_phong_no">%1$d phòng</string>
+    <string name="khong_phong_nao_no">Không phòng nào quá hạn đóng</string>
+    <string name="xem_no">Xem nợ</string>
+
+    <!-- MH10 Lọc nợ quá hạn -->
+    <string name="loc_theo_thang">Theo tháng</string>
+    <string name="loc_no_qua_han">Nợ quá hạn</string>
+    <string name="tong_no_qua_han">%1$d phòng nợ quá hạn %2$s</string>
+    <string name="khong_co_no">Không có hóa đơn nào quá hạn đóng.</string>
+    <string name="hop_dong_da_ket_thuc">Hợp đồng đã kết thúc</string>
+    <string name="tong_no_hop_dong">%1$d hóa đơn, tổng %2$s</string>
+    <string name="han_dong_ngay">Hạn đóng %1$s</string>
+
+    <!-- MH11 Khối thu tiền -->
+    <string name="thu_tien">Thu tiền</string>
+    <string name="chua_dong">Chưa đóng lần nào</string>
+    <string name="da_dong_con">Đã đóng %1$s, còn %2$s</string>
+    <string name="da_dong">Đã đóng %1$s</string>
+    <string name="da_dong_du">Đã đóng đủ</string>
+    <string name="can_hoan">Cần hoàn lại người thuê %1$s.</string>
+    <string name="ghi_thu_tien">Ghi thu tiền</string>
+    <string name="ngay_va_hinh_thuc">%1$s, %2$s</string>
+    <string name="tien_mat">Tiền mặt</string>
+    <string name="chuyen_khoan">Chuyển khoản</string>
+    <string name="xoa_lan_thu">Xóa lần thu %1$s ngày %2$s</string>
+
+    <!-- Hộp ghi thu tiền -->
+    <string name="con_phai_dong">Còn phải đóng %1$s</string>
+    <string name="so_tien">Số tiền</string>
+    <string name="so_tien_goi_y">Đóng một phần thì gõ số đã nhận.</string>
+    <string name="ngay_tra">Ngày trả</string>
+    <string name="hinh_thuc_tra">Hình thức trả</string>
+    <string name="da_ghi_thu">Đã ghi thu %1$s</string>
+    <!-- Ghép sau "Đã ghi thu ..." hoặc "Đã xóa lần thu ...", vì câu báo có thể che dòng "Đã đóng, còn" -->
+    <string name="cau_bao_con">%1$s, còn %2$s.</string>
+    <string name="cau_bao_du">%1$s, hóa đơn đã đóng đủ.</string>
+
+    <!-- Xóa lần thu -->
+    <string name="xoa_lan_thu_hoi">Xóa lần thu %1$s?</string>
+    <string name="xoa_lan_thu_giai_thich">Lần thu ngày %1$s. Xóa rồi thì số còn phải đóng của hóa đơn tăng lại. Không lấy lại được, cần thì ghi lại.</string>
+    <string name="da_xoa_lan_thu">Đã xóa lần thu %1$s</string>
+
+    <!-- Câu lỗi -->
+    <string name="loi_so_tien_thu">Hãy nhập số tiền lớn hơn 0đ.</string>
+    <string name="loi_thieu_ngay_tra">Hãy chọn ngày trả.</string>
+    <string name="loi_ngay_tra_tuong_lai">Ngày trả không được sau hôm nay.</string>
+    <string name="loi_hinh_thuc">Hãy chọn tiền mặt hoặc chuyển khoản.</string>
+    <string name="loi_thu_qua_con_lai">Hóa đơn chỉ còn %1$s. Hãy nhập số không lớn hơn số này.</string>
+    <string name="loi_hoa_don_da_du">Hóa đơn này đã đóng đủ, không ghi thu thêm được.</string>
+    <string name="loi_khong_tim_thay_lan_thu">Lần thu này không còn nữa.</string>
+    <string name="loi_xoa_lan_thu_da_tra_phong">Khách đã trả phòng, số tiền hoàn tính theo lần thu này nên không xóa được. Hãy xóa hóa đơn cuối trước.</string>
+</resources>

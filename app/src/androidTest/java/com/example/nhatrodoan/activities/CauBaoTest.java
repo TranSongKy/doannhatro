@@ -123,7 +123,26 @@ public class CauBaoTest {
         mau.insertChiSo(id, ky, 1342, 318);
         scenario = ActivityScenario.launch(HoaDonDetailActivity.newIntentLap(context, id, ky));
         scrollClick(R.id.btnLuu);
-        checkKhongChe(R.id.btnChiaSeAnh, R.id.btnChiaSeChu);
+        checkKhongChe(R.id.btnGhiThu, R.id.btnChiaSeAnh, R.id.btnChiaSeChu);
+    }
+
+    /** Ghi thu xong thấy nhầm thì phải xóa hoặc ghi thêm được ngay, kể cả lúc đã đóng đủ và nút ghi thu đã ẩn. */
+    @Test
+    public void ghiThu_khongCheNutGhiThuVaNutXoa() {
+        mau.loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
+        long idHopDong = mau.insertHopDongTuThang(
+                mau.insertPhong(mau.insertDay("Dãy B"), "B01", 2_200_000), DuLieuMau.thangTruoc(1));
+        mau.insertHoaDonNhanPhong(idHopDong, 1_000_000);
+        scenario = ActivityScenario.launch(
+                HoaDonDetailActivity.newIntentXem(context, mau.getIdHoaDonNhanPhong(idHopDong)));
+        scrollClick(R.id.btnGhiThu);
+        inDialog(R.id.edtSoTien).perform(scrollTo(), replaceText("400000"), closeSoftKeyboard());
+        inDialog(android.R.id.button1).perform(click());
+        checkKhongChe(R.id.btnGhiThu, R.id.btnXoaLanThu);
+        scrollClick(R.id.btnGhiThu);
+        inDialog(android.R.id.button1).perform(click());
+        waitVisible(R.string.da_dong_du);
+        checkKhongChe(R.id.btnXoaLanThu);
     }
 
     @Test

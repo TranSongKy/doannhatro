@@ -52,15 +52,19 @@ public class HoaDonAdapter extends RecyclerView.Adapter<HoaDonAdapter.ViewHolder
         showTenNhom(holder.tvNhom, position);
         holder.tvTen.setText(context.getString(R.string.phong_va_ten,
                 hd.getHopDong().getMaPhong(), hd.getHopDong().getTenNguoiDaiDien()));
-        String ghiChu = getGhiChu(context, hd);
-        holder.tvGhiChu.setText(ghiChu);
-        holder.tvGhiChu.setVisibility(ghiChu.isEmpty() ? View.GONE : View.VISIBLE);
+        showOrHide(holder.tvGhiChu, getGhiChu(context, hd));
+        showOrHide(holder.tvDaDong, HoaDonText.getDaDongMotPhan(context, hd));
         holder.khoiTien.setVisibility(hd.isDaLap() ? View.VISIBLE : View.GONE);
         if (hd.isDaLap()) {
             holder.tvTongTien.setText(FormatUtils.formatMoney(HoaDonCalculator.calcTongTien(hd)));
             showTrangThai(holder.tvTrangThai, hd);
         }
         holder.dong.setOnClickListener(v -> khiChon.accept(hd));
+    }
+
+    private static void showOrHide(TextView o, String chu) {
+        o.setText(chu);
+        o.setVisibility(chu.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     private void showTenNhom(TextView tvNhom, int position) {
@@ -130,6 +134,7 @@ public class HoaDonAdapter extends RecyclerView.Adapter<HoaDonAdapter.ViewHolder
         final View dong;
         final TextView tvTen;
         final TextView tvGhiChu;
+        final TextView tvDaDong;
         final View khoiTien;
         final TextView tvTongTien;
         final TextView tvTrangThai;
@@ -140,6 +145,7 @@ public class HoaDonAdapter extends RecyclerView.Adapter<HoaDonAdapter.ViewHolder
             dong = v.findViewById(R.id.dongHoaDon);
             tvTen = v.findViewById(R.id.tvTen);
             tvGhiChu = v.findViewById(R.id.tvGhiChu);
+            tvDaDong = v.findViewById(R.id.tvDaDong);
             khoiTien = v.findViewById(R.id.khoiTien);
             tvTongTien = v.findViewById(R.id.tvTongTien);
             tvTrangThai = v.findViewById(R.id.tvTrangThai);

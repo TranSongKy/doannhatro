@@ -5,6 +5,7 @@ import android.content.Context;
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.HopDong;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.models.ThanhToan;
 
 /** Đổi mã lưu trong CSDL và ngoại lệ thành câu tiếng Việt trong strings.xml. */
 public final class UiText {
@@ -30,6 +31,11 @@ public final class UiText {
 
     public static int getCachThu(String cachThu) {
         return HopDong.CACH_THU_TRA_TRUOC.equals(cachThu) ? R.string.tra_truoc : R.string.tra_sau;
+    }
+
+    /** MD09: thêm tên của trừ cọc và cấn trừ. */
+    public static int getHinhThuc(String hinhThuc) {
+        return ThanhToan.HINH_THUC_TIEN_MAT.equals(hinhThuc) ? R.string.tien_mat : R.string.chuyen_khoan;
     }
 
     /** Câu lỗi hoàn chỉnh, đã điền số và tháng vào chỗ trống nếu câu có. */

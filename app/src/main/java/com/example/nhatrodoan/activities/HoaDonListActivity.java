@@ -1,5 +1,7 @@
 package com.example.nhatrodoan.activities;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -9,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.nhatrodoan.R;
+import com.example.nhatrodoan.adapters.CongNoAdapter;
 import com.example.nhatrodoan.adapters.HoaDonAdapter;
 import com.example.nhatrodoan.models.HoaDon;
 import com.example.nhatrodoan.models.TaiKhoan;
@@ -17,22 +20,33 @@ import com.example.nhatrodoan.utils.DateUtils;
 import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.HoaDonCalculator;
 import com.example.nhatrodoan.utils.HoaDonManager;
+import com.example.nhatrodoan.utils.ThuTienManager;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** MH10 Danh sách hóa đơn: chọn tháng, thấy phòng nào chưa lập và còn thiếu gì, phòng nào đã lập. */
+/**
+ * MH10 Danh sách hóa đơn, có hai cách xem. Theo tháng: phòng nào chưa lập và còn thiếu gì, phòng nào đã lập.
+ * Nợ quá hạn: hóa đơn của mọi tháng đã qua hạn mà chưa đóng đủ, gom theo hợp đồng (FR63).
+ */
 public class HoaDonListActivity extends BaseActivity {
 
     private static final String KEY_KY = "ky";
     private static final String KEY_BANG_GIA = "hopBangGia";
+    private static final String EXTRA_XEM_NO = "xemNo";
 
     private HoaDonManager manager;
+    private ThuTienManager thuTienManager;
     private HoaDonAdapter adapter;
+    private CongNoAdapter noAdapter;
+    private RecyclerView rvHoaDon;
+    private ChipGroup cgCheDo;
+    private TextView tvTongNo;
     private View thanhCho;
     private TextView tvTrong;
     private TextInputLayout tilKy;
@@ -41,6 +55,13 @@ public class HoaDonListActivity extends BaseActivity {
 
     /** Tháng đang xem, null là chưa biết, phải hỏi HoaDonManager. */
     private String ky;
+    /** Chưa có hợp đồng nào thì không có tháng nào để chọn. */
+    private boolean coThangDeChon;
+
+    /** Mở thẳng phần nợ quá hạn, dùng cho nút "Xem nợ" ở trang chính. */
+    static Intent newIntentXemNo(Context context) {
+        return new Intent(context, HoaDonListActivity.class).putExtra(EXTRA_XEM_NO, true);
+    }
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -50,14 +71,22 @@ public class HoaDonListActivity extends BaseActivity {
         }
         setContentView(R.layout.activity_hoa_don_list);
         manager = new HoaDonManager(this);
+        thuTienManager = new ThuTienManager(this);
         thanhCho = findViewById(R.id.thanhCho);
         tvTrong = findViewById(R.id.tvTrong);
         tilKy = findViewById(R.id.tilKy);
         actKy = findViewById(R.id.actKy);
         this.<MaterialToolbar>findViewById(R.id.toolbar).setNavigationOnClickListener(
                 v -> getOnBackPressedDispatcher().onBackPressed());
+        tvTongNo = findViewById(R.id.tvTongNo);
+        cgCheDo = findViewById(R.id.cgCheDo);
+        rvHoaDon = findViewById(R.id.rvHoaDon);
         adapter = new HoaDonAdapter(this::onHoaDonClick);
-        this.<RecyclerView>findViewById(R.id.rvHoaDon).setAdapter(adapter);
+        noAdapter = new CongNoAdapter(this::onHoaDonClick);
+        if (savedInstanceState == null && getIntent().getBooleanExtra(EXTRA_XEM_NO, false)) {
+            cgCheDo.check(R.id.chipNoQuaHan);
+        }
+        cgCheDo.setOnCheckedStateChangeListener((nhom, dsId) -> onCheDoChanged());
         hopBangGia = new DichVuDialog(this, manager, () -> {
             showMessage(getString(R.string.da_luu_bang_gia));
             loadHoaDon();
@@ -83,12 +112,71 @@ public class HoaDonListActivity extends BaseActivity {
         } else {
             showKy(ky);
         }
+        showCheDo();
+        if (isXemNo()) {
+            loadNo();
+        }
     }
 
-    /** Chưa có hợp đồng nào thì không có tháng nào để chọn, chỉ để lại câu hướng dẫn. */
+    // ----- Hai cách xem -----
+
+    private boolean isXemNo() {
+        return cgCheDo.getCheckedChipId() == R.id.chipNoQuaHan;
+    }
+
+    private void onCheDoChanged() {
+        showCheDo();
+        if (isXemNo()) {
+            loadNo();
+        } else if (ky != null) {
+            loadHoaDon();
+        }
+    }
+
+    /** Đổi ô chọn tháng, danh sách và câu của màn trống theo cách đang xem. */
+    private void showCheDo() {
+        boolean xemNo = isXemNo();
+        RecyclerView.Adapter<?> canDung = xemNo ? noAdapter : adapter;
+        // Gắn lại đúng adapter đang dùng thì danh sách nhảy về đầu, mất chỗ đang xem.
+        if (rvHoaDon.getAdapter() != canDung) {
+            rvHoaDon.setAdapter(canDung);
+            tvTrong.setVisibility(View.GONE);
+        }
+        tilKy.setVisibility(!xemNo && coThangDeChon ? View.VISIBLE : View.GONE);
+        if (xemNo) {
+            tvTrong.setText(R.string.khong_co_no);
+        } else {
+            tvTongNo.setVisibility(View.GONE);
+            tvTrong.setText(coThangDeChon ? R.string.thang_chua_co_hoa_don : R.string.chua_co_hoa_don);
+        }
+    }
+
+    // ----- Nợ quá hạn (FR63) -----
+
+    private void loadNo() {
+        thanhCho.setVisibility(View.VISIBLE);
+        BackgroundTask.load(this, thuTienManager::getHoaDonConNo, ds -> {
+            // Trong lúc đọc mà đã chuyển về xem theo tháng thì bỏ kết quả này.
+            if (isXemNo()) {
+                showNo(ds);
+            }
+        }, this::onLoadError);
+    }
+
+    private void showNo(List<HoaDon> ds) {
+        thanhCho.setVisibility(View.INVISIBLE);
+        noAdapter.setData(ds);
+        tvTrong.setVisibility(ds.isEmpty() ? View.VISIBLE : View.GONE);
+        tvTongNo.setVisibility(ds.isEmpty() ? View.GONE : View.VISIBLE);
+        tvTongNo.setText(getString(R.string.tong_no_qua_han, HoaDonCalculator.countPhong(ds),
+                FormatUtils.formatMoney(HoaDonCalculator.calcTongNo(ds))));
+    }
+
+    // ----- Theo tháng (FR40) -----
+
     private void showCacKy(List<String> cacKy) {
-        tilKy.setVisibility(cacKy.isEmpty() ? View.GONE : View.VISIBLE);
-        tvTrong.setText(cacKy.isEmpty() ? R.string.chua_co_hoa_don : R.string.thang_chua_co_hoa_don);
+        coThangDeChon = !cacKy.isEmpty();
+        showCheDo();
         List<String> dsChu = new ArrayList<>();
         for (String k : cacKy) {
             dsChu.add(getTenKy(k));
@@ -113,11 +201,14 @@ public class HoaDonListActivity extends BaseActivity {
     }
 
     private void loadHoaDon() {
+        if (isXemNo()) {
+            return;
+        }
         String kyDangDoc = ky;
         thanhCho.setVisibility(View.VISIBLE);
         BackgroundTask.load(this, () -> manager.getHoaDonTheoKy(kyDangDoc), ds -> {
-            // Trong lúc đọc mà đã chọn tháng khác thì bỏ kết quả cũ.
-            if (kyDangDoc.equals(ky)) {
+            // Trong lúc đọc mà đã chọn tháng khác, hoặc chuyển sang xem nợ, thì bỏ kết quả cũ.
+            if (kyDangDoc.equals(ky) && !isXemNo()) {
                 showHoaDon(ds);
             }
         }, this::onLoadError);

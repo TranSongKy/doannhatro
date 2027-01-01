@@ -9,17 +9,21 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.nhatrodoan.R;
+import com.example.nhatrodoan.adapters.ThanhToanAdapter;
 import com.example.nhatrodoan.models.ChiTietHoaDon;
 import com.example.nhatrodoan.models.HoaDon;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.models.ThanhToan;
 import com.example.nhatrodoan.utils.BackgroundTask;
 import com.example.nhatrodoan.utils.FormErrors;
 import com.example.nhatrodoan.utils.FormatUtils;
@@ -28,20 +32,25 @@ import com.example.nhatrodoan.utils.HoaDonImage;
 import com.example.nhatrodoan.utils.HoaDonManager;
 import com.example.nhatrodoan.utils.HoaDonText;
 import com.example.nhatrodoan.utils.TextChangeWatcher;
+import com.example.nhatrodoan.utils.ThuTienManager;
 import com.example.nhatrodoan.utils.UiText;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
-/** MH11: xem trước rồi lưu hóa đơn của một kỳ (FR40.7), hoặc xem, chia sẻ, xóa hóa đơn đã lưu. */
+/** MH11: xem trước rồi lưu hóa đơn của một kỳ (FR40.7), hoặc xem, thu tiền, chia sẻ, xóa hóa đơn đã lưu. */
 public class HoaDonDetailActivity extends BaseActivity {
 
     private static final String KEY_ID = "idHoaDon";
     private static final String EXTRA_HOP_DONG = "idHopDong";
     private static final String EXTRA_KY = "ky";
+    private static final String KEY_THU_TIEN = "hopThuTien";
 
     private HoaDonManager manager;
+    private ThuTienManager thuTienManager;
     private TheHoaDon theHoaDon;
     private FormErrors loi;
     private MaterialToolbar toolbar;
@@ -50,6 +59,12 @@ public class HoaDonDetailActivity extends BaseActivity {
     private EditText edtTienPhong;
     private View btnLuu;
     private View btnChiaSeAnh;
+    private ThanhToanAdapter lanThuAdapter;
+    private TextView tvDaDong;
+    private TextView tvCanHoan;
+    private View btnGhiThu;
+    private View khoiLanThu;
+    private ThuTienDialog hopThuTien;
     private ConfirmDeleteDialog hopXoa;
 
     /** 0 là đang xem trước, chưa lưu. */
@@ -57,6 +72,7 @@ public class HoaDonDetailActivity extends BaseActivity {
     /** Hóa đơn đang hiện, null khi chưa đọc xong. */
     private HoaDon hoaDon;
     private String tenNhaTro;
+    private List<ThanhToan> dsLanThu = new ArrayList<>();
 
     /** Đang ghi thì bấm quay lại không có tác dụng. */
     private final OnBackPressedCallback chanQuayLai = new OnBackPressedCallback(false) {
@@ -82,12 +98,19 @@ public class HoaDonDetailActivity extends BaseActivity {
         }
         setContentView(R.layout.activity_hoa_don_detail);
         manager = new HoaDonManager(this);
+        thuTienManager = new ThuTienManager(this);
         toolbar = findViewById(R.id.toolbar);
         thanhCho = findViewById(R.id.thanhCho);
         tilTienPhong = findViewById(R.id.tilTienPhong);
         edtTienPhong = findViewById(R.id.edtTienPhong);
         btnLuu = findViewById(R.id.btnLuu);
         btnChiaSeAnh = findViewById(R.id.btnChiaSeAnh);
+        tvDaDong = findViewById(R.id.tvDaDong);
+        tvCanHoan = findViewById(R.id.tvCanHoan);
+        btnGhiThu = findViewById(R.id.btnGhiThu);
+        khoiLanThu = findViewById(R.id.khoiLanThu);
+        lanThuAdapter = new ThanhToanAdapter(this::confirmXoaLanThu);
+        this.<RecyclerView>findViewById(R.id.rvLanThu).setAdapter(lanThuAdapter);
         theHoaDon = new TheHoaDon(findViewById(R.id.khoiHoaDon));
         loi = new FormErrors(findViewById(R.id.tvLoi));
         loi.addField(HoaDonManager.TRUONG_TIEN_PHONG, tilTienPhong);
@@ -96,6 +119,7 @@ public class HoaDonDetailActivity extends BaseActivity {
         getOnBackPressedDispatcher().addCallback(this, chanQuayLai);
         edtTienPhong.addTextChangedListener(new TextChangeWatcher(this::showTienPhongDaSua));
         btnLuu.setOnClickListener(v -> onSaveClick());
+        btnGhiThu.setOnClickListener(v -> showHopThuTien(null));
         btnChiaSeAnh.setOnClickListener(v -> shareAnh());
         findViewById(R.id.btnChiaSeChu).setOnClickListener(v -> shareChu());
         findViewById(R.id.btnXoa).setOnClickListener(v -> confirmDelete());
@@ -103,13 +127,21 @@ public class HoaDonDetailActivity extends BaseActivity {
         // Lưu xong rồi màn mới bị dựng lại thì phải mở hóa đơn đã lưu, không mở lại bản xem trước.
         idHoaDon = savedInstanceState != null
                 ? savedInstanceState.getLong(KEY_ID) : getIntent().getLongExtra(KEY_ID, 0);
-        loadHoaDon(this::showHoaDon);
+        Bundle dangGhiThu = savedInstanceState == null ? null : savedInstanceState.getBundle(KEY_THU_TIEN);
+        loadHoaDon(hd -> {
+            showHoaDon(hd);
+            if (dangGhiThu != null) {
+                showHopThuTien(dangGhiThu);
+            }
+        });
     }
 
     private void loadHoaDon(Consumer<HoaDon> khiXong) {
         thanhCho.setVisibility(View.VISIBLE);
-        // Hai việc chạy lần lượt trên cùng một luồng, nên lúc hiện hóa đơn thì đã có tên nhà trọ.
+        // Các việc chạy lần lượt trên cùng một luồng, nên lúc hiện hóa đơn thì đã có tên nhà trọ và các lần thu.
         BackgroundTask.load(this, manager::getTenNhaTro, ten -> tenNhaTro = ten, this::onLoadError);
+        BackgroundTask.load(this, () -> thuTienManager.getThanhToan(idHoaDon), ds -> dsLanThu = ds,
+                this::onLoadError);
         long idHopDong = getIntent().getLongExtra(EXTRA_HOP_DONG, 0);
         String ky = getIntent().getStringExtra(EXTRA_KY);
         BackgroundTask.load(this,
@@ -127,6 +159,7 @@ public class HoaDonDetailActivity extends BaseActivity {
         if (hd.isDaLap()) {
             // Hóa đơn nhận phòng chỉ bị xóa cùng hợp đồng (FR94.2).
             setVisible(R.id.btnXoa, !HoaDon.LOAI_NHAN_PHONG.equals(hd.getLoaiHoaDon()));
+            showThuTien();
         } else {
             tilTienPhong.setVisibility(isSuaDuocTienPhong() ? View.VISIBLE : View.GONE);
             showTienPhongDaSua();
@@ -183,7 +216,7 @@ public class HoaDonDetailActivity extends BaseActivity {
         loadHoaDon(hd -> {
             showHoaDon(hd);
             scrollToChiaSe();
-            showSnackbar(btnChiaSeAnh, HoaDonText.getCau(this, R.string.da_luu_hoa_don, hd));
+            showSnackbar(btnGhiThu, HoaDonText.getCau(this, R.string.da_luu_hoa_don, hd));
         });
     }
 
@@ -198,6 +231,66 @@ public class HoaDonDetailActivity extends BaseActivity {
         thanhCho.setVisibility(dangGhi ? View.VISIBLE : View.INVISIBLE);
         btnLuu.setEnabled(!dangGhi);
         chanQuayLai.setEnabled(dangGhi);
+    }
+
+    // ----- Thu tiền (FR58, FR66) -----
+
+    private void showThuTien() {
+        tvDaDong.setText(getTinhTrangDong());
+        long canHoan = HoaDonCalculator.calcCanHoan(hoaDon);
+        tvCanHoan.setText(getString(R.string.can_hoan, FormatUtils.formatMoney(canHoan)));
+        tvCanHoan.setVisibility(canHoan > 0 ? View.VISIBLE : View.GONE);
+        setVisible(R.id.btnGhiThu, HoaDonCalculator.calcConLai(hoaDon) > 0);
+        lanThuAdapter.setData(dsLanThu);
+        setVisible(R.id.khoiLanThu, !dsLanThu.isEmpty());
+    }
+
+    private String getTinhTrangDong() {
+        if (HoaDonCalculator.calcConLai(hoaDon) == 0) {
+            return getString(R.string.da_dong_du);
+        }
+        return hoaDon.getDaThu() == 0
+                ? getString(R.string.chua_dong) : HoaDonText.getDaDongMotPhan(this, hoaDon);
+    }
+
+    /** @param state chữ đang nhập dở khi màn hình bị dựng lại, null là mở mới */
+    private void showHopThuTien(@Nullable Bundle state) {
+        if (hopThuTien != null && hopThuTien.isShowing()) {
+            return;
+        }
+        hopThuTien = new ThuTienDialog(this, thuTienManager, hoaDon, this::onThuTienChanged);
+        hopThuTien.show(state);
+    }
+
+    private void confirmXoaLanThu(ThanhToan tt) {
+        if (hopXoa != null && hopXoa.isShowing()) {
+            return;
+        }
+        String soTien = FormatUtils.formatMoney(tt.getSoTien());
+        hopXoa = new ConfirmDeleteDialog(this, () -> thuTienManager.delete(tt.getId()),
+                () -> onThuTienChanged(getString(R.string.da_xoa_lan_thu, soTien)));
+        hopXoa.show(getString(R.string.xoa_lan_thu_hoi, soTien),
+                getString(R.string.xoa_lan_thu_giai_thich, FormatUtils.formatDate(tt.getNgayTra())));
+    }
+
+    /**
+     * Đọc lại từ CSDL để số còn lại, nhãn và danh sách luôn khớp nhau.
+     *
+     * @param viecVuaLam "Đã ghi thu ..." hoặc "Đã xóa lần thu ...", câu báo thêm số còn lại vào sau
+     */
+    private void onThuTienChanged(String viecVuaLam) {
+        loadHoaDon(hd -> {
+            showHoaDon(hd);
+            // Đóng đủ thì nút ghi thu đã ẩn, câu báo đứng trên danh sách để không che nút xóa.
+            showSnackbar(btnGhiThu.getVisibility() == View.VISIBLE ? btnGhiThu : khoiLanThu,
+                    getCauBaoThuTien(viecVuaLam));
+        });
+    }
+
+    private String getCauBaoThuTien(String viecVuaLam) {
+        long conLai = HoaDonCalculator.calcConLai(hoaDon);
+        return conLai == 0 ? getString(R.string.cau_bao_du, viecVuaLam)
+                : getString(R.string.cau_bao_con, viecVuaLam, FormatUtils.formatMoney(conLai));
     }
 
     // ----- Chia sẻ (FR57) -----
@@ -264,16 +357,25 @@ public class HoaDonDetailActivity extends BaseActivity {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         theHoaDon.setHuongKhoiTong(newConfig);
+        if (hopThuTien != null && hopThuTien.isShowing()) {
+            hopThuTien.reopenCalendar();
+        }
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putLong(KEY_ID, idHoaDon);
+        if (hopThuTien != null && hopThuTien.isShowing()) {
+            outState.putBundle(KEY_THU_TIEN, hopThuTien.saveState());
+        }
     }
 
     @Override
     protected void onDestroy() {
+        if (hopThuTien != null) {
+            hopThuTien.dismiss();
+        }
         if (hopXoa != null) {
             hopXoa.dismiss();
         }

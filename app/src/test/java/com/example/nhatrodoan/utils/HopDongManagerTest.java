@@ -14,6 +14,7 @@ import com.example.nhatrodoan.database.FakeNguoiThueDao;
 import com.example.nhatrodoan.database.FakeNhaTroDb;
 import com.example.nhatrodoan.database.FakeNhatKyHoatDongDao;
 import com.example.nhatrodoan.database.FakePhongDao;
+import com.example.nhatrodoan.database.FakeThanhToanDao;
 import com.example.nhatrodoan.models.ChiTietHoaDon;
 import com.example.nhatrodoan.models.DayTro;
 import com.example.nhatrodoan.models.HoaDon;
@@ -22,6 +23,7 @@ import com.example.nhatrodoan.models.NguoiThue;
 import com.example.nhatrodoan.models.NhatKyHoatDong;
 import com.example.nhatrodoan.models.Phong;
 import com.example.nhatrodoan.models.TaiKhoan;
+import com.example.nhatrodoan.models.ThanhToan;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -609,12 +611,19 @@ public class HopDongManagerTest {
         h.setCachThu(HopDong.CACH_THU_TRA_TRUOC);
         long daThu = insert(h);
         HoaDon nhanPhong = hoaDonDao.getByHopDong(daThu).get(0);
-        hoaDonDao.getRow(nhanPhong.getId()).setDaThu(1);
+        ThuTienManager thuTienManager = new ThuTienManager(db, new FakeThanhToanDao(db, hoaDonDao), hoaDonDao,
+                hopDongDao, new NhatKyLogger(nhatKyDao, session), session);
+        ThanhToan tt = new ThanhToan();
+        tt.setIdHoaDon(nhanPhong.getId());
+        tt.setSoTien(1);
+        tt.setNgayTra(DateUtils.today());
+        tt.setHinhThuc(ThanhToan.HINH_THUC_TIEN_MAT);
+        thuTienManager.insert(tt);
         assertEquals(R.string.loi_xoa_hop_dong_da_thu,
                 assertThrows(StateException.class, () -> manager.delete(daThu)).getIdThongBao());
         assertEquals(1, hoaDonDao.getAll().size());
 
-        hoaDonDao.getRow(nhanPhong.getId()).setDaThu(0);
+        thuTienManager.delete(thuTienManager.getThanhToan(nhanPhong.getId()).get(0).getId());
         manager.delete(daThu);
         assertTrue(hoaDonDao.getAll().isEmpty());
         assertTrue(manager.getAll().isEmpty());
