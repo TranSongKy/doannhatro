@@ -4,6 +4,8 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
+import java.util.Calendar;
+import java.util.GregorianCalendar;
 import java.util.Locale;
 
 public class FormatUtilsTest {
@@ -45,5 +47,7 @@ public class FormatUtilsTest {
         assertEquals("05/01/2026", FormatUtils.formatDate("2026-01-05"));
         assertEquals("", FormatUtils.formatDate(null));
         assertEquals("2026-01-05", FormatUtils.toNgay(2026, 1, 5));
+        assertEquals("2026-12-31",
+                FormatUtils.toNgay(new GregorianCalendar(2026, Calendar.DECEMBER, 31)));
     }
 }

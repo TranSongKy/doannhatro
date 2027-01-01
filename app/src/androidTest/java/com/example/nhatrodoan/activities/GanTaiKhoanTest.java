@@ -204,7 +204,10 @@ public class GanTaiKhoanTest {
     }
 
     private static void chooseNguoiThue() {
-        waitUntil(() -> chooseItem(inDialog(R.id.actNguoiThue), "B01, Mẫu An"));
+        // Đọc xong danh sách người thì ô này mới hiện.
+        waitUntil(() -> inDialog(R.id.tilNguoiThue)
+                .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+        chooseItem(inDialog(R.id.actNguoiThue), "B01, Mẫu An");
         inDialog(R.id.actNguoiThue).check(matches(withText("B01, Mẫu An")));
     }
 

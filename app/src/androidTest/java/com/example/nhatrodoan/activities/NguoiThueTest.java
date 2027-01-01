@@ -12,6 +12,7 @@ import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -121,6 +122,8 @@ public class NguoiThueTest {
         onView(withId(R.id.edtNgayVao)).check(matches(withText("05/10/2026")));
         chooseDate(R.id.edtNgayRoi, 2026, 10, 4);
         saveAndWaitError(R.string.loi_ngay_roi_truoc_ngay_vao);
+        chooseDate(R.id.edtNgayRoi, 2099, 12, 31);
+        saveAndWaitError(R.string.loi_ngay_roi_sau_hom_nay);
 
         onView(withId(R.id.edtNgayRoi)).perform(scrollTo(), click());
         inDialog(android.R.id.button3).perform(click());
@@ -368,7 +371,8 @@ public class NguoiThueTest {
 
     /** Ô chọn phòng nạp xong thì nút Lưu mới sáng. */
     private static void choosePhong(String chu) {
-        waitUntil(() -> chooseItem(onView(withId(R.id.actPhong)), chu));
+        waitUntil(() -> onView(withId(R.id.btnLuu)).check(matches(isEnabled())));
+        chooseItem(onView(withId(R.id.actPhong)), chu);
         onView(withId(R.id.actPhong)).check(matches(withText(chu)));
     }
 

@@ -14,6 +14,7 @@ import com.example.nhatrodoan.models.TaiKhoan;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
@@ -253,7 +254,7 @@ public class NhaTroManager {
     }
 
     /** KT1 và KT4. Cắt luôn khoảng trắng thừa ở hai đầu. */
-    private static void requireNhapDu(NguoiThue n) {
+    private void requireNhapDu(NguoiThue n) {
         n.setHoTen(InputValidator.requireText(
                 n.getHoTen(), TRUONG_HO_TEN, R.string.loi_thieu_ho_ten));
         n.setSoDienThoai(InputValidator.requireText(
@@ -267,6 +268,9 @@ public class NhaTroManager {
         if (n.isDaRoi()) {
             InputValidator.requireDateOrder(n.getNgayVao(), n.getNgayRoi(), true,
                     TRUONG_NGAY_ROI, R.string.loi_ngay_roi_truoc_ngay_vao);
+            // Có ngày rời là vào nhóm "đã rời" ngay, nên chưa tới ngày thì chưa được ghi.
+            InputValidator.requireDateOrder(n.getNgayRoi(), getHomNay(), true,
+                    TRUONG_NGAY_ROI, R.string.loi_ngay_roi_sau_hom_nay);
         }
     }
 
@@ -299,6 +303,11 @@ public class NhaTroManager {
             throw new StateException(R.string.loi_khong_tim_thay_phong);
         }
         return p;
+    }
+
+    /** Để riêng một hàm cho unit test thay bằng ngày cố định. */
+    String getHomNay() {
+        return FormatUtils.toNgay(Calendar.getInstance());
     }
 
     private NguoiThue requireNguoiThue(long id) {

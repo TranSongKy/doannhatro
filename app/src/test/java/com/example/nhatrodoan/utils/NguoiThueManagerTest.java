@@ -27,6 +27,8 @@ import java.util.function.Consumer;
 /** Phần người thuê của NhaTroManager. Tên, số điện thoại, số giấy tờ là DỮ LIỆU MẪU. */
 public class NguoiThueManagerTest {
 
+    private static final String HOM_NAY = "2027-01-01";
+
     private FakeNguoiThueDao nguoiThueDao;
     private SessionManager session;
     private NhaTroManager manager;
@@ -40,7 +42,12 @@ public class NguoiThueManagerTest {
         FakePhongDao phongDao = new FakePhongDao(db, dayTroDao);
         nguoiThueDao = new FakeNguoiThueDao(db, phongDao);
         session = new SessionManager();
-        manager = new NhaTroManager(db, dayTroDao, phongDao, nguoiThueDao, session);
+        manager = new NhaTroManager(db, dayTroDao, phongDao, nguoiThueDao, session) {
+            @Override
+            String getHomNay() {
+                return HOM_NAY;
+            }
+        };
         loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
 
         DayTro d = new DayTro();
@@ -105,6 +112,24 @@ public class NguoiThueManagerTest {
         n.setNgayRoi("2026-10-01");
         manager.saveNguoiThue(n);
         assertTrue(nguoiThueDao.getAll().get(0).isDaRoi());
+    }
+
+    /** Hôm nay cố định ở mùng 1 Tết dương lịch, để hôm qua nằm ở tháng khác, năm khác. */
+    @Test
+    public void ngayRoi_homQuaVaHomNayThiDuoc_ngayMaiTuChoi() {
+        NguoiThue n = create(0, "Mẫu An");
+        n.setNgayRoi("2027-01-02");
+        InputException loi = assertThrows(InputException.class, () -> manager.saveNguoiThue(n));
+        assertEquals(NhaTroManager.TRUONG_NGAY_ROI, loi.getTruong());
+        assertEquals(R.string.loi_ngay_roi_sau_hom_nay, loi.getIdThongBao());
+        assertTrue(manager.searchNguoiThue("").isEmpty());
+
+        n.setNgayRoi(HOM_NAY);
+        manager.saveNguoiThue(n);
+        NguoiThue homQua = create(0, "Mẫu Bình");
+        homQua.setNgayRoi("2026-12-31");
+        manager.saveNguoiThue(homQua);
+        assertEquals(2, manager.searchNguoiThue("").size());
     }
 
     @Test
