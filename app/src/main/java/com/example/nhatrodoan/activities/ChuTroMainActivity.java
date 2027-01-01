@@ -1,5 +1,6 @@
 package com.example.nhatrodoan.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
@@ -13,6 +14,10 @@ public class ChuTroMainActivity extends BaseMainActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        openMainScreen(R.layout.activity_chu_tro_main, TaiKhoan.VAI_TRO_CHU_TRO, savedInstanceState);
+        if (!openMainScreen(R.layout.activity_chu_tro_main, TaiKhoan.VAI_TRO_CHU_TRO, savedInstanceState)) {
+            return;
+        }
+        findViewById(R.id.btnDayPhong).setOnClickListener(
+                v -> startActivity(new Intent(this, PhongListActivity.class)));
     }
 }

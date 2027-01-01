@@ -36,6 +36,17 @@
         <activity
             android:name=".activities.TaiKhoanActivity"
             android:exported="false" />
+        <!-- stateHidden: có ô nhập nhưng mới vào thì chưa bật bàn phím lên che danh sách. -->
+        <activity
+            android:name=".activities.PhongListActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <!-- singleTop: chạm nhanh hai lần vào một phòng cũng chỉ mở một màn hình. -->
+        <activity
+            android:name=".activities.PhongDetailActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
     </application>
 
 </manifest>

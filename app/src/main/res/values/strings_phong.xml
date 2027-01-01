@@ -24,11 +24,12 @@
 
     <!-- Dãy -->
     <string name="ten_day">Tên dãy</string>
+    <string name="ten_day_goi_y">Ví dụ: Dãy A</string>
     <string name="them_day">Thêm dãy</string>
     <string name="sua_day">Sửa tên dãy</string>
-    <string name="sua_day_ten">Sửa dãy %1$s</string>
-    <string name="xoa_day_ten">Xóa dãy %1$s</string>
-    <string name="xoa_day_hoi">Xóa dãy \"%1$s\"?</string>
+    <string name="sua_day_ten">Sửa tên %1$s</string>
+    <string name="xoa_day_ten">Xóa %1$s</string>
+    <string name="xoa_day_hoi">Xóa \"%1$s\"?</string>
     <string name="xoa_day_giai_thich">Dãy đã xóa không lấy lại được. Dãy còn phòng thì không xóa được.</string>
     <string name="da_them_day">Đã thêm dãy.</string>
     <string name="da_sua_day">Đã sửa tên dãy.</string>
@@ -40,7 +41,7 @@
 
     <!-- MH04 Chi tiết phòng -->
     <string name="them_phong">Thêm phòng</string>
-    <string name="them_phong_vao">Thêm phòng vào dãy %1$s</string>
+    <string name="them_phong_vao">Thêm phòng vào %1$s</string>
     <string name="phong_ma">Phòng %1$s</string>
     <string name="day">Dãy</string>
     <string name="ma_phong">Mã phòng</string>

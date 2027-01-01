@@ -30,7 +30,14 @@
                 app:layout_constraintWidth_max="@dimen/be_rong_toi_da">
 
                 <include layout="@layout/view_tai_khoan_dang_nhap" />
+
                 <!-- Phần báo cáo và lối vào các module của chủ trọ thêm ở đây -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDayPhong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cach_thuong"
+                    android:text="@string/day_va_phong" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
