@@ -146,7 +146,7 @@ Tiêu chí chấp nhận:
 Tiêu chí chấp nhận:
 - FR16.1 Phòng không ở trạng thái "trống" thì bị từ chối. (cũ FR17)
 - FR16.2 Giá thuê được điền sẵn bằng giá niêm yết, sửa được. (cũ FR18)
-- FR19.1 Đã qua ngày kết thúc mà chủ trọ chưa kết thúc thì hợp đồng vẫn hiệu lực, mang nhãn "quá hạn", vẫn lập được hóa đơn. (cũ FR20)
+- FR19.1 Đã qua ngày kết thúc mà chủ trọ chưa kết thúc thì hợp đồng vẫn hiệu lực, mang nhãn "hết hạn", vẫn lập được hóa đơn. (cũ FR20)
 - FR21.1 Số xe mới chỉ áp dụng cho hóa đơn lập sau đó. (cũ FR24, Q-07)
 - FR21.2 Người đại diện mới phải là người đang ở phòng đó. (cũ FR25, Q-08)
 - FR21.3 Không sửa được cách thu của hợp đồng đã lưu. (cũ FR26)
@@ -430,7 +430,7 @@ Mọi con số là dữ liệu mẫu, đơn giá điện 2.091đ/kWh. T2, T3, T7
 | T2 | Trả sau, vào 10/3 | Số cũ là chỉ số ban đầu. 22 ngày: 1.277.000đ | 35, 47 |
 | T3 | Trả sau, khách cũ rời 15/3, khách mới vào 20/3 | 871.000đ và 697.000đ. Nợ cũ ở hợp đồng cũ. Khách cũ có ngày rời 15/3 | 27, 47, 50, 63 |
 | T4 | Đổi giá niêm yết khi đang thuê | Tiền phòng theo giá thuê trong hợp đồng | 45 |
-| T5 | Qua ngày kết thúc, chưa gia hạn | Vẫn hiệu lực, nhãn quá hạn, vẫn lập hóa đơn | 09, 19, 40 |
+| T5 | Qua ngày kết thúc, chưa gia hạn | Vẫn hiệu lực, nhãn "hết hạn", vẫn lập hóa đơn | 09, 19, 40 |
 | T6 | Hóa đơn kỳ 3, trả một phần ngày 4/4 | 3/4 chưa nợ, 6/4 nợ. Khoản trả 4/4 vào doanh thu tháng 4 | 58, 63, 67, 68 |
 | T7 | Trả trước, vào 10/3; kỳ 3 dùng 40 kWh, 3 m³, 1 xe | Nhận phòng 1.277.000đ. Hóa đơn 1/4: 2.058.640đ | 45, 49 |
 | T8 | Trả trước, đã trả đủ hóa đơn 1/5, trả phòng 15/5; tháng 5 dùng 20 kWh, 2 m³, 1 xe | Hóa đơn cuối 201.820đ. Cần hoàn 929.000đ | 50, 51 |
@@ -529,7 +529,7 @@ Mỗi lần trình bày chọn một hoặc vài module, với điều kiện c�
 Ghi chú khi trình diễn từng phần:
 1. Tạo tài khoản (FR102) nằm ở MD01, vì chưa có nó thì chủ trọ không đăng nhập được. Phần gắn tài khoản với người thuê (FR102.1) chỉ thử được sau MD03.
 2. Phần phải chờ module sau mới thử đủ:
-   - Sau MD04: FR05.1 (hợp đồng), FR08.1, FR09.
+   - Sau MD04: FR05.1 (hợp đồng), FR08.1, FR09, FR11.1 (hợp đồng), FR11.2.
    - Sau MD07: FR22.1, FR30.1, FR38.3.
    - Sau MD08: phần khách trả dư của FR38.3.
    - Sau MD09: FR47 (khách trả phòng giữa tháng), FR65.2, FR66.1, FR67 (trừ cọc, cấn trừ), FR94.1.
@@ -587,7 +587,7 @@ Ghi chú khi trình diễn từng phần:
 | Hóa đơn tự giải thích (CT2) | FR79 | Nếu đơn giá của một khoản khác kỳ liền trước, thì hệ thống phải ghi cả đơn giá cũ và đơn giá mới. | Nhóm đề xuất, cải tiến từ ĐT [S44] |
 | Hóa đơn tự giải thích (CT2) | FR80 | Nếu tiền phòng tính theo ngày ở, thì hệ thống phải ghi số ngày ở cạnh khoản tiền phòng. | Nhóm đề xuất, cải tiến từ ĐT [S34][S44] |
 | Hóa đơn tự giải thích (CT2) | FR81 | Nếu hợp đồng chưa có hóa đơn kỳ liền trước, thì hệ thống phải bỏ phần so sánh. | Nhóm đề xuất, cải tiến từ ĐT [S44] |
-| Việc cần làm (CT3) | FR82 | Khi mở màn tổng quan, hệ thống phải hiện số lượng của 5 loại việc: phòng chưa chốt số, phòng chưa lập hóa đơn, phòng còn nợ, hợp đồng sắp hoặc đã quá hạn, sự cố chưa xử lý xong. | ĐT [S41][S43]; Case: KK2, KK3, KK7 |
+| Việc cần làm (CT3) | FR82 | Khi mở màn tổng quan, hệ thống phải hiện số lượng của 5 loại việc: phòng chưa chốt số, phòng chưa lập hóa đơn, phòng còn nợ, hợp đồng sắp hoặc đã hết hạn, sự cố chưa xử lý xong. | ĐT [S41][S43]; Case: KK2, KK3, KK7 |
 | Việc cần làm (CT3) | FR83 | Khi chủ trọ chọn một loại việc, hệ thống phải mở danh sách tương ứng. | ĐT [S43] |
 | Đổi cách thu tự động (LS) | FR29 | Khi hợp đồng kết thúc với lý do "đổi cách thu", hệ thống phải kết thúc hợp đồng cũ và lưu hợp đồng nối tiếp trong cùng một lần lưu. | Case: C-1c, C-13 |
 | Đổi cách thu tự động (LS) | FR87 | Nếu lý do là "đổi cách thu" mà ngày trả phòng không phải ngày cuối tháng, thì hệ thống phải từ chối kết thúc hợp đồng. | Case: C-1c |
@@ -648,4 +648,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, bổ sung ngày lập, 01/01/2027 | Kỳ chọn thêm ngày lập hóa đơn: thêm FR40.8, FR57.2, FR110.2, sửa FR38.3, ca T1, S2 và mục 12. Kỳ chốt giữ quy tắc FR94.3, 13 bảng. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD01, 01/01/2027 | Thêm FR02.6, FR101.2, sửa ca P9. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD02, 01/01/2027 | KT2 ghi rõ tên dãy và mã phòng không phân biệt chữ hoa và chữ thường. Không thêm FR, màn hình hay bảng |
-| Lần 4, khớp code MD03 và thiết kế hướng C, 01/01/2027 | Thêm FR58.4, FR68.1 đến FR68.4. FR11.2 thêm luật chuyển phòng của người đứng tên hợp đồng. KT4 chặn ngày rời sau ngày hiện tại. MD10 cần thêm MD04. Chờ Kỳ xem lại: nghĩa nhãn "Nợ", "Quá hạn", chữ "Khách nợ quá hạn", luật mới ở KT4. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD03 và thiết kế hướng C, 01/01/2027 | Thêm FR58.4, FR68.1 đến FR68.4. FR11.2 thêm luật chuyển phòng của người đứng tên hợp đồng. KT4 chặn ngày rời sau ngày hiện tại. MD10 cần thêm MD04. Chờ Kỳ xem lại: nghĩa nhãn "Nợ", "Quá hạn", chữ "Khách nợ quá hạn", luật mới ở KT4. Nhãn của hợp đồng qua ngày kết thúc (FR19.1) đổi từ "quá hạn" thành "hết hạn", nghĩa giữ nguyên, để không lẫn với hóa đơn "Quá hạn". Không thêm FR, màn hình hay bảng |

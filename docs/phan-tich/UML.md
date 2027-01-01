@@ -1385,7 +1385,7 @@ erDiagram
 ### 4.2 Lý do thiết kế
 
 1. **TaiKhoan và NguoiThue là 0..1 và 0..1.** Admin, chủ trọ không phải người thuê, và không phải người thuê nào cũng cần tài khoản. Cột idNguoiThue để trống được và không trùng, nên mỗi người thuê có tối đa một tài khoản.
-2. **Giá trị tính ra được thì không lưu.** Trạng thái "đang thuê", "trống", nhãn "quá hạn", tổng tiền, số còn lại, trạng thái thu, nợ, số cần hoàn, cọc còn lại đều tính từ dữ liệu gốc lúc xem, nên không bao giờ lệch với dữ liệu gốc. Phong chỉ lưu baoTri vì chỉ chủ trọ biết phòng đang sửa. Có ba ngoại lệ ở HoaDon và ChiTietHoaDon: giaThueDaDung và thanhTien là số chụp lại lúc lập, tienPhongNgayConLai và khoanGiam được chốt lúc lập hóa đơn cuối. Tính lại sau này sẽ ra số khác vì giá và số đã trả thay đổi.
+2. **Giá trị tính ra được thì không lưu.** Trạng thái "đang thuê", "trống", nhãn "hết hạn" của hợp đồng, nhãn "Quá hạn" của hóa đơn, tổng tiền, số còn lại, trạng thái thu, nợ, số cần hoàn, cọc còn lại đều tính từ dữ liệu gốc lúc xem, nên không bao giờ lệch với dữ liệu gốc. Phong chỉ lưu baoTri vì chỉ chủ trọ biết phòng đang sửa. Có ba ngoại lệ ở HoaDon và ChiTietHoaDon: giaThueDaDung và thanhTien là số chụp lại lúc lập, tienPhongNgayConLai và khoanGiam được chốt lúc lập hóa đơn cuối. Tính lại sau này sẽ ra số khác vì giá và số đã trả thay đổi.
 3. **Ba loại hóa đơn trong một bảng.** Hóa đơn nhận phòng có ky = NULL. Cặp (idHopDong, ky) không trùng, nên một kỳ có tối đa một hóa đơn theo kỳ hoặc hóa đơn cuối. SQLite coi các giá trị NULL là khác nhau, nên cần thêm một ràng buộc không trùng riêng cho loại NHAN_PHONG. Việc lập đúng thứ tự kỳ và không lập sớm (FR40.2, FR40.3) kiểm trong HoaDonManager, vì phải so với dòng khác và ngày hiện tại.
 4. **ChiSoDienNuoc gắn với HopDong, không gắn với Phong.** Một phòng đổi khách giữa tháng thì mỗi hợp đồng có chỉ số riêng, không trộn vào nhau. Chỉ số đầu là chiSoDienBanDau, chiSoNuocBanDau ở HopDong; các kỳ sau lấy chỉ số mới của kỳ trước, nên bảng này không lưu chỉ số cũ. ChiTietHoaDon chép lại chỉ số cũ, mới và đơn giá để hóa đơn đã lập không đổi khi bảng giá đổi.
 5. **HopDong giữ một lần đổi giá gần nhất.** Tháng trước thangApDung dùng giaTruoc, từ thangApDung dùng giaMoi. Lúc ký, giaMoi là giá thuê ban đầu, hai cột kia để trống. Hạn chế: giá cũ hơn nữa không còn, nên FR94.3 chặn xóa hóa đơn lập theo giá đó. Hợp đồng còn hiệu lực khi lyDoKetThuc còn trống, không xét ngayTraPhong, vì ngày trả phòng được ghi lúc lập hóa đơn cuối, trước khi kết thúc hợp đồng.
@@ -1575,6 +1575,7 @@ Phần phải chờ module sau mới thử đủ:
 | MD01 | Gắn tài khoản với người thuê (FR102.1), vào trang người thuê | MD03, MD12 |
 | MD01 | Tài khoản bị khóa (FR02.3), đổi mật khẩu tạm (FR101.1) | MD13 |
 | MD02 | Trạng thái phòng (FR09), lịch sử hợp đồng (FR08.1), chặn xóa phòng có hợp đồng (FR05.1) | MD04 |
+| MD03 | Chặn xóa người từng đứng tên hợp đồng (FR11.1), chặn ghi ngày rời và chuyển phòng khi đang đứng tên (FR11.2) | MD04 |
 | MD02, MD03 | Chặn xóa phòng, người thuê đã có sự cố (FR05.1, FR11.1) | MD11 |
 | MD04 | Hóa đơn nhận phòng (FR49), chặn đổi giá (FR22.1), chặn xóa hợp đồng (FR30.1) | MD07 |
 | MD06 | Tính lại hóa đơn (FR38.3); phần khách trả dư | MD07; MD08 |
