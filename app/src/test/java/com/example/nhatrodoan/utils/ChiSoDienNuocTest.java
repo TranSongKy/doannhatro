@@ -11,6 +11,7 @@ import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.database.FakeCauHinhDao;
 import com.example.nhatrodoan.database.FakeChiSoDienNuocDao;
 import com.example.nhatrodoan.database.FakeDayTroDao;
+import com.example.nhatrodoan.database.FakeHoaDonDao;
 import com.example.nhatrodoan.database.FakeHopDongDao;
 import com.example.nhatrodoan.database.FakeNguoiThueDao;
 import com.example.nhatrodoan.database.FakeNhaTroDb;
@@ -34,7 +35,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Chốt điện nước (FR35, FR38). Tên, chỉ số là DỮ LIỆU MẪU.
+ * Chốt điện nước (FR35, FR38) khi chưa có hóa đơn nào. Phần có hóa đơn ở HoaDonManagerTest. Tên, chỉ số là DỮ LIỆU MẪU.
  * Tháng tính lùi từ tháng này nên chạy vào ngày nào cũng đúng.
  */
 public class ChiSoDienNuocTest {
@@ -65,7 +66,7 @@ public class ChiSoDienNuocTest {
         nhatKyDao = new FakeNhatKyHoatDongDao();
         session = new SessionManager();
         nhaTroManager = new NhaTroManager(db, dayTroDao, phongDao, nguoiThueDao, session);
-        manager = new HoaDonManager(db, null, hopDongDao, chiSoDao, cauHinhDao,
+        manager = new HoaDonManager(db, null, hopDongDao, chiSoDao, cauHinhDao, new FakeHoaDonDao(db),
                 new NhatKyLogger(nhatKyDao, session), session);
         loginAs(TaiKhoan.VAI_TRO_CHU_TRO);
         DayTro d = new DayTro();

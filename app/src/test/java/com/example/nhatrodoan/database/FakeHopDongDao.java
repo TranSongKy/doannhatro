@@ -32,6 +32,16 @@ public class FakeHopDongDao extends HopDongDao {
         return row.getId();
     }
 
+    /** Giả như MD09 đã kết thúc hợp đồng. */
+    public void setDaKetThuc(long id, String ngayTraPhong) {
+        for (HopDong row : rows) {
+            if (row.getId() == id) {
+                row.setNgayTraPhong(ngayTraPhong);
+                row.setLyDoKetThuc(HopDong.LY_DO_KHACH_TRA_PHONG);
+            }
+        }
+    }
+
     public void clear() {
         rows.clear();
     }

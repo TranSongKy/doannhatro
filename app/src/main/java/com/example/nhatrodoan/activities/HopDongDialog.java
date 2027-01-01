@@ -59,6 +59,7 @@ class HopDongDialog {
 
     private List<NguoiThue> dsNguoi = new ArrayList<>();
     private long idNguoiDaiDien;
+    /** null là chưa đọc xong các tháng chọn được. */
     private String thangApDung;
 
     /** @param khiXong nhận câu báo đã làm xong, màn hình tự đọc lại hợp đồng */
@@ -134,16 +135,17 @@ class HopDongDialog {
         idNguoiDaiDien = hopDong.getIdNguoiDaiDien();
         edtSoXe.setText(String.valueOf(hopDong.getSoXe()));
         edtGiaThue.setText(String.valueOf(hopDong.getGiaMoi()));
-        thangApDung = getThangGoiY();
     }
 
-    /** Đang có lần đổi giá thì giữ tháng của lần đó, chưa có thì gợi ý tháng sau. */
-    private String getThangGoiY() {
-        if (hopDong.getThangApDung() != null) {
+    /**
+     * Đang có lần đổi giá mà giá đó chưa lên hóa đơn thì giữ tháng của lần đó để sửa lại.
+     * Còn lại thì gợi ý tháng sau, tháng sau cũng đã có hóa đơn thì tháng đầu tiên chưa có.
+     */
+    private String getThangGoiY(List<String> dsThang) {
+        if (dsThang.contains(hopDong.getThangApDung())) {
             return hopDong.getThangApDung();
         }
         String thangSau = DateUtils.getNextMonth(DateUtils.getMonth(DateUtils.today()));
-        List<String> dsThang = HopDongManager.getThangCoTheDoiGia(hopDong);
         return dsThang.contains(thangSau) ? thangSau : dsThang.get(0);
     }
 
@@ -163,7 +165,7 @@ class HopDongDialog {
             default:
                 showO(R.id.tilGiaThue);
                 showO(R.id.tilThangApDung);
-                showDsThang();
+                loadDsThang();
         }
     }
 
@@ -182,16 +184,28 @@ class HopDongDialog {
         }, this::onError);
     }
 
-    private void showDsThang() {
-        List<String> dsThang = HopDongManager.getThangCoTheDoiGia(hopDong);
+    /** Chọn được tháng nào còn tùy tháng nào đã có hóa đơn, nên phải đọc CSDL (FR22.1). */
+    private void loadDsThang() {
+        setLoading(true);
+        BackgroundTask.load(activity, () -> manager.getThangCoTheDoiGia(hopDong.getId()), ds -> {
+            setLoading(false);
+            showDsThang(ds);
+        }, this::onError);
+    }
+
+    private void showDsThang(List<String> dsThang) {
+        if (!dsThang.contains(thangApDung)) {
+            thangApDung = getThangGoiY(dsThang);
+        }
         List<String> dsChu = new ArrayList<>();
         for (String thang : dsThang) {
             dsChu.add(getTenThang(thang));
         }
         HopDongForm.setDropdown(activity, actThang, dsChu);
         actThang.setText(getTenThang(thangApDung), false);
-        // Sửa lần đổi giá chưa dùng thì giá trước vẫn là giá trước lần đó, nên nói rõ cho khỏi nhầm.
-        long giaTruoc = hopDong.getGiaTruoc() == null ? hopDong.getGiaMoi() : hopDong.getGiaTruoc();
+        // Giá mới lần trước còn sửa được thì giá trước vẫn là giá trước lần đó, nên nói rõ cho khỏi nhầm.
+        boolean dangSuaLanTruoc = dsThang.contains(hopDong.getThangApDung());
+        long giaTruoc = dangSuaLanTruoc ? hopDong.getGiaTruoc() : hopDong.getGiaMoi();
         dialog.<TextInputLayout>findViewById(R.id.tilThangApDung).setHelperText(activity.getString(
                 R.string.gia_cac_thang_truoc, FormatUtils.formatMoney(giaTruoc)));
         actThang.setOnItemClickListener((ds, dong, viTri, id) -> thangApDung = dsThang.get(viTri));

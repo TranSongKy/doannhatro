@@ -21,6 +21,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /** Hộp thoại của MH09: nhập chỉ số một kỳ, sửa kỳ đã chốt, hoặc sửa chỉ số lúc nhận phòng. */
 class ChiSoDienNuocDialog {
@@ -183,19 +184,25 @@ class ChiSoDienNuocDialog {
             save(() -> manager.updateChiSo(c), null,
                     activity.getString(R.string.da_sua_chi_so, chiSo.getMaPhong(), getThang()));
         } else {
-            save(() -> manager.insertChiSo(c), null,
+            save(() -> {
+                        manager.insertChiSo(c);
+                        return false;
+                    }, null,
                     activity.getString(R.string.da_chot, chiSo.getMaPhong(), getThang()));
         }
     }
 
-    /** @param khiDongHop việc làm ngay sau khi đóng hộp, null là không có */
-    private void save(Runnable viecGhi, @Nullable Runnable khiDongHop, String cauBao) {
-        BackgroundTask.run(activity, viecGhi, () -> {
+    /**
+     * @param viecGhi    trả về true khi việc sửa làm một hóa đơn được tính lại, để báo thêm cho chủ trọ (FR38.3)
+     * @param khiDongHop việc làm ngay sau khi đóng hộp, null là không có
+     */
+    private void save(Supplier<Boolean> viecGhi, @Nullable Runnable khiDongHop, String cauBao) {
+        BackgroundTask.load(activity, viecGhi, daTinhLai -> {
             dialog.dismiss();
             if (khiDongHop != null) {
                 khiDongHop.run();
             }
-            khiLuuXong.accept(cauBao);
+            khiLuuXong.accept(daTinhLai ? activity.getString(R.string.kem_tinh_lai_hoa_don, cauBao) : cauBao);
         }, e -> {
             setLoading(false);
             loi.show(e);

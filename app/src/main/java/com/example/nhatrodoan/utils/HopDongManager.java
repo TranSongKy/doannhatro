@@ -4,10 +4,13 @@ import android.content.Context;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.database.DatabaseHelper;
+import com.example.nhatrodoan.database.HoaDonDao;
 import com.example.nhatrodoan.database.HopDongDao;
 import com.example.nhatrodoan.database.NguoiThueDao;
 import com.example.nhatrodoan.database.NhatKyHoatDongDao;
 import com.example.nhatrodoan.database.PhongDao;
+import com.example.nhatrodoan.models.ChiTietHoaDon;
+import com.example.nhatrodoan.models.HoaDon;
 import com.example.nhatrodoan.models.HopDong;
 import com.example.nhatrodoan.models.NguoiThue;
 import com.example.nhatrodoan.models.Phong;
@@ -36,13 +39,14 @@ public class HopDongManager {
     public static final String TRUONG_CHI_SO_DIEN = "chiSoDienBanDau";
     public static final String TRUONG_CHI_SO_NUOC = "chiSoNuocBanDau";
 
-    /** Đổi giá chọn được tháng này và chừng này tháng sau đó. */
+    /** Đổi giá chọn được xa nhất là chừng này tháng sau tháng này (FR22.2). */
     private static final int SO_THANG_CHON_TRUOC = 12;
 
     private final DatabaseHelper dbHelper;
     private final HopDongDao hopDongDao;
     private final PhongDao phongDao;
     private final NguoiThueDao nguoiThueDao;
+    private final HoaDonDao hoaDonDao;
     private final NhatKyLogger nhatKy;
     private final SessionManager session;
 
@@ -52,16 +56,17 @@ public class HopDongManager {
 
     private HopDongManager(DatabaseHelper dbHelper, SessionManager session) {
         this(dbHelper, new HopDongDao(dbHelper), new PhongDao(dbHelper), new NguoiThueDao(dbHelper),
-                new NhatKyLogger(new NhatKyHoatDongDao(dbHelper), session), session);
+                new HoaDonDao(dbHelper), new NhatKyLogger(new NhatKyHoatDongDao(dbHelper), session), session);
     }
 
     /** Unit test dùng hàm tạo này để đưa DAO giả vào. */
     HopDongManager(DatabaseHelper dbHelper, HopDongDao hopDongDao, PhongDao phongDao,
-                   NguoiThueDao nguoiThueDao, NhatKyLogger nhatKy, SessionManager session) {
+                   NguoiThueDao nguoiThueDao, HoaDonDao hoaDonDao, NhatKyLogger nhatKy, SessionManager session) {
         this.dbHelper = dbHelper;
         this.hopDongDao = hopDongDao;
         this.phongDao = phongDao;
         this.nguoiThueDao = nguoiThueDao;
+        this.hoaDonDao = hoaDonDao;
         this.nhatKy = nhatKy;
         this.session = session;
     }
@@ -104,16 +109,31 @@ public class HopDongManager {
 
     // ----- Lập (FR16) -----
 
-    /** Lưu xong thì phòng tự thành "đang thuê", vì trạng thái phòng tính từ bảng HopDong (FR09). */
-    public void insert(HopDong h) {
+    /**
+     * Lưu xong thì phòng tự thành "đang thuê", vì trạng thái phòng tính từ bảng HopDong (FR09).
+     * Cách thu trả trước thì có luôn hóa đơn nhận phòng (FR49), lỗi giữa chừng thì không lưu cái nào.
+     *
+     * @param tienPhongDaSua tiền phòng tháng đầu của khách trả trước khi chủ trọ đã sửa (FR47.1),
+     *                       null là để app tính
+     */
+    public void insert(HopDong h, Long tienPhongDaSua) {
         requireChuTro();
         requireNhapDu(h);
         dbHelper.runInTransaction(() -> {
             Phong p = requirePhongTrong(h.getIdPhong());
             requireDangO(h.getIdNguoiDaiDien(), h.getIdPhong());
-            hopDongDao.insert(h);
-            // MD07: cách thu trả trước thì lập thêm hóa đơn nhận phòng ở đây (FR49), chung transaction.
+            h.setMaPhong(p.getMaPhong());
+            if (!HopDong.CACH_THU_TRA_TRUOC.equals(h.getCachThu())) {
+                hopDongDao.insert(h);
+                nhatKy.log("Lập hợp đồng", "Phòng " + p.getMaPhong());
+                return;
+            }
+            HoaDon nhanPhong = HoaDonCalculator.createNhanPhong(h, DateUtils.today());
+            HoaDonManager.setTienPhongDaSua(nhanPhong, tienPhongDaSua);
+            nhanPhong.setIdHopDong(hopDongDao.insert(h));
             nhatKy.log("Lập hợp đồng", "Phòng " + p.getMaPhong());
+            hoaDonDao.insert(nhanPhong);
+            nhatKy.log("Lập hóa đơn", HoaDonManager.getTenHoaDon(nhanPhong));
         });
     }
 
@@ -145,51 +165,63 @@ public class HopDongManager {
     }
 
     /**
-     * Đổi giá thuê từ một tháng (FR22). Đang có lần đổi giá chưa lên hóa đơn thì sửa chính lần đó,
-     * giá trước giữ nguyên. Lần đó đã tới tháng áp dụng thì chỉ sửa được số tiền (FR22.1).
+     * Đổi giá thuê từ một tháng (FR22). Hợp đồng chỉ nhớ giá trước, giá mới và tháng áp dụng, nên phải phân biệt:
+     * giá mới lần trước đã lên hóa đơn thì đây là lần đổi mới, giá đó thành giá trước;
+     * chưa lên hóa đơn nào thì đây là sửa lại chính lần trước, giá trước giữ nguyên.
      */
     public void updateGiaThue(long id, long giaMoi, String thangApDung) {
         updateConHieuLuc(id, "giá thuê", h -> {
             requireGiaThue(giaMoi);
-            if (!getThangCoTheDoiGia(h).contains(thangApDung)) {
-                throw new InputException(TRUONG_THANG_AP_DUNG, R.string.loi_thang_ap_dung);
-            }
-            requireChuaToiThangCu(h, thangApDung);
-            // MD07: từ chối thêm khi thangApDung mới đã có hóa đơn tiền phòng (FR22.1). Lần đổi trước
-            // đã lên hóa đơn thì đây là lần đổi mới: giaTruoc lấy bằng giaMoi cũ.
-            if (h.getGiaTruoc() == null) {
+            String thangChuaCoHoaDon = getThangChuaCoHoaDon(h);
+            requireThangApDung(h, thangApDung, thangChuaCoHoaDon);
+            boolean giaCuDaLenHoaDon = h.getThangApDung() != null
+                    && h.getThangApDung().compareTo(thangChuaCoHoaDon) < 0;
+            if (h.getThangApDung() == null || giaCuDaLenHoaDon) {
                 h.setGiaTruoc(h.getGiaMoi());
+            } else {
+                requireDoiThangDuoc(h, thangApDung);
             }
             h.setGiaMoi(giaMoi);
             h.setThangApDung(thangApDung);
         });
     }
 
-    /**
-     * Hợp đồng chỉ nhớ một giá trước. Giá đổi lần trước đang áp dụng mà dời sang tháng khác thì các
-     * tháng từ lúc áp dụng tới nay tụt về giá cũ hơn, hóa đơn chưa lập của các tháng đó sẽ thiếu tiền.
-     */
-    private static void requireChuaToiThangCu(HopDong h, String thangMoi) {
-        String thangCu = h.getThangApDung();
-        boolean dangApDung = thangCu != null
-                && thangCu.compareTo(DateUtils.getMonth(DateUtils.today())) <= 0;
-        // MD07: thêm điều kiện "và giaMoi chưa lên hóa đơn tiền phòng nào". Đã lên rồi thì cho đổi.
-        if (dangApDung && !thangCu.equals(thangMoi)) {
-            throw new StateException(R.string.loi_gia_chua_len_hoa_don);
+    /** Tháng đã có hóa đơn tiền phòng thì không đổi giá được nữa (FR22.1). Ngoài 12 tháng thì báo chọn lại (FR22.2). */
+    private static void requireThangApDung(HopDong h, String thang, String thangChuaCoHoaDon) {
+        String thangBatDau = DateUtils.getMonth(h.getNgayBatDau());
+        if (thang != null && thang.compareTo(thangBatDau) >= 0 && thang.compareTo(thangChuaCoHoaDon) < 0) {
+            throw new InputException(
+                    TRUONG_THANG_AP_DUNG, R.string.loi_thang_da_co_hoa_don, FormatUtils.formatMonth(thang));
+        }
+        if (!getCacThang(h, thangChuaCoHoaDon).contains(thang)) {
+            throw new InputException(TRUONG_THANG_AP_DUNG, R.string.loi_thang_ap_dung);
         }
     }
 
     /**
-     * Các tháng chọn được khi đổi giá: từ tháng này (hoặc tháng bắt đầu, nếu hợp đồng chưa bắt đầu)
-     * tới 12 tháng sau. Lần đổi giá đang sửa có tháng cũ hơn thì tháng đó vẫn chọn được.
+     * Giá lần trước đang áp dụng mà chưa lên hóa đơn: dời sang tháng khác thì các tháng ở giữa tụt về giá cũ hơn,
+     * hóa đơn của chúng sẽ thiếu tiền. Chọn nhầm tháng thì đưa giá về bằng giá trước, khi đó hai giá
+     * như nhau nên dời tháng không làm đổi tiền tháng nào.
      */
-    public static List<String> getThangCoTheDoiGia(HopDong h) {
-        String thangNay = DateUtils.getMonth(DateUtils.today());
-        String dau = max(thangNay, DateUtils.getMonth(h.getNgayBatDau()));
-        if (h.getThangApDung() != null && h.getThangApDung().compareTo(dau) < 0) {
-            dau = h.getThangApDung();
+    private static void requireDoiThangDuoc(HopDong h, String thangMoi) {
+        String thangCu = h.getThangApDung();
+        boolean dangApDung = thangCu.compareTo(DateUtils.getMonth(DateUtils.today())) <= 0;
+        if (dangApDung && !thangCu.equals(thangMoi) && h.getGiaMoi() != h.getGiaTruoc()) {
+            throw new StateException(R.string.loi_gia_chua_len_hoa_don,
+                    FormatUtils.formatMonth(thangCu), FormatUtils.formatMoney(h.getGiaTruoc()));
         }
-        String cuoi = max(thangNay, DateUtils.getMonth(h.getNgayBatDau()));
+    }
+
+    /** Các tháng chọn được khi đổi giá: từ tháng đầu tiên chưa có hóa đơn tiền phòng tới 12 tháng sau tháng này. */
+    public List<String> getThangCoTheDoiGia(long idHopDong) {
+        requireChuTro();
+        HopDong h = requireHopDong(idHopDong);
+        return getCacThang(h, getThangChuaCoHoaDon(h));
+    }
+
+    /** Hợp đồng chưa bắt đầu thì 12 tháng tính từ tháng bắt đầu (FR22.2). */
+    private static List<String> getCacThang(HopDong h, String dau) {
+        String cuoi = max(DateUtils.getMonth(DateUtils.today()), DateUtils.getMonth(h.getNgayBatDau()));
         for (int i = 0; i < SO_THANG_CHON_TRUOC; i++) {
             cuoi = DateUtils.getNextMonth(cuoi);
         }
@@ -200,18 +232,48 @@ public class HopDongManager {
         return ds;
     }
 
+    /** Hóa đơn phải lập lần lượt, nên các tháng trước tháng này đều đã có tiền phòng, từ tháng này trở đi thì chưa. */
+    private String getThangChuaCoHoaDon(HopDong h) {
+        String thang = DateUtils.getMonth(h.getNgayBatDau());
+        for (HoaDon hd : hoaDonDao.getByHopDong(h.getId())) {
+            if (hd.getChiTiet(ChiTietHoaDon.LOAI_TIEN_PHONG) != null) {
+                thang = max(thang, DateUtils.getNextMonth(HoaDonCalculator.getThangTienPhong(h, hd)));
+            }
+        }
+        return thang;
+    }
+
     // ----- Xóa hợp đồng nhập sai (FR30) -----
 
-    /** Chỉ số điện nước của hợp đồng tự mất theo (ON DELETE CASCADE), phòng tự về "trống". */
+    /**
+     * Hóa đơn nhận phòng bị xóa kèm (FR94.2). Chỉ số điện nước tự mất theo (ON DELETE CASCADE),
+     * phòng tự về "trống".
+     */
     public void delete(long id) {
         requireChuTro();
         dbHelper.runInTransaction(() -> {
             HopDong h = requireConHieuLuc(id);
-            // MD07: có bảng hóa đơn rồi thì từ chối theo FR30.1 và xóa hóa đơn nhận phòng ở đây.
-            // Tới lúc đó, khóa ngoại của bảng HoaDon vẫn chặn xóa hợp đồng đã có hóa đơn.
+            List<HoaDon> dsHoaDon = hoaDonDao.getByHopDong(id);
+            requireChiCoHoaDonNhanPhong(dsHoaDon);
+            // Khóa ngoại của bảng HoaDon không cho xóa hợp đồng khi còn hóa đơn, nên phải xóa hóa đơn trước.
+            for (HoaDon hd : dsHoaDon) {
+                hoaDonDao.delete(hd.getId());
+            }
             hopDongDao.delete(id);
             nhatKy.log("Xóa hợp đồng", "Phòng " + h.getMaPhong());
         });
+    }
+
+    /** FR30.1. */
+    private static void requireChiCoHoaDonNhanPhong(List<HoaDon> dsHoaDon) {
+        for (HoaDon hd : dsHoaDon) {
+            if (!HoaDon.LOAI_NHAN_PHONG.equals(hd.getLoaiHoaDon())) {
+                throw new StateException(R.string.loi_xoa_hop_dong_co_hoa_don);
+            }
+            if (hd.getDaThu() > 0) {
+                throw new StateException(R.string.loi_xoa_hop_dong_da_thu);
+            }
+        }
     }
 
     // ----- Kiểm dữ liệu -----

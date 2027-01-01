@@ -121,7 +121,7 @@ public class HopDongDetailActivity extends BaseActivity {
         loi.clear();
         setSaving(true);
         HopDong h = form.getHopDong();
-        BackgroundTask.run(this, () -> manager.insert(h),
+        BackgroundTask.run(this, () -> manager.insert(h, null),
                 () -> closeWithMessage(getString(R.string.da_lap_hop_dong, form.getMaPhong())),
                 e -> {
                     setSaving(false);
