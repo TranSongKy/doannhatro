@@ -40,5 +40,5 @@
     <string name="loi_chua_chot_ky_truoc">Hãy chốt tháng %1$s trước, vì số của tháng đó là số cũ của tháng này.</string>
     <string name="loi_ky_da_chot">Phòng này đã chốt tháng %1$s rồi.</string>
     <string name="loi_ky_chua_chot">Phòng này chưa chốt tháng %1$s nên chưa sửa được.</string>
-    <string name="loi_ky_ngoai_hop_dong">Hợp đồng của phòng này không có tháng %1$s, hoặc tháng đó chưa tới.</string>
+    <string name="loi_ky_ngoai_hop_dong">Hợp đồng của phòng này không có tháng %1$s, hoặc chưa tới ngày bắt đầu.</string>
 </resources>

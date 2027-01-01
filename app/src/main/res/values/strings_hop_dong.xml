@@ -31,6 +31,7 @@
     <string name="nguoi_dai_dien_goi_y">Chọn trong những người đang ở phòng này</string>
     <string name="phong_chua_co_nguoi">Phòng này chưa có ai đang ở. Hãy thêm người thuê vào phòng trước.</string>
     <string name="ngay_bat_dau">Ngày bắt đầu</string>
+    <string name="ngay_bat_dau_goi_y">Khách ở từ trước khi dùng app thì nhập ngày 1 của tháng bắt đầu dùng app, cùng số điện nước của ngày đó.</string>
     <string name="ngay_ket_thuc">Ngày kết thúc</string>
     <string name="gia_thue">Giá thuê một tháng</string>
     <string name="cach_thu">Cách thu tiền phòng</string>
@@ -62,7 +63,7 @@
     <string name="so_xe_ap_dung">Chỉ tính cho hóa đơn lập từ bây giờ</string>
     <string name="xoa_hop_dong">Xóa hợp đồng nhập sai</string>
     <string name="xoa_hop_dong_hoi">Xóa hợp đồng phòng %1$s?</string>
-    <string name="xoa_hop_dong_giai_thich">Chỉ xóa khi nhập sai. Hợp đồng đã xóa không lấy lại được, phòng sẽ về trạng thái trống.</string>
+    <string name="xoa_hop_dong_giai_thich">Chỉ xóa khi nhập sai. Hợp đồng đã xóa không lấy lại được, các chỉ số điện nước đã chốt cũng mất. Phòng sẽ về trạng thái trống.</string>
 
     <!-- Xong việc -->
     <string name="da_lap_hop_dong">Đã lập hợp đồng phòng %1$s.</string>

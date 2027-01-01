@@ -28,6 +28,8 @@ class ChiSoDienNuocDialog {
     private static final String KEY_HOP_DONG = "idHopDong";
     private static final String KEY_BAN_DAU = "suaBanDau";
     private static final String KEY_HOP = "hopThoai";
+    private static final String KEY_DIEN = "dienDangGo";
+    private static final String KEY_NUOC = "nuocDangGo";
 
     private final Activity activity;
     private final HoaDonManager manager;
@@ -40,6 +42,9 @@ class ChiSoDienNuocDialog {
     private EditText edtNuoc;
     /** true là đang sửa chỉ số lúc nhận phòng, false là chỉ số của kỳ. */
     private boolean suaBanDau;
+    /** Số đang gõ cho kỳ, giữ lại trong lúc sang sửa chỉ số lúc nhận phòng. */
+    private String dienDangGo;
+    private String nuocDangGo;
 
     /** @param khiLuuXong nhận câu báo đã lưu, màn hình tự đọc lại danh sách */
     ChiSoDienNuocDialog(Activity activity, HoaDonManager manager, ChiSoDienNuoc chiSo,
@@ -60,6 +65,8 @@ class ChiSoDienNuocDialog {
         suaBanDau = state != null && state.getBoolean(KEY_BAN_DAU);
         open();
         if (state != null) {
+            dienDangGo = state.getString(KEY_DIEN);
+            nuocDangGo = state.getString(KEY_NUOC);
             dialog.onRestoreInstanceState(state.getBundle(KEY_HOP));
         }
     }
@@ -84,6 +91,9 @@ class ChiSoDienNuocDialog {
         loi.addField(HoaDonManager.TRUONG_CHI_SO_DIEN, tilDien);
         loi.addField(HoaDonManager.TRUONG_CHI_SO_NUOC, tilNuoc);
         if (suaBanDau) {
+            // Hủy hay nút quay lại đều về hộp của kỳ, nơi đang gõ dở.
+            dialog.setOnCancelListener(d -> backToKy());
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setOnClickListener(v -> dialog.cancel());
             showChiSoBanDau(tilDien, tilNuoc);
         } else {
             showChiSoCuaKy(tilDien, tilNuoc);
@@ -119,12 +129,23 @@ class ChiSoDienNuocDialog {
         if (chiSo.isKyDau()) {
             View btn = dialog.findViewById(R.id.btnSuaBanDau);
             btn.setVisibility(View.VISIBLE);
-            btn.setOnClickListener(v -> {
-                dialog.dismiss();
-                suaBanDau = true;
-                open();
-            });
+            btn.setOnClickListener(v -> openBanDau());
         }
+    }
+
+    private void openBanDau() {
+        dienDangGo = edtDien.getText().toString();
+        nuocDangGo = edtNuoc.getText().toString();
+        dialog.dismiss();
+        suaBanDau = true;
+        open();
+    }
+
+    private void backToKy() {
+        suaBanDau = false;
+        open();
+        edtDien.setText(dienDangGo);
+        edtNuoc.setText(nuocDangGo);
     }
 
     /** Dưới ô luôn có số cũ, gõ tới đâu thì hiện lượng đã dùng tới đó để dễ thấy gõ nhầm. */
@@ -146,8 +167,11 @@ class ChiSoDienNuocDialog {
         int dien = HopDongForm.readInt(edtDien);
         int nuoc = HopDongForm.readInt(edtNuoc);
         if (suaBanDau) {
-            save(() -> manager.updateChiSoBanDau(chiSo.getIdHopDong(), dien, nuoc),
-                    activity.getString(R.string.da_sua_so_luc_nhan_phong, chiSo.getMaPhong()));
+            save(() -> manager.updateChiSoBanDau(chiSo.getIdHopDong(), dien, nuoc), () -> {
+                chiSo.setChiSoDienCu(dien);
+                chiSo.setChiSoNuocCu(nuoc);
+                backToKy();
+            }, activity.getString(R.string.da_sua_so_luc_nhan_phong, chiSo.getMaPhong()));
             return;
         }
         ChiSoDienNuoc c = new ChiSoDienNuoc();
@@ -156,17 +180,21 @@ class ChiSoDienNuocDialog {
         c.setChiSoDienMoi(dien);
         c.setChiSoNuocMoi(nuoc);
         if (chiSo.isDaChot()) {
-            save(() -> manager.updateChiSo(c),
+            save(() -> manager.updateChiSo(c), null,
                     activity.getString(R.string.da_sua_chi_so, chiSo.getMaPhong(), getThang()));
         } else {
-            save(() -> manager.insertChiSo(c),
+            save(() -> manager.insertChiSo(c), null,
                     activity.getString(R.string.da_chot, chiSo.getMaPhong(), getThang()));
         }
     }
 
-    private void save(Runnable viecGhi, String cauBao) {
+    /** @param khiDongHop việc làm ngay sau khi đóng hộp, null là không có */
+    private void save(Runnable viecGhi, @Nullable Runnable khiDongHop, String cauBao) {
         BackgroundTask.run(activity, viecGhi, () -> {
             dialog.dismiss();
+            if (khiDongHop != null) {
+                khiDongHop.run();
+            }
             khiLuuXong.accept(cauBao);
         }, e -> {
             setLoading(false);
@@ -193,6 +221,8 @@ class ChiSoDienNuocDialog {
         Bundle state = new Bundle();
         state.putLong(KEY_HOP_DONG, chiSo.getIdHopDong());
         state.putBoolean(KEY_BAN_DAU, suaBanDau);
+        state.putString(KEY_DIEN, dienDangGo);
+        state.putString(KEY_NUOC, nuocDangGo);
         state.putBundle(KEY_HOP, dialog.onSaveInstanceState());
         return state;
     }

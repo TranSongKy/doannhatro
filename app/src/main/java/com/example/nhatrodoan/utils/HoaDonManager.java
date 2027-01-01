@@ -121,8 +121,8 @@ public class HoaDonManager {
         String dau = thangNay;
         boolean coHopDong = false;
         for (HopDong h : hopDongDao.getAll()) {
-            String kyDau = getKyDau(h);
-            if (kyDau.compareTo(thangNay) <= 0) {
+            if (isDaBatDau(h)) {
+                String kyDau = getKyDau(h);
                 coHopDong = true;
                 dau = kyDau.compareTo(dau) < 0 ? kyDau : dau;
             }
@@ -316,11 +316,19 @@ public class HoaDonManager {
         return h;
     }
 
-    /** QT1: kỳ đầu là tháng bắt đầu hợp đồng, kỳ cuối là tháng trả phòng. Tháng chưa tới thì chưa chốt được. */
+    /**
+     * QT1: kỳ đầu là tháng bắt đầu hợp đồng, kỳ cuối là tháng trả phòng.
+     * Tháng chưa tới, hoặc hợp đồng lập trước mà khách chưa vào ở, thì chưa chốt được.
+     */
     private static boolean isKyChotDuoc(HopDong h, String ky) {
         boolean daTraPhong = h.getNgayTraPhong() != null
                 && ky.compareTo(DateUtils.getMonth(h.getNgayTraPhong())) > 0;
-        return ky.compareTo(getKyDau(h)) >= 0 && ky.compareTo(getThangNay()) <= 0 && !daTraPhong;
+        return isDaBatDau(h) && ky.compareTo(getKyDau(h)) >= 0
+                && ky.compareTo(getThangNay()) <= 0 && !daTraPhong;
+    }
+
+    private static boolean isDaBatDau(HopDong h) {
+        return h.getNgayBatDau().compareTo(DateUtils.today()) <= 0;
     }
 
     private static String getKyDau(HopDong h) {

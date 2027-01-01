@@ -161,7 +161,10 @@ public class ChotDienNuocTest {
         waitDialog(text(R.string.loi_chi_so_vuot_ky_sau, 1400, ten(2)));
         type(R.id.edtChiSoDien, "1350");
         save();
-        waitText(text(R.string.da_sua_so_luc_nhan_phong, "B01"));
+        // Lưu xong quay lại hộp của tháng đó, số cũ đã đổi theo.
+        waitDialog(text(R.string.so_cu_da_dung_dien, 1350, 50));
+        inDialog(R.id.edtChiSoDien).check(matches(withText("1400")));
+        inDialog(android.R.id.button2).perform(click());
         waitText(text(R.string.dien_da_dung, 1350, 1400, 50));
         assertEquals(1, mau.count("HopDong", "chiSoDienBanDau = 1350 AND chiSoNuocBanDau = 310"));
         assertEquals(1, mau.count("NhatKyHoatDong", "doiTuong = 'Phòng B01, lúc nhận phòng'"));
@@ -169,6 +172,44 @@ public class ChotDienNuocTest {
         chooseKy(1);
         clickDong(text(R.string.dien_da_dung, 1400, 1500, 100));
         inDialog(R.id.btnSuaBanDau).check(matches(withEffectiveVisibility(Visibility.GONE)));
+    }
+
+    /** M6-04: đang gõ dở mà sang sửa số lúc nhận phòng thì quay lại số đang gõ vẫn còn. */
+    @Test
+    public void suaSoLucNhanPhong_khongMatSoDangGo() {
+        openManChot(thangTruoc(2));
+        clickDong(text(R.string.chi_so_cu, 1250, 310));
+        type(R.id.edtChiSoDien, "1342");
+        type(R.id.edtChiSoNuoc, "318");
+        clickSuaLucNhanPhong();
+        inDialog(android.R.id.button2).perform(click());
+        checkDangGo("1342", "318");
+
+        clickSuaLucNhanPhong();
+        Espresso.pressBack();
+        checkDangGo("1342", "318");
+
+        clickSuaLucNhanPhong();
+        type(R.id.edtChiSoDien, "1260");
+        recreateScreen();
+        waitDialog(text(R.string.sua_luc_nhan_phong, "B01"));
+        save();
+        checkDangGo("1342", "318");
+        checkTrongHop(text(R.string.so_cu_da_dung_dien, 1260, 82));
+        save();
+        waitText(text(R.string.dien_da_dung, 1260, 1342, 82));
+        assertEquals(1, count(2, 1342, 318));
+    }
+
+    private void clickSuaLucNhanPhong() {
+        inDialog(R.id.btnSuaBanDau).perform(scrollTo(), click());
+        waitDialog(text(R.string.sua_luc_nhan_phong, "B01"));
+    }
+
+    private void checkDangGo(String dien, String nuoc) {
+        waitDialog(text(R.string.chot_phong_thang, "B01", ten(2)));
+        inDialog(R.id.edtChiSoDien).check(matches(withText(dien)));
+        inDialog(R.id.edtChiSoNuoc).check(matches(withText(nuoc)));
     }
 
     /** FR35.1: tháng nào hiện đúng phòng có hợp đồng trong tháng đó. Tháng chưa hết thì nhắc. */
@@ -228,6 +269,8 @@ public class ChotDienNuocTest {
         recreateScreen();
         waitDialog(text(R.string.sua_luc_nhan_phong, "B01"));
         inDialog(R.id.edtChiSoDien).check(matches(withText("1260")));
+        inDialog(android.R.id.button2).perform(click());
+        checkDangGo("1342", "");
         inDialog(android.R.id.button2).perform(click());
         waitKy(2);
     }

@@ -9,7 +9,7 @@
     <string name="gia_gui_xe">Gửi xe, xe/tháng</string>
     <string name="don_gia_goi_y">Không thu thì nhập 0</string>
     <!-- %1$s là giá gợi ý lấy từ HoaDonCalculator, để con số chỉ nằm một chỗ trong code. -->
-    <string name="gia_dien_giai_thich">Giá gợi ý là %1$s: điện bậc 1 giá 1.901đ, cộng thuế 10%%. Luật không đặt giá tối đa cho mỗi kWh, chỉ cấm tổng tiền điện thu của người thuê vượt hóa đơn của điện lực (Thông tư 60/2025/TT-BCT). Giá điện hoặc thuế đổi thì sửa lại ở đây.</string>
+    <string name="gia_dien_giai_thich">Gợi ý %1$s, đã gồm thuế. Tổng tiền điện thu không được vượt hóa đơn điện lực.</string>
     <string name="da_luu_bang_gia">Đã lưu bảng giá.</string>
 
     <!-- Lỗi -->

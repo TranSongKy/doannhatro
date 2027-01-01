@@ -295,6 +295,24 @@ public class ChiSoDienNuocTest {
         assertEquals(thang(0), manager.getKyMacDinh());
     }
 
+    /** M6-03: lập hợp đồng trước, khách chưa vào ở thì chưa có gì để chốt, kể cả khi cùng tháng này. */
+    @Test
+    public void hopDongChuaToiNgayBatDau_khongHien_khongChotDuoc() {
+        hopDongDao.clear();
+        long idMai = addHopDongTuNgay("B06", NgayMau.cachHomNay(1), null);
+        assertEquals(Collections.emptyList(), manager.getCacKy());
+        String kyDau = DateUtils.getMonth(NgayMau.cachHomNay(1));
+        assertEquals(Collections.emptyList(), manager.getChiSoTheoKy(kyDau));
+        ChiSoDienNuoc c = create(idMai, 0, 1300, 315);
+        c.setKy(kyDau);
+        assertLoiTrangThai(R.string.loi_ky_ngoai_hop_dong, () -> manager.insertChiSo(c));
+
+        long idHomNay = addHopDongTuNgay("B07", NgayMau.cachHomNay(0), null);
+        assertEquals(Collections.singletonList(thang(0)), manager.getCacKy());
+        assertHopDong(0, idHomNay);
+        manager.insertChiSo(create(idHomNay, 0, 1300, 315));
+    }
+
     // ----- Ngày chốt (FR105.1) -----
 
     @Test
@@ -336,7 +354,12 @@ public class ChiSoDienNuocTest {
         return soThang < 0 ? DateUtils.getNextMonth(t) : t;
     }
 
+    /** Bắt đầu từ ngày 1, để hợp đồng bắt đầu tháng này luôn đã tới ngày bắt đầu. */
     private long addHopDong(String maPhong, String thangBatDau, String thangTraPhong) {
+        return addHopDongTuNgay(maPhong, thangBatDau + "-01", thangTraPhong);
+    }
+
+    private long addHopDongTuNgay(String maPhong, String ngayBatDau, String thangTraPhong) {
         Phong p = new Phong();
         p.setMaPhong(maPhong);
         p.setIdDayTro(1);
@@ -353,7 +376,7 @@ public class ChiSoDienNuocTest {
         HopDong h = new HopDong();
         h.setIdPhong(idPhong);
         h.setIdNguoiDaiDien(nhaTroManager.searchNguoiThue(n.getHoTen()).get(0).getId());
-        h.setNgayBatDau(thangBatDau + "-10");
+        h.setNgayBatDau(ngayBatDau);
         h.setNgayKetThuc("2099-12-31");
         h.setChiSoDienBanDau(DIEN_BAN_DAU);
         h.setChiSoNuocBanDau(NUOC_BAN_DAU);
