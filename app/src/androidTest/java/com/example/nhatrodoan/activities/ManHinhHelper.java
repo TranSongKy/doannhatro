@@ -1,5 +1,6 @@
 package com.example.nhatrodoan.activities;
 
+import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
@@ -7,11 +8,14 @@ import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
+import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.hasToString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
 
@@ -24,6 +28,8 @@ import android.os.SystemClock;
 import android.view.Display;
 import android.view.Surface;
 import android.view.View;
+import android.widget.AutoCompleteTextView;
+import android.widget.DatePicker;
 
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
@@ -121,6 +127,50 @@ final class ManHinhHelper {
                 uiController.loopMainThreadUntilIdle();
             }
         };
+    }
+
+    /**
+     * Chọn một dòng trong ô thả xuống. Xoay máy bằng UiAutomation, hay Espresso chụp màn hình khi phép kiểm
+     * trượt, đều làm máy bật chế độ trợ năng. Lúc đó máy ảo chậm thì danh sách của Material mở rồi tự đóng,
+     * nên đóng mất thì mở lại.
+     */
+    static void chooseItem(ViewInteraction o, String chu) {
+        o.perform(scrollTo(), click());
+        o.check((v, loi) -> {
+            AutoCompleteTextView oChon = (AutoCompleteTextView) v;
+            if (!oChon.isPopupShowing()) {
+                oChon.showDropDown();
+            }
+        });
+        onData(hasToString(chu)).inRoot(isPlatformPopup()).perform(click());
+    }
+
+    /** Mở lịch của ô ngày, đặt ngày rồi bấm đồng ý. Tháng đếm từ 1. */
+    static void chooseDate(int idO, int nam, int thang, int ngay) {
+        onView(withId(idO)).perform(scrollTo(), click());
+        moveCalendar(nam, thang, ngay);
+        inDialog(android.R.id.button1).perform(click());
+    }
+
+    /** Đổi ngày trong lịch đang mở, chưa bấm đồng ý. */
+    static void moveCalendar(int nam, int thang, int ngay) {
+        onView(isAssignableFrom(DatePicker.class)).inRoot(isDialog()).perform(new ViewAction() {
+            @Override
+            public Matcher<View> getConstraints() {
+                return isAssignableFrom(DatePicker.class);
+            }
+
+            @Override
+            public String getDescription() {
+                return "đặt ngày trong lịch";
+            }
+
+            @Override
+            public void perform(UiController uiController, View view) {
+                ((DatePicker) view).updateDate(nam, thang - 1, ngay);
+                uiController.loopMainThreadUntilIdle();
+            }
+        });
     }
 
     static void checkDisabled(ViewInteraction... cacNut) {

@@ -1,6 +1,5 @@
 package com.example.nhatrodoan.activities;
 
-import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBackUnconditionally;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -11,7 +10,6 @@ import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
-import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
 import static androidx.test.espresso.matcher.ViewMatchers.isChecked;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
@@ -20,6 +18,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibilit
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static com.example.nhatrodoan.activities.ManHinhHelper.checkDisabled;
+import static com.example.nhatrodoan.activities.ManHinhHelper.chooseItem;
 import static com.example.nhatrodoan.activities.ManHinhHelper.closeAllScreens;
 import static com.example.nhatrodoan.activities.ManHinhHelper.getResumed;
 import static com.example.nhatrodoan.activities.ManHinhHelper.holdBackground;
@@ -37,7 +36,6 @@ import static com.example.nhatrodoan.activities.ManHinhHelper.waitText;
 import static com.example.nhatrodoan.activities.ManHinhHelper.waitUntil;
 import static com.example.nhatrodoan.activities.ManHinhHelper.waitVisible;
 import static org.hamcrest.Matchers.allOf;
-import static org.hamcrest.Matchers.hasToString;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
 
@@ -453,8 +451,7 @@ public class DayPhongTest {
     }
 
     private static void chooseDay(String ten) {
-        scrollClick(R.id.actDay);
-        onData(hasToString(ten)).inRoot(isPlatformPopup()).perform(click());
+        chooseItem(onView(withId(R.id.actDay)), ten);
         onView(withId(R.id.actDay)).check(matches(withText(ten)));
     }
 

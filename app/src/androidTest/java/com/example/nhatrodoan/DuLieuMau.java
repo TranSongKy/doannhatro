@@ -11,7 +11,7 @@ import com.example.nhatrodoan.utils.SessionManager;
 
 /**
  * DỮ LIỆU MẪU chỉ dùng cho test trên máy ảo: 2 dãy, 20 phòng của case giả định Nhà trọ Minh Khang.
- * Hợp đồng, người thuê, sự cố chèn thẳng vào CSDL vì các module đó chưa có.
+ * Chèn thẳng vào CSDL, không qua Manager, để dựng được cả tình huống của module chưa có (hợp đồng, sự cố).
  * CẢNH BÁO: clearAll() xóa hết dữ liệu trong ứng dụng.
  */
 public class DuLieuMau {
@@ -80,10 +80,14 @@ public class DuLieuMau {
     }
 
     public long insertNguoiThue(long idPhong, String ngayRoi) {
+        return insertNguoiThue(idPhong, "Người mẫu", "0000000000", ngayRoi);
+    }
+
+    public long insertNguoiThue(long idPhong, String hoTen, String soDienThoai, String ngayRoi) {
         ContentValues v = new ContentValues();
         v.put("idPhong", idPhong);
-        v.put("hoTen", "Người mẫu");
-        v.put("soDienThoai", "0000000000");
+        v.put("hoTen", hoTen);
+        v.put("soDienThoai", soDienThoai);
         v.put("soGiayTo", "MAU");
         v.put("ngayVao", NGAY_BAT_DAU);
         v.put("ngayRoi", ngayRoi);
@@ -92,9 +96,13 @@ public class DuLieuMau {
 
     /** @param lyDoKetThuc null là hợp đồng còn hiệu lực */
     public void insertHopDong(long idPhong, String ngayKetThuc, String lyDoKetThuc) {
+        insertHopDong(idPhong, insertNguoiThue(idPhong, null), ngayKetThuc, lyDoKetThuc);
+    }
+
+    public void insertHopDong(long idPhong, long idNguoiDaiDien, String ngayKetThuc, String lyDoKetThuc) {
         ContentValues v = new ContentValues();
         v.put("idPhong", idPhong);
-        v.put("idNguoiDaiDien", insertNguoiThue(idPhong, null));
+        v.put("idNguoiDaiDien", idNguoiDaiDien);
         v.put("ngayBatDau", NGAY_BAT_DAU);
         v.put("ngayKetThuc", ngayKetThuc);
         v.put("cachThu", "TRA_SAU");
@@ -107,16 +115,32 @@ public class DuLieuMau {
         db.insertOrThrow("HopDong", null, v);
     }
 
-    public void insertSuCo(long idPhong) {
+    /** Đổi người đứng tên hợp đồng còn hiệu lực của phòng, thay cho chức năng của MD04. */
+    public void doiNguoiDaiDien(long idPhong, long idNguoiMoi) {
+        db.execSQL("UPDATE HopDong SET idNguoiDaiDien = ? WHERE idPhong = ? AND lyDoKetThuc IS NULL",
+                new Object[]{idNguoiMoi, idPhong});
+    }
+
+    /** Tài khoản không đăng nhập được, chỉ để có dòng trong bảng. */
+    public long insertTaiKhoan(String ten, String vaiTro, Long idNguoiThue) {
         ContentValues tk = new ContentValues();
-        tk.put("tenDangNhap", "mau-gui-su-co");
+        tk.put("tenDangNhap", ten);
         tk.put("matKhauBam", "x");
         tk.put("salt", "x");
-        tk.put("vaiTro", TaiKhoan.VAI_TRO_CHU_TRO);
+        tk.put("vaiTro", vaiTro);
         tk.put("trangThai", TaiKhoan.TRANG_THAI_HOAT_DONG);
+        tk.put("idNguoiThue", idNguoiThue);
+        return db.insertOrThrow("TaiKhoan", null, tk);
+    }
+
+    public void insertSuCo(long idPhong) {
+        insertSuCo(idPhong, insertTaiKhoan("mau-gui-su-co", TaiKhoan.VAI_TRO_CHU_TRO, null));
+    }
+
+    public void insertSuCo(long idPhong, long idTaiKhoanGui) {
         ContentValues v = new ContentValues();
         v.put("idPhong", idPhong);
-        v.put("idTaiKhoanGui", db.insertOrThrow("TaiKhoan", null, tk));
+        v.put("idTaiKhoanGui", idTaiKhoanGui);
         v.put("moTa", "Sự cố mẫu");
         v.put("ngayBao", NGAY_BAT_DAU);
         v.put("trangThai", "MOI_GHI_NHAN");
