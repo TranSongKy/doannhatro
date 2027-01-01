@@ -108,3 +108,7 @@ Nguyên văn: bản sạch 3 tin trong thread "Hoàn thành phân tích Giai đo
 3. Đổi giá thuê lần hai: giữ quy tắc chặn FR94.3, không thêm bảng (13 bảng).
 4. Tự khóa app: chưa cần.
 5. "Mấy cái vừa cắt" = 3 mục đã đưa lại. Cải tiến CT/LS làm sau nếu có thời gian; giờ làm phần nền trước.
+
+## 01/01/2027 06:50, tự duyệt MD01 (0 Blocker, 0 Major, 5 Minor, Kỳ xem lại được)
+- Bằng chứng: JUnit 43/43, máy ảo Android 7 đạt 12/12, Reviewer chạy lại khớp. Đang sửa Minor. Chưa chạy trên laptop và Android 15 trở lên.
+- Mật khẩu mới phải khác mật khẩu cũ: giữ, thành tiêu chí của FR101.

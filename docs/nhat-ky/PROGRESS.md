@@ -2,7 +2,7 @@
 Cập nhật: 01/01/2027. Điều phối: Orchestrator.
 
 ## Đang ở đâu
-**Hiện tại (01/01/2027 02:18):** Giai đoạn 0. Bước 1 Kỳ đã duyệt; Bước 2 (SOURCES.md) và Bước 3 (SRS.md, 48 FR) tự duyệt theo ủy quyền, Kỳ xem lại được. UML.md và CASE.md PASS review, tự duyệt theo ủy quyền. Kỳ đã trả lời 5 câu (DECISIONS 02:20). Đang thêm cột ngày lập hóa đơn, sau đó code phần nền MD01. TEST RUNNER chờ Kỳ liên kết thư mục NhaTroDoAn. File .docx tạm dừng.
+**Hiện tại (01/01/2027 07:12):** Giai đoạn 0. Bước 1 Kỳ đã duyệt; Bước 2 (SOURCES.md) và Bước 3 (SRS.md, 48 FR) tự duyệt theo ủy quyền, Kỳ xem lại được. UML.md và CASE.md PASS review, tự duyệt theo ủy quyền. Kỳ đã trả lời 5 câu (DECISIONS 02:20). Đã thêm cột ngày lập hóa đơn. MD01 (đăng nhập, phân quyền) đã PASS, sửa xong lỗi nhỏ (c3fcc2e). BUILDER đang code MD02 dãy và phòng (feature/day-phong-ky). TEST RUNNER chờ Kỳ liên kết thư mục NhaTroDoAn. File .docx tạm dừng.
 
 | # | Việc | Agent | Trạng thái |
 |---|---|---|---|
@@ -28,8 +28,9 @@ Chưa có dữ liệu.
 ## Git
 - Repo: https://github.com/TranSongKy/doannhatro (private)
 - Nhánh: `main` (chỉ có LICENSE), `develop` (.gitignore, README, docs/), `feature/phan-tich-ky` (đã push, chưa merge: hồ sơ case đồng bộ, SOURCES, SRS lần 4, UML và ERD)
-- Nhánh hiện tại: `feature/phan-tich-ky`
+- Nhánh hiện tại: tài liệu `feature/phan-tich-ky`, code `feature/dang-nhap-phan-quyen-ky`
 - `feature/khung-project-ky`: khung project Android Studio, Gradle Groovy (31f9e71), chưa merge
+- `feature/dang-nhap-phan-quyen-ky`: MD01 (c3fcc2e), PASS review, chưa merge, tách từ khung project; module sau tách từ đây
 - Laptop: NhaTroDoAn đã nối GitHub, đang ở nhánh `feature/khung-project-ky`; bản sao lưu là NhaTroDoAn-backup
 - PR đang mở: PR #2 (`develop` → `main`), để mở tới khi xong GĐ0 rồi hỏi Kỳ merge và gắn tag v0.1-phan-tich. Đã merge: PR #1 (Bước 1 GĐ0) vào `develop`
 - Tag gần nhất: chưa có
