@@ -9,7 +9,7 @@
 - Công nghệ phần mềm (LING031, thực hành LING267)
 - Phát triển ứng dụng di động (LING189, thực hành LING301)
 
-**Trạng thái:** đang cài đặt. Đã có đăng nhập và phân quyền, dãy và phòng, người thuê, hợp đồng, bảng giá dịch vụ, chốt điện nước. Chưa có hóa đơn, thu tiền, báo cáo, sự cố.
+**Trạng thái:** đang cài đặt. Đã có đăng nhập và phân quyền, dãy và phòng, người thuê, hợp đồng, bảng giá dịch vụ, chốt điện nước, hóa đơn. Chưa có thu tiền, báo cáo, sự cố.
 
 ## Chức năng lõi
 
