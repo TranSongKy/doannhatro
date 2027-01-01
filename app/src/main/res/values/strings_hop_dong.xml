@@ -47,7 +47,6 @@
 
     <!-- MH08 Xem hợp đồng -->
     <string name="hop_dong_phong">Hợp đồng %1$s</string>
-    <string name="gia_thue_ngan">Giá thuê</string>
     <string name="gia_tu_thang">Từ tháng %1$s: %2$s</string>
     <string name="gia_truoc_thang">Trước tháng %1$s: %2$s</string>
     <string name="thoi_han">Thời hạn</string>
@@ -58,6 +57,7 @@
     <string name="doi_so_xe">Đổi số xe</string>
     <string name="ngay_ket_thuc_moi">Ngày kết thúc mới</string>
     <string name="thang_ap_dung">Tính từ tháng</string>
+    <string name="gia_cac_thang_truoc">Trước đó: %1$s</string>
     <string name="thang">Tháng %1$s</string>
     <string name="so_xe_ap_dung">Chỉ tính cho hóa đơn lập từ bây giờ</string>
     <string name="xoa_hop_dong">Xóa hợp đồng nhập sai</string>

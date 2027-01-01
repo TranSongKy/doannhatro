@@ -137,17 +137,18 @@ Lưới 8dp, có nửa bước 4 và 12.
 | Mật khẩu, ngày, danh sách chọn | `.MatKhau`, `.Ngay`, `.Chon` | |
 | Ô tìm | `.TextInputLayout.Tim` | Nền trắng, có nút xóa từ khóa |
 | Nút lọc | `Widget.NhaTro.Chip.Loc` | Ô đang chọn nền xanh đậm |
-| Nhãn trạng thái | `Widget.NhaTro.TrangThai.*` | Phòng: gọi `PhongAdapter.showTrangThai()`. Hóa đơn: `.No .QuaHan .DaThu`. Hợp đồng: `.SapHetHan .HetHan` |
+| Nhãn trạng thái | `Widget.NhaTro.TrangThai.*` | Phòng: gọi `PhongAdapter.showTrangThai()`. Hóa đơn: `.No .QuaHan .DaThu`. Hợp đồng: gọi `HopDongAdapter.showTrangThai()` với khối `view_nhan_hop_dong` (nhãn và câu "Còn 12 ngày"); còn hạn thì không có nhãn |
+| Cặp tên và giá trị | `Widget.NhaTro.ThongTin.Nhan`, `Widget.NhaTro.ThongTin` | Màn chỉ xem: tên 14sp màu phụ ở trên, giá trị 16sp ở dưới, cùng một thẻ. Mục sửa được có nút bút chì bên phải |
 | Thẻ thường | `Widget.NhaTro.Card` | Danh sách người, tài khoản: mỗi người một thẻ, tên ở dòng đầu |
 | Thẻ thống kê | `.Card.ThongKe` | Nhãn 14sp, số 28sp, một câu giải thích. Không xếp 3 thẻ giống nhau một hàng |
 | Khối dãy phòng | `.Card.DayPhong` và `DayPhongView` | Chỉ ở trang chính chủ trọ. Mái dốc 16dp (`hinh_mai_doc`) chìa ra hai bên tường 8dp. Màn đăng nhập dùng nền này với `hinh_day_tro` |
-| Thẻ nhắc | `.Card.Nhac` | Việc sắp tới hạn, có chỗ bấm xem |
+| Thẻ nhắc | `.Card.Nhac` | Việc sắp tới hạn, chạm cả thẻ để xem. Số đếm nằm ngay trong câu, không có việc thì ẩn |
 | Thẻ phòng | `.Card.Phong` | Hai cột; về một cột khi bề ngang màn (dp) chia cỡ chữ dưới 300 (`DayTroAdapter.getSoCot`), để giá không xuống dòng. Mái phẳng 8dp, tường có mã phòng và cửa, dưới là giá và nhãn. Chạm cả thẻ. Dãy không bọc thêm thẻ bên ngoài |
 | Thẻ hóa đơn | `.Card.HoaDon` và `Widget.NhaTro.HoaDon.*` | Mái và tường như thẻ phòng; mỗi khoản một dòng, cách tính ở dưới; tổng lớn nhất |
 | Màn trống | `Widget.NhaTro.Trong` | Hình 160 × 112dp và một câu nói rõ làm gì tiếp |
 | Hộp thoại xóa | `ThemeOverlay.NhaTro.HopThoai.Xoa` | Tiêu đề hỏi đúng tên thứ bị xóa, câu dưới nói hậu quả, nút "Hủy" và "Xóa" |
 
-Hình màn trống: `hinh_chua_co_phong`, `hinh_khong_tim_thay`, `hinh_chua_co_nguoi`. Icon là Material Icons kiểu Rounded (giấy phép Apache 2.0), một màu.
+Hình màn trống: `hinh_chua_co_phong`, `hinh_khong_tim_thay`, `hinh_chua_co_nguoi`, `hinh_chua_co_hop_dong`. Icon là Material Icons kiểu Rounded (giấy phép Apache 2.0), một màu.
 
 Biểu tượng app: mái ngói, tường và một cánh cửa sáng đèn trên nền trời (`ic_launcher_*`), có bản một màu cho Android 13 trở lên. Hình biểu tượng ghi thẳng mã màu để bản sáng và bản tối giống nhau.
 
@@ -177,6 +178,7 @@ Phần nào chưa có module thì chưa hiện. Không đặt số giả để l
 
 - Mới mở màn thì chưa ô nào sáng viền và bàn phím chưa bật. Hộp thoại chỉ có vài ô thì được chọn sẵn ô đầu.
 - Giá tiền gõ số trơn, dưới ô hiện lại dạng 1.800.000đ.
+- Danh sách đặt trong màn cuộn thì bọc `RecyclerView` bằng `RelativeLayout`, nếu không Android 7 chỉ hiện vài dòng đầu.
 - Việc xóa nằm cuối màn, chữ đỏ, hỏi lại trước khi xóa.
 
 ## 10. Giọng văn

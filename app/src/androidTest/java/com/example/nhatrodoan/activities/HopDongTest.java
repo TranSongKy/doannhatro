@@ -10,6 +10,7 @@ import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.action.ViewActions.swipeUp;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
 import static androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
@@ -286,6 +287,7 @@ public class HopDongTest {
         onView(withId(R.id.tvGiaThue)).check(matches(withText("1.700.000đ")));
 
         scrollClick(R.id.btnDoiGia);
+        waitInDialogText(context.getString(R.string.gia_cac_thang_truoc, "1.700.000đ"));
         inDialog(R.id.edtGiaThue).perform(replaceText("2000000"), closeSoftKeyboard());
         chooseItem(inDialog(R.id.actThangApDung), tenThang(haiThangSau));
         luuHop();
@@ -508,6 +510,11 @@ public class HopDongTest {
         inDialog(R.id.edtNgayKetThuc).perform(scrollTo(), click());
         moveCalendar(nam, thang, ngay);
         inDialog(android.R.id.button1).perform(click());
+    }
+
+    private static void waitInDialogText(String chu) {
+        waitUntil(() -> onView(withText(chu)).inRoot(isDialog())
+                .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
     }
 
     private static void luuHop() {

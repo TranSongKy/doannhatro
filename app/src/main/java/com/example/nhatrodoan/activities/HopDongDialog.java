@@ -20,6 +20,7 @@ import com.example.nhatrodoan.utils.FormatUtils;
 import com.example.nhatrodoan.utils.HopDongManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -189,6 +190,10 @@ class HopDongDialog {
         }
         HopDongForm.setDropdown(activity, actThang, dsChu);
         actThang.setText(getTenThang(thangApDung), false);
+        // Sửa lần đổi giá chưa dùng thì giá trước vẫn là giá trước lần đó, nên nói rõ cho khỏi nhầm.
+        long giaTruoc = hopDong.getGiaTruoc() == null ? hopDong.getGiaMoi() : hopDong.getGiaTruoc();
+        dialog.<TextInputLayout>findViewById(R.id.tilThangApDung).setHelperText(activity.getString(
+                R.string.gia_cac_thang_truoc, FormatUtils.formatMoney(giaTruoc)));
         actThang.setOnItemClickListener((ds, dong, viTri, id) -> thangApDung = dsThang.get(viTri));
     }
 
