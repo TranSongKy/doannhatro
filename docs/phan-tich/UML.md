@@ -425,7 +425,8 @@ Quy ước chung cho ba sơ đồ:
 - Luồng gọi luôn là Activity, rồi lớp xử lý trong `utils`, rồi DAO. Activity không gọi thẳng DAO.
 - Mọi DAO lấy kết nối từ `DatabaseHelper`. Bước này giống nhau nên không vẽ.
 - Lớp xử lý từ chối bằng cách ném ngoại lệ có sẵn của Java: `SecurityException` khi sai quyền, `IllegalArgumentException` khi dữ liệu không hợp lệ, `IllegalStateException` khi trạng thái hiện tại không cho làm. Activity bắt ngoại lệ rồi gọi `showError()`.
-- `NhatKyLogger.log()` tự lấy tên và vai trò từ `SessionManager`, rồi ghi qua `NhatKyHoatDongDao`.
+- `NhatKyLogger.log()` tự lấy tên và vai trò từ `SessionManager`, rồi ghi qua `NhatKyHoatDongDao`. Lúc chưa có phiên thì dùng `logAs()`, truyền thẳng tên và vai trò.
+- Mọi lời gọi từ Activity hoặc hộp thoại tới Manager chạy ở luồng nền qua `BackgroundTask`, kết quả trả về luồng giao diện. Bước này lặp lại ở mọi màn hình nên không vẽ.
 
 ### 2.1 SQ1. Đăng nhập và điều hướng theo vai trò
 
@@ -457,8 +458,8 @@ sequenceDiagram
     TM-->>UI: IllegalStateException
     UI->>UI: showError("Tài khoản đang bị khóa")
   else hợp lệ
+    TM->>NK: logAs(ten, vaiTro, "Đăng nhập", ten)
     TM->>SM: setCurrent(tk)
-    TM->>NK: log("Đăng nhập", ten)
     TM-->>UI: tài khoản
     opt phaiDoiMatKhau = 1
       UI->>UI: showChangePassword()
@@ -468,8 +469,8 @@ sequenceDiagram
       TM->>PH: verify(matKhauCu, tk)
       PH-->>TM: đúng
       TM->>DAO: updateMatKhau(id, bam, salt, false)
-      TM->>SM: setCurrent(tk đã cập nhật)
       TM->>NK: log("Đổi mật khẩu", ten)
+      TM->>SM: setCurrent(tk đã cập nhật)
       TM-->>DL: xong
       DL-->>UI: đã đổi mật khẩu
     end
@@ -480,8 +481,9 @@ sequenceDiagram
 
 1. Ứng dụng tìm tài khoản theo tên rồi băm mật khẩu vừa nhập với salt đã lưu và so hai chuỗi băm. Mật khẩu thật không được lưu ở đâu cả.
 2. Sai tên và sai mật khẩu báo cùng một câu, để người lạ không dò được tên nào có thật. Trạng thái khóa chỉ báo khi mật khẩu đúng (FR02.3).
-3. Khi mật khẩu là mật khẩu tạm, `SessionManager.requireRole()` từ chối mọi chức năng khác cho tới khi đổi xong. Bỏ ngang hộp đổi mật khẩu thì LoginActivity gọi `TaiKhoanManager.logout()` (FR101.1). Nhập sai mật khẩu tạm thì báo lỗi và ở lại hộp này.
+3. Khi mật khẩu là mật khẩu tạm, `SessionManager.requireRole()` từ chối mọi chức năng khác cho tới khi đổi xong. Bỏ ngang hộp đổi mật khẩu thì LoginActivity gọi `TaiKhoanManager.logout()` (FR101.1). Nhập sai mật khẩu tạm, hoặc mật khẩu mới trùng mật khẩu cũ (FR101.2), thì báo lỗi và ở lại hộp này.
 4. Phiên chỉ nằm trong bộ nhớ, không ghi ra tệp. Đóng hẳn ứng dụng là mất phiên, mở lại phải đăng nhập (FR02.5).
+5. Nhật ký được ghi trước, phiên mở hoặc cập nhật sau. Ghi nhật ký lỗi thì coi như chưa đăng nhập. Khi đổi mật khẩu, việc ghi mật khẩu và nhật ký nằm trong một transaction, xong mới cập nhật phiên.
 
 ### 2.2 SQ2. Người thuê xem hóa đơn
 
@@ -805,7 +807,7 @@ classDiagram
 
 ### 3.3 CD2b. Màn hình đăng nhập, Admin và người thuê
 
-**Ảnh:** `uml/CD2b.png`. ChuTroMainActivity cũng mở ChangePasswordDialog. Hai hộp thoại nằm trong package activities.
+**Ảnh:** `uml/CD2b.png`. Mọi Activity đều kế thừa BaseActivity, hình chỉ vẽ các lớp đăng nhập, tài khoản và trang chính để đỡ rối. ChuTroMainActivity (CD2a) cũng kế thừa BaseMainActivity. Các hộp thoại nằm trong package activities.
 
 <!-- CD2b -->
 ```mermaid
@@ -834,7 +836,6 @@ classDiagram
   class TaiKhoanActivity {
     +loadData() void
     +onToggleClick(TaiKhoan tk) void
-    +openLogin() void
     +showError(String thongBao) void
   }
   class CauHinhActivity
@@ -870,9 +871,25 @@ classDiagram
     +onConfirmClick() void
     +showError(String thongBao) void
   }
+  class BaseActivity {
+    <<abstract>>
+    #checkSession(String... vaiTro) boolean
+    +openLogin() void
+  }
+  class BaseMainActivity {
+    <<abstract>>
+    #openMainScreen(int idLayout, String vaiTro, Bundle luu) boolean
+  }
+  BaseActivity <|-- LoginActivity
+  BaseActivity <|-- TaiKhoanActivity
+  BaseActivity <|-- BaseMainActivity
+  BaseMainActivity <|-- AdminMainActivity
+  BaseMainActivity <|-- NguoiThueMainActivity
   LoginActivity ..> ChangePasswordDialog
-  AdminMainActivity ..> ChangePasswordDialog
-  NguoiThueMainActivity ..> ChangePasswordDialog
+  BaseMainActivity ..> ChangePasswordDialog
+  class TaiKhoanDialog
+  TaiKhoanActivity ..> TaiKhoanDialog
+  TaiKhoanDialog ..> TaiKhoanManager
   ChangePasswordDialog ..> TaiKhoanManager
   TaiKhoanActivity ..> SessionManager
 ```
@@ -889,6 +906,7 @@ Bảy lớp Manager, mỗi lớp gom một nhóm việc. Hàm nào của Manager
 classDiagram
   direction LR
   class SessionManager {
+    +getInstance() SessionManager$
     +setCurrent(TaiKhoan tk) void
     +isLoggedIn() boolean
     +getCurrent() TaiKhoan
@@ -993,9 +1011,9 @@ classDiagram
     +getHanDong(HopDong h, HoaDon hd) String
   }
   class PasswordHasher {
-    +createSalt() String
-    +hash(String matKhau, String salt) String
-    +verify(String matKhau, TaiKhoan tk) boolean
+    +createSalt() String$
+    +hash(String matKhau, String salt) String$
+    +verify(String matKhau, TaiKhoan tk) boolean$
   }
   class NhatKyLogger {
     +log(String hanhDong, String doiTuong) void
@@ -1024,13 +1042,19 @@ classDiagram
 
 | Lớp phụ trợ | Hàm chính | Dùng để |
 |---|---|---|
-| InputValidator | `requireText()`, `requirePositive()`, `requireDateOrder()` | Kiểm nhập liệu KT1 đến KT5 (FR73). KT6 kiểm trong HoaDonManager, KT7 trong HopDongManager vì phải đọc CSDL |
+| InputValidator | `requireText()`, `requirePassword()`, `requirePositive()`, `requireDateOrder()` | Kiểm nhập liệu KT1 đến KT5 (FR73). KT6 kiểm trong HoaDonManager, KT7 trong HopDongManager vì phải đọc CSDL |
 | DateUtils | `today()`, `countDays()`, `getNextMonth()` | Tính số ngày ở, tháng kế tiếp. Không dùng class Android |
 | FormatUtils | `formatMoney()`, `formatDate()` | Hiện 2.692.372đ và 31/12/2026 (NFR08) |
+| BackgroundTask | `load()`, `run()` | Chạy việc đọc, ghi CSDL ở luồng nền rồi trả kết quả về luồng giao diện, để màn hình không đơ |
+| InputException, StateException | `getIdThongBao()`, `getTruong()` (chỉ InputException) | Kế thừa IllegalArgumentException và IllegalStateException, mang theo câu thông báo. InputException còn cho biết ô nào sai |
+| FormErrors | `addField()`, `show()`, `clear()` | Đặt câu lỗi ngay dưới ô bị sai |
+| UiText | `getVaiTro()`, `getTrangThai()`, `getLoi()` | Đổi mã trong CSDL và ngoại lệ thành câu tiếng Việt trong `strings.xml` |
+
+Các lớp trong bảng này không vẽ trên CD2c vì nhỏ và dùng ở nhiều nơi. `getNguoiThueChuaCoTaiKhoan()` của TaiKhoanManager viết ở MD03, `updateTrangThai()`, `resetPassword()` và `TaiKhoanActivity.onToggleClick()` viết ở MD13.
 
 - **HoaDonCalculator** chứa toàn bộ QT3 đến QT8, số còn lại, trạng thái thu và hạn đóng. Lớp này chỉ nhận đối tượng và trả số, không dùng class Android và không đọc CSDL, nên chạy được bằng JUnit trên máy tính.
 - **Lập hóa đơn cuối** gồm hai bước. `previewCuoi()` và `calcTienPhongNgayConLai()` cho chủ trọ xem và sửa số. `insertCuoi()` nhận bản đã sửa, ngày trả phòng và tiền phòng những ngày còn lại (NULL với hợp đồng trả sau hoặc khi trả phòng đúng ngày cuối tháng), rồi ghi tất cả trong một transaction: hóa đơn cuối và các dòng, chỉ số cuối, ngày trả phòng trên HopDong, tienPhongNgayConLai và khoanGiam trên hóa đơn chứa tiền phòng tháng đó.
-- **SessionManager** giữ tài khoản đang đăng nhập và kiểm vai trò. Đặt chung vì muốn kiểm quyền thì phải biết ai đang đăng nhập.
+- **SessionManager** giữ tài khoản đang đăng nhập và kiểm vai trò. Đặt chung vì muốn kiểm quyền thì phải biết ai đang đăng nhập. Lấy qua `getInstance()` để cả ứng dụng dùng đúng một phiên.
 - **CongNguoiThueManager** là lối vào duy nhất cho dữ liệu của người thuê. Hàm nào cũng lọc theo phiên, nên khi vấn đáp chỉ cần mở một lớp để chỉ ra chỗ chặn quyền.
 
 ### 3.5 CD2d. Package `database`
@@ -1188,7 +1212,7 @@ classDiagram
 | MH15 Tài khoản | TaiKhoanActivity | TaiKhoanAdapter | TaiKhoanManager |
 | MH16 Cấu hình và sao lưu | CauHinhActivity | Không | HeThongManager |
 
-Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14) và `DichVuDialog` (bảng giá, MH02). Các hộp thoại nhỏ khác như thêm dãy, ghi thanh toán, nhập ngày trả phòng dựng ngay trong Activity.
+Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14), `TaiKhoanDialog` (tạo tài khoản, sửa vai trò, MH15) và `DichVuDialog` (bảng giá, MH02). Các hộp thoại nhỏ khác như thêm dãy, ghi thanh toán, nhập ngày trả phòng dựng ngay trong Activity.
 
 Mỗi màn hình là một `Activity`, không dùng `Fragment`, để luồng chuyển trang dễ giải thích. Khi chia sẻ hóa đơn dạng ảnh, `HoaDonDetailActivity` chụp phần nội dung hóa đơn đang hiện; dạng chữ lấy từ `buildShareText()`.
 
@@ -1496,7 +1520,7 @@ Thứ tự code: phân quyền, các module chủ trọ, người thuê, rồi A
 
 | Thứ tự và module | UC | Class chính | Bảng dùng | Cần có trước |
 |---|---|---|---|---|
-| 1. MD01 Đăng nhập, phân quyền | UC01, UC02, UC03, UC04 | LoginActivity, TaiKhoanActivity, TaiKhoanManager, SessionManager, PasswordHasher, NhatKyLogger | TaiKhoan, NhatKyHoatDong | Không |
+| 1. MD01 Đăng nhập, phân quyền | UC01, UC02, UC03, UC04 | BaseActivity, BaseMainActivity, LoginActivity, TaiKhoanActivity, TaiKhoanDialog, ChangePasswordDialog, TaiKhoanManager, SessionManager, PasswordHasher, NhatKyLogger | TaiKhoan, NhatKyHoatDong | Không |
 | 2. MD02 Dãy, phòng | UC11 | PhongListActivity, PhongDetailActivity, NhaTroManager | DayTro, Phong | MD01 |
 | 3. MD03 Người thuê | UC12 | NguoiThueListActivity, NguoiThueDetailActivity, NhaTroManager | NguoiThue | MD02 |
 | 4. MD04 Hợp đồng | UC14, UC15, UC16, UC17 | HopDongListActivity, HopDongDetailActivity, HopDongManager | HopDong | MD02, MD03 |
@@ -1587,7 +1611,6 @@ Kết quả script đối chiếu với SRS lần 4:
 **Phỏng đoán:**
 
 8. Ký hiệu UML theo chuẩn chung (P8), thư viện và SQLiteOpenHelper (P5), quy tắc tiền (P7), công tơ không bị thay (P13).
-9. SQ1 đến SQ3 chưa vẽ việc chạy truy vấn ở luồng nền. Cách làm chốt khi viết code.
-10. Tên hàm là thiết kế trước khi viết code. Code đổi tên hàm nào thì sửa lại sơ đồ đó.
+9. Phần MD01 đã khớp code. Tên hàm của các module còn lại là thiết kế trước khi viết code, code đổi tên hàm nào thì sửa lại sơ đồ đó.
 
 Chưa làm trong lần này: đặc tả use case, activity diagram, sequence cho các chức năng của chủ trọ như lập hóa đơn và trả phòng.

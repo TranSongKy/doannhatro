@@ -99,9 +99,11 @@ Tiêu chí chấp nhận:
 - FR02.3 Tài khoản bị khóa thì bị từ chối kể cả khi mật khẩu đúng, thông báo nêu tài khoản đang bị khóa.
 - FR02.4 Đăng xuất thì về màn hình đăng nhập. Bấm nút quay lại không mở lại được màn hình của phiên trước.
 - FR02.5 Ứng dụng bị đóng hẳn hoặc máy khởi động lại thì phiên kết thúc, mở lại phải đăng nhập.
+- FR02.6 Tên đăng nhập phân biệt chữ hoa và chữ thường: "Chutro1" khác "chutro1".
 - FR100.1 Quyền được kiểm trước khi đọc hoặc ghi dữ liệu, không chỉ ẩn nút. Gọi thẳng hàm xử lý với mã của người khác vẫn bị từ chối.
 - FR100.2 Dữ liệu của Người thuê luôn lọc theo người thuê gắn với phiên đăng nhập, không theo mã do màn hình gửi lên.
 - FR101.1 Sau khi Admin đặt lại mật khẩu, lần đăng nhập kế tiếp bắt buộc đổi mật khẩu. Chưa đổi xong thì không mở được chức năng nào khác.
+- FR101.2 Mật khẩu mới phải khác mật khẩu hiện tại, trùng thì bị từ chối kèm thông báo lỗi.
 
 ### CN2. Dãy và phòng
 
@@ -468,7 +470,7 @@ Mọi con số là dữ liệu mẫu, đơn giá điện 2.091đ/kWh. T2, T3, T7
 | P6 | Đăng nhập lần lượt 3 vai trò; Admin gọi lập hóa đơn; chủ trọ gọi tạo tài khoản | Mỗi vai trò vào đúng trang chính. Hai lệnh trái quyền bị từ chối | 02, 100, 102 |
 | P7 | Người từng đứng tên hợp đồng đã rời, còn nợ, đăng nhập và gửi báo hỏng | Xem được hợp đồng cũ và nợ. Gửi báo hỏng bị từ chối | 100, 109, 111, 112 |
 | P8 | Sao lưu, thêm 1 phòng, rồi khôi phục; sau đó thử khôi phục từ một tệp ảnh | Phòng vừa thêm mất, dữ liệu đúng như lúc sao lưu, phải đăng nhập lại, nhật ký có dòng "khôi phục" kèm tên Admin. Tệp ảnh bị từ chối, dữ liệu giữ nguyên | 106, 107, 108 |
-| P9 | Admin đặt lại mật khẩu cho người thuê; người thuê đổi mật khẩu | Mật khẩu cũ không vào được. Mật khẩu tạm vào được nhưng chỉ mở phần đổi mật khẩu, đổi xong mới dùng tiếp. Nhập sai mật khẩu hiện tại thì không đổi được | 101, 104 |
+| P9 | Admin đặt lại mật khẩu cho người thuê; người thuê đổi mật khẩu | Mật khẩu cũ không vào được. Mật khẩu tạm vào được nhưng chỉ mở phần đổi mật khẩu, đổi xong mới dùng tiếp. Nhập sai mật khẩu hiện tại, hoặc mật khẩu mới trùng mật khẩu hiện tại, thì không đổi được | 101, 104 |
 | P10 | Tạo tài khoản thứ hai cho cùng người thuê; đổi vai trò tài khoản đã gắn người thuê | Đều bị từ chối | 102 |
 | P11 | Người thuê B01 gửi báo hỏng, chủ trọ đổi thành "đang xử lý" | Người gửi thấy "đang xử lý", không tự đổi được. Người thuê khác không thấy sự cố này | 71, 112 |
 | P12 | Admin đổi ngày chốt mặc định thành 28 | Trang chính của chủ trọ nhắc ngày 28. Kỳ và hạn đóng không đổi | 105 |
@@ -639,3 +641,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, 01/01/2027 | Phương án A, 3 actor. 48 FR, 14 NFR, 16 màn hình. Thêm ma trận quyền, tiêu chí chấp nhận, module trình diễn, ca P1–P13, M6–M9, S7. Chuyển ca E1–E3 theo phần làm thêm. Đơn giá điện đổi sang 2.091đ, tính lại mọi ca có tiền điện |
 | Lần 4, sửa vòng 1, 01/01/2027 | Sửa S4-01 đến S4-11. Thêm tiêu chí FR02.5, FR94.3, FR103.2, FR108.3, FR111.2, ca S8–S10, M10, P14, P15, giới hạn 14, 15. Không thêm FR, màn hình hay bảng |
 | Lần 4, bổ sung ngày lập, 01/01/2027 | Kỳ chọn thêm ngày lập hóa đơn: thêm FR40.8, FR57.2, FR110.2, sửa FR38.3, ca T1, S2 và mục 12. Kỳ chốt giữ quy tắc FR94.3, 13 bảng. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD01, 01/01/2027 | Thêm FR02.6, FR101.2, sửa ca P9. Không thêm FR, màn hình hay bảng |

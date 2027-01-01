@@ -36,6 +36,9 @@ cl={}
 for n in('CD2a','CD2b','CD2c','CD2d'):
     for k in re.findall(r'^  class (\w+)',B[n],re.M):cl.setdefault(k,set())
     for k,b in re.findall(r'^  class (\w+) \{\n(.*?)^  \}',B[n],re.S|re.M):cl[k]|=set(re.findall(r'\+(\w+)\(',b))
+for n in('CD2a','CD2b'):
+    for _ in range(3):
+        for a,b in re.findall(r'^  (\w+) <\|-- (\w+)',B[n],re.M):cl[b]|=cl[a]  # ham ke thua
 bad=[];cnt=0
 for n in('SQ1','SQ2','SQ3'):
     P=dict(re.findall(r'participant (\w+) as (\w+)',B[n]))

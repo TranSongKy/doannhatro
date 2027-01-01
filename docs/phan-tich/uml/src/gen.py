@@ -127,7 +127,7 @@ tbl(['Use case','Tên','FR riêng'],[[u(i),UC[i],', '.join(f'FR{f:02d}' for f in
 
 # ---------- lop
 U={}
-U['SessionManager']=['setCurrent(TaiKhoan tk) void','isLoggedIn() boolean','getCurrent() TaiKhoan','getIdNguoiThue() long','requireRole(String... vaiTro) void','clear() void']
+U['SessionManager']=['getInstance() SessionManager$','setCurrent(TaiKhoan tk) void','isLoggedIn() boolean','getCurrent() TaiKhoan','getIdNguoiThue() long','requireRole(String... vaiTro) void','clear() void']
 U['TaiKhoanManager']=['isFirstRun() boolean','createFirstAdmin(String ten, String matKhau) void','login(String ten, String matKhau) TaiKhoan','logout() void','changePassword(String matKhauCu, String matKhauMoi) void','getAll() List~TaiKhoan~','getNguoiThueChuaCoTaiKhoan() List~NguoiThue~','insert(TaiKhoan tk, String matKhau) void','updateVaiTro(long id, String vaiTro, Long idNguoiThue) void','updateTrangThai(long id, String trangThai) void','resetPassword(long id, String matKhauTam) void']
 U['HeThongManager']=['getCauHinh() CauHinh','saveCauHinh(CauHinh ch) void','backup(Uri tepDich) void','restore(Uri tepNguon) void','getNhatKy() List~NhatKyHoatDong~']
 U['NhaTroManager']=['saveDayTro(DayTro d) void','deleteDayTro(long id) void','searchPhong(String tuKhoa, String trangThai) List~Phong~','savePhong(Phong p) void','deletePhong(long id) void','updateBaoTri(long idPhong, boolean baoTri) void','searchNguoiThue(String tuKhoa) List~NguoiThue~','saveNguoiThue(NguoiThue n) void','deleteNguoiThue(long id) void','searchSuCo(Long idPhong, String trangThai) List~SuCo~','insertSuCo(SuCo s) void','updateTrangThaiSuCo(long id, String trangThai) void']
@@ -137,9 +137,9 @@ U['ThuTienManager']=['insert(ThanhToan t) void','delete(long id) void','getHoaDo
 U['CongNguoiThueManager']=['getNguoiThue() NguoiThue','getPhong() Phong','getHopDong() List~HopDong~','getHoaDon() List~HoaDon~','getChiTietHoaDon(long idHoaDon) HoaDon','getTongNo() long','getSuCo() List~SuCo~','insertSuCo(String moTa, String duongDanAnh) void']
 H={}
 H['HoaDonCalculator']=['calcTienPhongTheoNgay(long giaThue, int soNgay, int soNgayTrongThang) long','calcTienTheoChiSo(int cu, int moi, long donGia) long','getGiaThue(HopDong h, String thang) long','calcTongTien(HoaDon hd) long','calcKhoanGiam(long tienPhongNgayConLai, long conLai) long','calcConLai(HoaDon hd) long','calcCanHoan(HoaDon hd) long','calcCanHoanConLai(List~HoaDon~ ds) long','calcCocConLai(HopDong h, List~HoaDon~ ds) long','getTrangThaiThu(HoaDon hd) String','getHanDong(HopDong h, HoaDon hd) String']
-H['PasswordHasher']=['createSalt() String','hash(String matKhau, String salt) String','verify(String matKhau, TaiKhoan tk) boolean']
+H['PasswordHasher']=['createSalt() String$','hash(String matKhau, String salt) String$','verify(String matKhau, TaiKhoan tk) boolean$']
 H['NhatKyLogger']=['log(String hanhDong, String doiTuong) void','logAs(String ten, String vaiTro, String hanhDong, String doiTuong) void']
-H['InputValidator']=['requireText(String giaTri, String tenTruong) void','requirePositive(long giaTri, String tenTruong) void','requireDateOrder(String truoc, String sau, String tenTruong) void']
+H['InputValidator']=['requireText(String giaTri, String truong, int idThongBao) String','requirePassword(String matKhau, String truong) void','requirePositive(long so, String truong, int idThongBao) void','requireDateOrder(String ngayTruoc, String ngaySau, boolean choPhepTrung, String truong, int idThongBao) void']
 H['DateUtils']=['today() String','countDays(String tu, String den) int','getNextMonth(String thang) String']
 H['FormatUtils']=['formatMoney(long soTien) String','formatDate(String ngay) String']
 H['Constants']=None
@@ -184,7 +184,7 @@ AF={'LoginActivity':['onLoginClick() void','showChangePassword() void','openMain
 'ChangePasswordDialog':['show() void','onConfirmClick() void','showError(String thongBao) void'],
 'HoaDonListActivity':['loadData() void','onHoaDonClick(HoaDon hd) void','showError(String thongBao) void'],
 'HoaDonDetailActivity':['loadData(long idHoaDon) void','showError(String thongBao) void'],
-'TaiKhoanActivity':['loadData() void','onToggleClick(TaiKhoan tk) void','openLogin() void','showError(String thongBao) void']}
+'TaiKhoanActivity':['loadData() void','onToggleClick(TaiKhoan tk) void','showError(String thongBao) void']}
 
 # ---------- sequence
 w("""## 2. Sequence
@@ -194,7 +194,8 @@ Quy ước chung cho ba sơ đồ:
 - Luồng gọi luôn là Activity, rồi lớp xử lý trong `utils`, rồi DAO. Activity không gọi thẳng DAO.
 - Mọi DAO lấy kết nối từ `DatabaseHelper`. Bước này giống nhau nên không vẽ.
 - Lớp xử lý từ chối bằng cách ném ngoại lệ có sẵn của Java: `SecurityException` khi sai quyền, `IllegalArgumentException` khi dữ liệu không hợp lệ, `IllegalStateException` khi trạng thái hiện tại không cho làm. Activity bắt ngoại lệ rồi gọi `showError()`.
-- `NhatKyLogger.log()` tự lấy tên và vai trò từ `SessionManager`, rồi ghi qua `NhatKyHoatDongDao`.
+- `NhatKyLogger.log()` tự lấy tên và vai trò từ `SessionManager`, rồi ghi qua `NhatKyHoatDongDao`. Lúc chưa có phiên thì dùng `logAs()`, truyền thẳng tên và vai trò.
+- Mọi lời gọi từ Activity hoặc hộp thoại tới Manager chạy ở luồng nền qua `BackgroundTask`, kết quả trả về luồng giao diện. Bước này lặp lại ở mọi màn hình nên không vẽ.
 
 ### 2.1 SQ1. Đăng nhập và điều hướng theo vai trò
 """)
@@ -222,8 +223,8 @@ block('mermaid',"""sequenceDiagram
     TM-->>UI: IllegalStateException
     UI->>UI: showError("Tài khoản đang bị khóa")
   else hợp lệ
+    TM->>NK: logAs(ten, vaiTro, "Đăng nhập", ten)
     TM->>SM: setCurrent(tk)
-    TM->>NK: log("Đăng nhập", ten)
     TM-->>UI: tài khoản
     opt phaiDoiMatKhau = 1
       UI->>UI: showChangePassword()
@@ -233,8 +234,8 @@ block('mermaid',"""sequenceDiagram
       TM->>PH: verify(matKhauCu, tk)
       PH-->>TM: đúng
       TM->>DAO: updateMatKhau(id, bam, salt, false)
-      TM->>SM: setCurrent(tk đã cập nhật)
       TM->>NK: log("Đổi mật khẩu", ten)
+      TM->>SM: setCurrent(tk đã cập nhật)
       TM-->>DL: xong
       DL-->>UI: đã đổi mật khẩu
     end
@@ -243,8 +244,9 @@ block('mermaid',"""sequenceDiagram
   end""",'SQ1','FR02, FR100, FR101.1, FR108. Ca P1, P6, P9, P14.')
 w("""1. Ứng dụng tìm tài khoản theo tên rồi băm mật khẩu vừa nhập với salt đã lưu và so hai chuỗi băm. Mật khẩu thật không được lưu ở đâu cả.
 2. Sai tên và sai mật khẩu báo cùng một câu, để người lạ không dò được tên nào có thật. Trạng thái khóa chỉ báo khi mật khẩu đúng (FR02.3).
-3. Khi mật khẩu là mật khẩu tạm, `SessionManager.requireRole()` từ chối mọi chức năng khác cho tới khi đổi xong. Bỏ ngang hộp đổi mật khẩu thì LoginActivity gọi `TaiKhoanManager.logout()` (FR101.1). Nhập sai mật khẩu tạm thì báo lỗi và ở lại hộp này.
+3. Khi mật khẩu là mật khẩu tạm, `SessionManager.requireRole()` từ chối mọi chức năng khác cho tới khi đổi xong. Bỏ ngang hộp đổi mật khẩu thì LoginActivity gọi `TaiKhoanManager.logout()` (FR101.1). Nhập sai mật khẩu tạm, hoặc mật khẩu mới trùng mật khẩu cũ (FR101.2), thì báo lỗi và ở lại hộp này.
 4. Phiên chỉ nằm trong bộ nhớ, không ghi ra tệp. Đóng hẳn ứng dụng là mất phiên, mở lại phải đăng nhập (FR02.5).
+5. Nhật ký được ghi trước, phiên mở hoặc cập nhật sau. Ghi nhật ký lỗi thì coi như chưa đăng nhập. Khi đổi mật khẩu, việc ghi mật khẩu và nhật ký nằm trong một transaction, xong mới cập nhật phiên.
 
 ### 2.2 SQ2. Người thuê xem hóa đơn
 """)
@@ -380,7 +382,7 @@ def cdui(ids,extra=''):
     return s+extra
 block('mermaid',cdui([2,3,4,5,6,7,8,9,10,11,12],'  class DichVuDialog\n  ChuTroMainActivity ..> DichVuDialog\n  DichVuDialog ..> HoaDonManager\n'),'CD2a','MH08, MH10, MH11, MH12 còn dùng CongNguoiThueManager khi người đăng nhập là người thuê, vẽ ở CD2b. ChuTroMainActivity còn dùng HeThongManager để đọc ngày chốt mặc định.')
 w('### 3.3 CD2b. Màn hình đăng nhập, Admin và người thuê\n')
-block('mermaid',cdui([1,13,14,15,16,8,10,11,12],'  class ChangePasswordDialog {\n'+''.join(f'    +{x}\n' for x in AF['ChangePasswordDialog'])+'  }\n  LoginActivity ..> ChangePasswordDialog\n  AdminMainActivity ..> ChangePasswordDialog\n  NguoiThueMainActivity ..> ChangePasswordDialog\n  ChangePasswordDialog ..> TaiKhoanManager\n  TaiKhoanActivity ..> SessionManager\n').replace('  ChiTietHoaDonAdapter <.. HoaDonDetailActivity\n','  ChiTietHoaDonAdapter <.. HoaDonDetailActivity\n'),'CD2b','ChuTroMainActivity cũng mở ChangePasswordDialog. Hai hộp thoại nằm trong package activities.')
+block('mermaid',cdui([1,13,14,15,16,8,10,11,12],'  class ChangePasswordDialog {\n'+''.join(f'    +{x}\n' for x in AF['ChangePasswordDialog'])+'  }\n  class BaseActivity {\n    <<abstract>>\n    #checkSession(String... vaiTro) boolean\n    +openLogin() void\n  }\n  class BaseMainActivity {\n    <<abstract>>\n    #openMainScreen(int idLayout, String vaiTro, Bundle luu) boolean\n  }\n  BaseActivity <|-- LoginActivity\n  BaseActivity <|-- TaiKhoanActivity\n  BaseActivity <|-- BaseMainActivity\n  BaseMainActivity <|-- AdminMainActivity\n  BaseMainActivity <|-- NguoiThueMainActivity\n  LoginActivity ..> ChangePasswordDialog\n  BaseMainActivity ..> ChangePasswordDialog\n  class TaiKhoanDialog\n  TaiKhoanActivity ..> TaiKhoanDialog\n  TaiKhoanDialog ..> TaiKhoanManager\n  ChangePasswordDialog ..> TaiKhoanManager\n  TaiKhoanActivity ..> SessionManager\n').replace('  ChiTietHoaDonAdapter <.. HoaDonDetailActivity\n','  ChiTietHoaDonAdapter <.. HoaDonDetailActivity\n'),'CD2b','Mọi Activity đều kế thừa BaseActivity, hình chỉ vẽ các lớp đăng nhập, tài khoản và trang chính để đỡ rối. ChuTroMainActivity (CD2a) cũng kế thừa BaseMainActivity. Các hộp thoại nằm trong package activities.')
 w("""### 3.4 CD2c. Lớp xử lý trong package `utils`
 
 Bảy lớp Manager, mỗi lớp gom một nhóm việc. Hàm nào của Manager cũng bắt đầu bằng kiểm quyền (NFR14), trừ `isFirstRun()`, `createFirstAdmin()`, `login()`, `logout()` vì chưa có hoặc không cần vai trò, và `changePassword()` chỉ cần đang đăng nhập, để người có mật khẩu tạm vẫn đổi được.
@@ -397,12 +399,17 @@ for m in ['HopDongManager','HoaDonManager','ThuTienManager','CongNguoiThueManage
 s+='  HoaDonCalculator ..> Constants\n'
 block('mermaid',s,'CD2c','Các Manager có ghi dữ liệu đều gọi NhatKyLogger theo danh sách ở FR108.1, không vẽ dây để hình đỡ rối.')
 tbl(['Lớp phụ trợ','Hàm chính','Dùng để'],[
-['InputValidator','`requireText()`, `requirePositive()`, `requireDateOrder()`','Kiểm nhập liệu KT1 đến KT5 (FR73). KT6 kiểm trong HoaDonManager, KT7 trong HopDongManager vì phải đọc CSDL'],
+['InputValidator','`requireText()`, `requirePassword()`, `requirePositive()`, `requireDateOrder()`','Kiểm nhập liệu KT1 đến KT5 (FR73). KT6 kiểm trong HoaDonManager, KT7 trong HopDongManager vì phải đọc CSDL'],
 ['DateUtils','`today()`, `countDays()`, `getNextMonth()`','Tính số ngày ở, tháng kế tiếp. Không dùng class Android'],
-['FormatUtils','`formatMoney()`, `formatDate()`','Hiện 2.692.372đ và 31/12/2026 (NFR08)']])
+['FormatUtils','`formatMoney()`, `formatDate()`','Hiện 2.692.372đ và 31/12/2026 (NFR08)'],
+['BackgroundTask','`load()`, `run()`','Chạy việc đọc, ghi CSDL ở luồng nền rồi trả kết quả về luồng giao diện, để màn hình không đơ'],
+['InputException, StateException','`getIdThongBao()`, `getTruong()` (chỉ InputException)','Kế thừa IllegalArgumentException và IllegalStateException, mang theo câu thông báo. InputException còn cho biết ô nào sai'],
+['FormErrors','`addField()`, `show()`, `clear()`','Đặt câu lỗi ngay dưới ô bị sai'],
+['UiText','`getVaiTro()`, `getTrangThai()`, `getLoi()`','Đổi mã trong CSDL và ngoại lệ thành câu tiếng Việt trong `strings.xml`']])
+w('Các lớp trong bảng này không vẽ trên CD2c vì nhỏ và dùng ở nhiều nơi. `getNguoiThueChuaCoTaiKhoan()` của TaiKhoanManager viết ở MD03, `updateTrangThai()`, `resetPassword()` và `TaiKhoanActivity.onToggleClick()` viết ở MD13.\n')
 w("""- **HoaDonCalculator** chứa toàn bộ QT3 đến QT8, số còn lại, trạng thái thu và hạn đóng. Lớp này chỉ nhận đối tượng và trả số, không dùng class Android và không đọc CSDL, nên chạy được bằng JUnit trên máy tính.
 - **Lập hóa đơn cuối** gồm hai bước. `previewCuoi()` và `calcTienPhongNgayConLai()` cho chủ trọ xem và sửa số. `insertCuoi()` nhận bản đã sửa, ngày trả phòng và tiền phòng những ngày còn lại (NULL với hợp đồng trả sau hoặc khi trả phòng đúng ngày cuối tháng), rồi ghi tất cả trong một transaction: hóa đơn cuối và các dòng, chỉ số cuối, ngày trả phòng trên HopDong, tienPhongNgayConLai và khoanGiam trên hóa đơn chứa tiền phòng tháng đó.
-- **SessionManager** giữ tài khoản đang đăng nhập và kiểm vai trò. Đặt chung vì muốn kiểm quyền thì phải biết ai đang đăng nhập.
+- **SessionManager** giữ tài khoản đang đăng nhập và kiểm vai trò. Đặt chung vì muốn kiểm quyền thì phải biết ai đang đăng nhập. Lấy qua `getInstance()` để cả ứng dụng dùng đúng một phiên.
 - **CongNguoiThueManager** là lối vào duy nhất cho dữ liệu của người thuê. Hàm nào cũng lọc theo phiên, nên khi vấn đáp chỉ cần mở một lớp để chỉ ra chỗ chặn quyền.
 
 ### 3.5 CD2d. Package `database`
@@ -431,7 +438,7 @@ w("""- Manager gọi thẳng `DatabaseHelper` ở hai chỗ: `runInTransaction()
 ### 3.6 Bảng màn hình và lớp
 """)
 tbl(['Màn hình','Activity','Adapter','Lớp xử lý'],[[f'MH{n:02d} {t}',a,', '.join(ad) or 'Không',', '.join(m)] for n,a,ad,m,t in MH])
-w("""Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14) và `DichVuDialog` (bảng giá, MH02). Các hộp thoại nhỏ khác như thêm dãy, ghi thanh toán, nhập ngày trả phòng dựng ngay trong Activity.
+w("""Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14), `TaiKhoanDialog` (tạo tài khoản, sửa vai trò, MH15) và `DichVuDialog` (bảng giá, MH02). Các hộp thoại nhỏ khác như thêm dãy, ghi thanh toán, nhập ngày trả phòng dựng ngay trong Activity.
 
 Mỗi màn hình là một `Activity`, không dùng `Fragment`, để luồng chuyển trang dễ giải thích. Khi chia sẻ hóa đơn dạng ảnh, `HoaDonDetailActivity` chụp phần nội dung hóa đơn đang hiện; dạng chữ lấy từ `buildShareText()`.
 
@@ -467,7 +474,7 @@ w("""## 5. Thứ tự module
 
 Thứ tự code: phân quyền, các module chủ trọ, người thuê, rồi Admin. Chưa xếp theo tuần. Module nào cũng dùng thêm TaiKhoan và NhatKyHoatDong từ MD01 nên không ghi lại.
 """)
-M=[('MD01 Đăng nhập, phân quyền','UC01, UC02, UC03, UC04','LoginActivity, TaiKhoanActivity, TaiKhoanManager, SessionManager, PasswordHasher, NhatKyLogger','TaiKhoan, NhatKyHoatDong','Không'),
+M=[('MD01 Đăng nhập, phân quyền','UC01, UC02, UC03, UC04','BaseActivity, BaseMainActivity, LoginActivity, TaiKhoanActivity, TaiKhoanDialog, ChangePasswordDialog, TaiKhoanManager, SessionManager, PasswordHasher, NhatKyLogger','TaiKhoan, NhatKyHoatDong','Không'),
 ('MD02 Dãy, phòng','UC11','PhongListActivity, PhongDetailActivity, NhaTroManager','DayTro, Phong','MD01'),
 ('MD03 Người thuê','UC12','NguoiThueListActivity, NguoiThueDetailActivity, NhaTroManager','NguoiThue','MD02'),
 ('MD04 Hợp đồng','UC14, UC15, UC16, UC17','HopDongListActivity, HopDongDetailActivity, HopDongManager','HopDong','MD02, MD03'),
@@ -517,8 +524,7 @@ w('''## 7. Chỗ SRS chưa đủ và điều đang phỏng đoán
 **Phỏng đoán:**
 
 8. Ký hiệu UML theo chuẩn chung (P8), thư viện và SQLiteOpenHelper (P5), quy tắc tiền (P7), công tơ không bị thay (P13).
-9. SQ1 đến SQ3 chưa vẽ việc chạy truy vấn ở luồng nền. Cách làm chốt khi viết code.
-10. Tên hàm là thiết kế trước khi viết code. Code đổi tên hàm nào thì sửa lại sơ đồ đó.
+9. Phần MD01 đã khớp code. Tên hàm của các module còn lại là thiết kế trước khi viết code, code đổi tên hàm nào thì sửa lại sơ đồ đó.
 
 Chưa làm trong lần này: đặc tả use case, activity diagram, sequence cho các chức năng của chủ trọ như lập hóa đơn và trả phòng.
 ''')
