@@ -47,7 +47,7 @@
     <style name="Widget.NhaTro.Button.Hinh" parent="Widget.Material3.Button.IconButton">
         <item name="android:minWidth">@dimen/vung_cham</item>
         <item name="android:minHeight">@dimen/vung_cham</item>
-        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="iconTint">?attr/colorPrimary</item>
     </style>
 
     <style name="Widget.NhaTro.NutNoi" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">

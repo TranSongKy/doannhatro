@@ -1,5 +1,7 @@
 package com.example.nhatrodoan.activities;
 
+import android.annotation.SuppressLint;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -76,6 +78,19 @@ public class PhongListActivity extends BaseActivity {
         super.onStart();
         if (!isFinishing()) {
             loadData();
+        }
+    }
+
+    /**
+     * Xoay máy thì bề ngang đổi, vẽ lại cả danh sách để tính lại số cột.
+     * Không dùng notifyItemRangeChanged: đã thử, xoay xong thẻ vẫn giữ bề ngang cũ.
+     */
+    @SuppressLint("NotifyDataSetChanged")
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
         }
     }
 

@@ -130,7 +130,7 @@ Lưới 8dp, có nửa bước 4 và 12.
 | Nút phụ | `Widget.NhaTro.Button.Phu` | Cạnh hoặc dưới nút chính |
 | Nút viền, nút chữ | `.Button.Outlined`, `.Button.Text` | Việc ít làm |
 | Nút xóa | `.Button.Text.Xoa` | Chữ đỏ, cuối màn, luôn hỏi lại |
-| Nút chỉ có hình | `.Button.Hinh` | Màu chữ phụ. Bắt buộc có `contentDescription` |
+| Nút chỉ có hình | `.Button.Hinh` | Màu xanh chính. Bắt buộc có `contentDescription`. Ở tên dãy: thêm phòng, sửa, xóa, theo đúng thứ tự này |
 | Dòng dẫn sang màn khác | `Widget.NhaTro.MucMenu` | Hình, tên mục, mũi tên. Xếp trong một thẻ thường |
 | Nút nổi | `Widget.NhaTro.NutNoi` | Thêm mới, có cả hình và chữ, mỗi màn một nút |
 | Ô nhập | `Widget.NhaTro.TextInputLayout` | Nhãn trên viền, câu lỗi dưới ô |
@@ -140,14 +140,16 @@ Lưới 8dp, có nửa bước 4 và 12.
 | Nhãn trạng thái | `Widget.NhaTro.TrangThai.*` | Phòng: gọi `PhongAdapter.showTrangThai()`. Hóa đơn: `.No .QuaHan .DaThu`. Hợp đồng: `.SapHetHan .HetHan` |
 | Thẻ thường | `Widget.NhaTro.Card` | Danh sách người, tài khoản: mỗi người một thẻ, tên ở dòng đầu |
 | Thẻ thống kê | `.Card.ThongKe` | Nhãn 14sp, số 28sp, một câu giải thích. Không xếp 3 thẻ giống nhau một hàng |
-| Khối dãy phòng | `.Card.DayPhong` và `DayPhongView` | Chỉ ở trang chính chủ trọ. Màn đăng nhập dùng nền này với `hinh_day_tro` |
+| Khối dãy phòng | `.Card.DayPhong` và `DayPhongView` | Chỉ ở trang chính chủ trọ. Mái dốc 16dp (`hinh_mai_doc`) chìa ra hai bên tường 8dp. Màn đăng nhập dùng nền này với `hinh_day_tro` |
 | Thẻ nhắc | `.Card.Nhac` | Việc sắp tới hạn, có chỗ bấm xem |
-| Thẻ phòng | `.Card.Phong` | Hai cột. Mái 8dp, tường có mã phòng và cửa, dưới là giá và nhãn. Chạm cả thẻ. Dãy không bọc thêm thẻ bên ngoài |
+| Thẻ phòng | `.Card.Phong` | Hai cột; về một cột khi bề ngang màn (dp) chia cỡ chữ dưới 300 (`DayTroAdapter.getSoCot`), để giá không xuống dòng. Mái phẳng 8dp, tường có mã phòng và cửa, dưới là giá và nhãn. Chạm cả thẻ. Dãy không bọc thêm thẻ bên ngoài |
 | Thẻ hóa đơn | `.Card.HoaDon` và `Widget.NhaTro.HoaDon.*` | Mái và tường như thẻ phòng; mỗi khoản một dòng, cách tính ở dưới; tổng lớn nhất |
 | Màn trống | `Widget.NhaTro.Trong` | Hình 160 × 112dp và một câu nói rõ làm gì tiếp |
 | Hộp thoại xóa | `ThemeOverlay.NhaTro.HopThoai.Xoa` | Tiêu đề hỏi đúng tên thứ bị xóa, câu dưới nói hậu quả, nút "Hủy" và "Xóa" |
 
 Hình màn trống: `hinh_chua_co_phong`, `hinh_khong_tim_thay`, `hinh_chua_co_nguoi`. Icon là Material Icons kiểu Rounded (giấy phép Apache 2.0), một màu.
+
+Biểu tượng app: mái ngói, tường và một cánh cửa sáng đèn trên nền trời (`ic_launcher_*`), có bản một màu cho Android 13 trở lên. Hình biểu tượng ghi thẳng mã màu để bản sáng và bản tối giống nhau.
 
 Nhãn đổi theo dữ liệu thì Java phải đổi cùng lúc nền, màu chữ, hình và chữ.
 

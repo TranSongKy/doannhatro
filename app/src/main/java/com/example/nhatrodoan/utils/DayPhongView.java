@@ -10,7 +10,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.nhatrodoan.R;
-import com.example.nhatrodoan.adapters.PhongAdapter;
 import com.example.nhatrodoan.models.DayTro;
 import com.example.nhatrodoan.models.Phong;
 
@@ -57,7 +56,7 @@ public class DayPhongView extends LinearLayout {
         for (int i = dau; i < dau + SO_CUA_MOT_HANG; i++) {
             ImageView cua = new ImageView(getContext());
             if (i < ds.size()) {
-                cua.setImageResource(PhongAdapter.getHinhCua(ds.get(i).getTrangThai()));
+                cua.setImageResource(getHinhCua(ds.get(i).getTrangThai()));
             }
             // Rộng 0 và weight 1: mười ô chia đều bề ngang, giống cột * trong Grid của WPF.
             LayoutParams o = new LayoutParams(0, getResources().getDimensionPixelSize(R.dimen.cao_cua_nho), 1);
@@ -67,5 +66,17 @@ public class DayPhongView extends LinearLayout {
         hang.setLayoutParams(new LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return hang;
+    }
+
+    /** Cánh cửa theo trạng thái: đóng sáng đèn, mở, hoặc dán băng. Thẻ phòng cũng dùng hàm này. */
+    public static int getHinhCua(String trangThai) {
+        switch (trangThai) {
+            case Phong.TRANG_THAI_DANG_THUE:
+                return R.drawable.hinh_cua_dang_thue;
+            case Phong.TRANG_THAI_BAO_TRI:
+                return R.drawable.hinh_cua_bao_tri;
+            default:
+                return R.drawable.hinh_cua_trong;
+        }
     }
 }

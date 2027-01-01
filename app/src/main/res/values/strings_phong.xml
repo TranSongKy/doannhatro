@@ -18,7 +18,7 @@
     <string name="loc_tat_ca">Tất cả</string>
     <string name="chua_co_day">Nhà trọ chưa có dãy nào. Bấm \"Thêm dãy\" để bắt đầu.</string>
     <string name="khong_tim_thay_phong">Không có dãy hay phòng nào khớp. Thử gõ ngắn hơn hoặc chọn \"Tất cả\".</string>
-    <string name="day_chua_co_phong">Dãy này chưa có phòng.</string>
+    <string name="day_chua_co_phong">Dãy này chưa có phòng. Bấm dấu cộng cạnh tên dãy để thêm.</string>
     <string name="gia_moi_thang">%1$s/tháng</string>
 
     <!-- Dãy -->

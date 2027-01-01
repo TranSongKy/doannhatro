@@ -45,7 +45,7 @@
                             style="@style/Widget.NhaTro.MucMenu"
                             android:text="@string/tai_khoan"
                             app:drawableEndCompat="@drawable/ic_chevron_right"
-                            app:drawableStartCompat="@drawable/ic_group" />
+                            app:drawableStartCompat="@drawable/ic_account_circle" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

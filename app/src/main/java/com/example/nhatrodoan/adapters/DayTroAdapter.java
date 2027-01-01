@@ -2,12 +2,14 @@ package com.example.nhatrodoan.adapters;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.nhatrodoan.R;
@@ -18,8 +20,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Đổ danh sách dãy vào RecyclerView. Mỗi dãy là một thẻ, bên trong có PhongAdapter riêng. */
+/** Đổ danh sách dãy vào RecyclerView. Mỗi dãy là một khối, bên trong có PhongAdapter riêng. */
 public class DayTroAdapter extends RecyclerView.Adapter<DayTroAdapter.ViewHolder> {
+
+    /** Bề ngang màn (dp) chia cho cỡ chữ. Dưới mức này thì giá như 2.500.000đ không đủ chỗ trong nửa màn. */
+    private static final int RONG_TOI_THIEU_HAI_COT = 300;
 
     private final Consumer<DayTro> khiThemPhong;
     private final Consumer<DayTro> khiSua;
@@ -54,10 +59,12 @@ public class DayTroAdapter extends RecyclerView.Adapter<DayTroAdapter.ViewHolder
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         DayTro d = ds.get(position);
         holder.tvTenDay.setText(d.getTenDay());
+        Configuration may = holder.itemView.getResources().getConfiguration();
+        holder.luoiPhong.setSpanCount(getSoCot(may.screenWidthDp, may.fontScale));
         holder.phongAdapter.setData(d.getDsPhong());
         holder.tvChuaCoPhong.setVisibility(d.getDsPhong().isEmpty() ? View.VISIBLE : View.GONE);
 
-        // Thẻ nào cũng có ba nút cùng chữ, nên TalkBack cần đọc thêm tên dãy.
+        // Dãy nào cũng có ba nút hình giống nhau, nên TalkBack cần đọc thêm tên dãy.
         Context context = holder.itemView.getContext();
         String ten = d.getTenDay();
         holder.btnThemPhong.setContentDescription(context.getString(R.string.them_phong_vao, ten));
@@ -73,6 +80,11 @@ public class DayTroAdapter extends RecyclerView.Adapter<DayTroAdapter.ViewHolder
         return ds.size();
     }
 
+    /** Hai cột, riêng máy hẹp đang phóng to chữ thì một cột để giá không bị xuống dòng. */
+    static int getSoCot(int rongDp, float coChu) {
+        return rongDp / coChu < RONG_TOI_THIEU_HAI_COT ? 1 : 2;
+    }
+
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
         final TextView tvTenDay;
@@ -81,6 +93,7 @@ public class DayTroAdapter extends RecyclerView.Adapter<DayTroAdapter.ViewHolder
         final View btnSua;
         final View btnXoa;
         final PhongAdapter phongAdapter;
+        final GridLayoutManager luoiPhong;
 
         ViewHolder(View itemView, PhongAdapter phongAdapter) {
             super(itemView);
@@ -90,7 +103,9 @@ public class DayTroAdapter extends RecyclerView.Adapter<DayTroAdapter.ViewHolder
             btnThemPhong = itemView.findViewById(R.id.btnThemPhong);
             btnSua = itemView.findViewById(R.id.btnSuaDay);
             btnXoa = itemView.findViewById(R.id.btnXoaDay);
-            itemView.<RecyclerView>findViewById(R.id.rvPhong).setAdapter(phongAdapter);
+            RecyclerView rvPhong = itemView.findViewById(R.id.rvPhong);
+            rvPhong.setAdapter(phongAdapter);
+            luoiPhong = (GridLayoutManager) rvPhong.getLayoutManager();
         }
     }
 }

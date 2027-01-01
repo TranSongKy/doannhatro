@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.nhatrodoan.R;
 import com.example.nhatrodoan.models.Phong;
+import com.example.nhatrodoan.utils.DayPhongView;
 import com.example.nhatrodoan.utils.FormatUtils;
 
 import java.util.ArrayList;
@@ -50,7 +51,7 @@ public class PhongAdapter extends RecyclerView.Adapter<PhongAdapter.ViewHolder> 
         Phong p = ds.get(position);
         holder.tvMaPhong.setText(p.getMaPhong());
         holder.tvGia.setText(FormatUtils.formatMoney(p.getGiaNiemYet()));
-        holder.imgCua.setImageResource(getHinhCua(p.getTrangThai()));
+        holder.imgCua.setImageResource(DayPhongView.getHinhCua(p.getTrangThai()));
         showTrangThai(holder.tvTrangThai, p.getTrangThai());
         // Thẻ hẹp nên chỉ ghi số tiền, TalkBack thì đọc đủ "một tháng".
         holder.tvGia.setContentDescription(holder.itemView.getContext().getString(
@@ -88,18 +89,6 @@ public class PhongAdapter extends RecyclerView.Adapter<PhongAdapter.ViewHolder> 
         nhan.setBackgroundTintList(ContextCompat.getColorStateList(context, idMauNen));
         nhan.setCompoundDrawablesRelativeWithIntrinsicBounds(idHinh, 0, 0, 0);
         TextViewCompat.setCompoundDrawableTintList(nhan, mauChu);
-    }
-
-    /** Cánh cửa theo trạng thái: đóng sáng đèn, mở, hoặc dán băng. Trang chính cũng dùng hàm này. */
-    public static int getHinhCua(String trangThai) {
-        switch (trangThai) {
-            case Phong.TRANG_THAI_DANG_THUE:
-                return R.drawable.hinh_cua_dang_thue;
-            case Phong.TRANG_THAI_BAO_TRI:
-                return R.drawable.hinh_cua_bao_tri;
-            default:
-                return R.drawable.hinh_cua_trong;
-        }
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {

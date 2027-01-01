@@ -4,7 +4,7 @@
     <string name="nguoi_thue">Người thuê</string>
 
     <!-- MH05 Danh sách người thuê -->
-    <string name="tim_nguoi_thue">Tên, số điện thoại hoặc phòng</string>
+    <string name="tim_nguoi_thue">Tên, SĐT hoặc phòng</string>
     <string name="them_nguoi_thue">Thêm người thuê</string>
     <string name="nhom_dang_o">Đang ở: %1$d người</string>
     <string name="nhom_da_roi">Đã rời: %1$d người</string>
