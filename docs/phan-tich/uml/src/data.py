@@ -14,9 +14,9 @@ B['Phong']=[('id',I,'long','PK, tự tăng','FR05','PK'),('idDayTro',I,'long','F
 ('maPhong',T,'String','NOT NULL, UNIQUE (KT2)','FR05, FR08','UK'),('giaNiemYet',I,'long','NOT NULL, lớn hơn 0, đồng','FR05, FR16',''),
 ('baoTri',I,'boolean','NOT NULL, 0 hoặc 1, mặc định 0; chỉ chủ trọ chỉnh','FR09','')]
 # Thuoc tinh tinh ra luc doc, chi co o lop model (CD1), khong phai cot
-TINH={'DayTro':[('List~Phong~','dsPhong')],'Phong':[('String','tenDay'),('String','trangThai')],'NguoiThue':[('String','maPhong')],'HopDong':[('String','maPhong'),('String','tenNguoiDaiDien'),('int','soNgayConLai')]}
+TINH={'DayTro':[('List~Phong~','dsPhong')],'Phong':[('String','tenDay'),('String','trangThai')],'NguoiThue':[('String','maPhong')],'HopDong':[('String','maPhong'),('String','tenNguoiDaiDien'),('int','soNgayConLai')],'ChiSoDienNuoc':[('int','chiSoDienCu'),('int','chiSoNuocCu'),('boolean','kyDau'),('String','kyConThieu'),('String','maPhong'),('String','tenNguoiDaiDien')]}
 # Hàm của model cần nói tới trên CD1, ngoài getter và setter
-HAM={'NguoiThue':['isDaRoi() boolean'],'HopDong':['int SO_NGAY_CANH_BAO = 30$','isDaKetThuc() boolean','getTrangThai() String']}
+HAM={'NguoiThue':['isDaRoi() boolean'],'HopDong':['int SO_NGAY_CANH_BAO = 30$','isDaKetThuc() boolean','getTrangThai() String'],'ChiSoDienNuoc':['isDaChot() boolean']}
 B['NguoiThue']=[('id',I,'long','PK, tự tăng','FR11','PK'),('idPhong',I,'long','FK Phong, NOT NULL','FR11, FR109','FK'),
 ('hoTen',T,'String','NOT NULL','FR11, FR13',''),('soDienThoai',T,'String','NOT NULL','FR11, FR13',''),('soGiayTo',T,'String','NOT NULL','FR11',''),
 ('ngayVao',T,'String','NOT NULL, yyyy-MM-dd','FR11, FR109',''),('ngayRoi',T,'String','NULL là đang ở; không trước ngayVao','FR11, FR13, FR27','')]

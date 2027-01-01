@@ -297,7 +297,7 @@ Tiêu chí chấp nhận:
 - FR102.2 Vai trò sửa được khi tài khoản chưa gắn người thuê. (Q-19)
 - FR103.1 Không khóa và không đổi vai trò được Admin cuối cùng đang hoạt động. (Q-19)
 - FR103.2 Admin tự khóa mình hoặc tự đổi vai trò của mình (khi còn Admin khác) thì bị đăng xuất ngay.
-- FR105.1 Ngày chốt nhận giá trị từ 1 đến 28, chỉ hiện để nhắc ở trang chính của chủ trọ, không đổi cách tính kỳ và hạn đóng. (Q-20)
+- FR105.1 Ngày chốt nhận giá trị từ 1 đến 28, chỉ hiện để nhắc ở trang chính của chủ trọ, không đổi cách tính kỳ và hạn đóng. Ngày chốt từ 1 đến 15 là để chốt tháng liền trước, từ 16 đến 28 là để chốt chính tháng đó. Trang chính nhắc tháng gần nhất đã tới ngày chốt mà còn phòng chưa chốt, kèm số phòng đó. Mọi phòng của tháng đó đã chốt, hoặc Admin chưa lưu cấu hình, thì không hiện lời nhắc. (Q-20)
 - FR107.1 Trước khi thay dữ liệu, hệ thống hỏi xác nhận và nhắc sao lưu bản hiện tại.
 - FR107.2 Tệp không phải bản sao lưu của ứng dụng thì bị từ chối, dữ liệu hiện tại giữ nguyên.
 - FR107.3 Khôi phục xong thì phiên hiện tại bị đăng xuất.
@@ -482,7 +482,7 @@ Mọi con số là dữ liệu mẫu, đơn giá điện 2.091đ/kWh. T2, T3, T7
 | P9 | Admin đặt lại mật khẩu cho người thuê; người thuê đổi mật khẩu | Mật khẩu cũ không vào được. Mật khẩu tạm vào được nhưng chỉ mở phần đổi mật khẩu, đổi xong mới dùng tiếp. Nhập sai mật khẩu hiện tại, hoặc mật khẩu mới trùng mật khẩu hiện tại, thì không đổi được | 101, 104 |
 | P10 | Tạo tài khoản thứ hai cho cùng người thuê; đổi vai trò tài khoản đã gắn người thuê | Đều bị từ chối | 102 |
 | P11 | Người thuê B01 gửi báo hỏng, chủ trọ đổi thành "đang xử lý" | Người gửi thấy "đang xử lý", không tự đổi được. Người thuê khác không thấy sự cố này | 71, 112 |
-| P12 | Admin đổi ngày chốt mặc định thành 28 | Trang chính của chủ trọ nhắc ngày 28. Kỳ và hạn đóng không đổi | 105 |
+| P12 | Admin đổi ngày chốt mặc định thành 28, còn phòng chưa chốt tháng được nhắc | Trang chính của chủ trọ nhắc ngày 28. Chốt hết các phòng của tháng đó thì lời nhắc ẩn. Kỳ và hạn đóng không đổi | 105 |
 | P13 | Chủ trọ xóa một lần thanh toán, Admin mở nhật ký | Có dòng ghi tài khoản, hành động, đối tượng, thời điểm; không có số tiền | 108 |
 | P14 | Chủ trọ đăng nhập, không đăng xuất, đóng hẳn ứng dụng rồi người khác mở lại | Hiện màn hình đăng nhập, không thấy dữ liệu nào | 02 |
 | P15 | Ca T13a, người đại diện mở phần thanh toán | Hóa đơn 1/5: tổng 2.058.640đ, giảm 929.000đ, còn lại 1.129.640đ. Ca T8: hiện cần hoàn 929.000đ | 111 |
@@ -655,3 +655,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, khớp code MD03 và thiết kế hướng C, 01/01/2027 | Thêm FR58.4, FR68.1 đến FR68.4. FR11.2 thêm luật chuyển phòng của người đứng tên hợp đồng. KT4 chặn ngày rời sau ngày hiện tại. MD10 cần thêm MD04. Chờ Kỳ xem lại: luật mới ở KT4. Nhãn của hợp đồng qua ngày kết thúc (FR19.1) đổi từ "quá hạn" thành "hết hạn", nghĩa giữ nguyên, để không lẫn với hóa đơn "Quá hạn". Không thêm FR, màn hình hay bảng |
 | Lần 4, Kỳ chốt nhãn và trần giá, 01/01/2027 | Kỳ đồng ý nghĩa của nhãn "Nợ", "Quá hạn" (FR58.4), chữ "Khách nợ quá hạn" (FR68.2) và trần giá phòng. KT5 thêm mức tối đa 100.000.000đ một tháng cho giá phòng, giá thuê. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD04, 01/01/2027 | Thêm FR19.2, FR21.4, FR21.5, FR22.2. FR22.1 ghi rõ lần đổi giá chưa dùng sửa được những gì. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD05 và MD06, 01/01/2027 | FR105.1 ghi rõ ngày chốt ứng với tháng nào và khi nào lời nhắc ẩn, sửa ca P12. Coordinator tự duyệt, Kỳ xem lại được. Không thêm FR, màn hình hay bảng |
