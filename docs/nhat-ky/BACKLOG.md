@@ -42,3 +42,18 @@ Chưa có.
 
 ## Mở rộng (chỉ khi MVP xong)
 Notification nhắc lịch; sao lưu/khôi phục; xuất PDF; đồng bộ Firebase.
+- [Trước khi code] Project NhaTroDoAn dùng file Gradle .kts (cú pháp Kotlin), code app vẫn là Java. Chưa rõ thầy Vĩnh có tính là "dùng Kotlin" không: Kỳ chọn đổi sang Groovy khi project còn trống, hoặc hỏi thầy.
+- [Trước khi chạy TEST RUNNER] Đã nối repo và push khung project lên feature/khung-project-ky (01/01/2027). Còn lại: chờ Kỳ "ok" để kiểm tra môi trường và tạo worktree NhaTroDoAn-test.
+- [Git] docs/phan-tich/khao-sat-google-form.md trên feature/phan-tich-ky đã hủy: gỡ hoặc ghi "ĐÃ HỦY" ở lần commit sau.
+- [Bước 3] Mục "Mang sang" và các nhãn "chờ số liệu", "CÓ THỂ ĐỔI" theo mã câu Google Form: thay bằng nguồn thứ cấp hoặc giữ là giả định của case.
+- [Rủi ro] Chưa chắc thầy Thận chấp nhận dữ liệu thứ cấp thay khảo sát tại một cơ sở: hỏi chung với câu hỏi về case giả định.
+- [Đã xong 01/01/2027] Đánh dấu hủy khao-sat-google-form.md trong repo (commit 5b33902).
+- [Lúc gộp Word] ho-so-case-va-mo-ta-bai-toan.md dòng 5: câu "Nhóm sẽ đối chiếu và điều chỉnh theo kết quả khảo sát chủ trọ và sinh viên ở trọ" không còn đúng; ANALYST viết câu thay thế nói về dữ liệu thứ cấp.
+- [Chờ Kỳ] README: phân công ai phụ trách phần dữ liệu thứ cấp.
+- [Khi Kỳ chọn A/B] 10 điểm bất hợp lý và cách xử lý: tin 2/2 "THÊM ADMIN VÀ NGƯỜI THUÊ" (cmsg_017rKhN89cxprW1ZeWDVwzWu7h12PwUn6krivVNqVZwfHc) trong thread ANALYST. Đáng chú ý: bỏ cấu hình "đơn vị tiền"; ngày chốt chỉ là ngày nhắc; quan hệ TaiKhoan–NguoiThue là 0..1–0..1; thêm bảng CauHinh.
+- [Khi vẽ use case] Hỏi thầy Thận: Đăng nhập là include hay điều kiện trước.
+- [Khi build lần đầu trên laptop] git pull trong NhaTroDoAn trước; kiểm JDK 25 mà project yêu cầu so với D:\Android\jbr. (Build trên cloud đã qua.)
+- [Portion] Khi bắt đầu code: tạo project riêng cho bản trình bày hằng tuần (đề xuất: thư mục NhaTroDoAn-portion, nhánh portion trong cùng repo), chuyển từng module sang khi module đó PASS. Builder phải viết module ít phụ thuộc nhau, thứ tự theo cột "Nhóm trình diễn" của SRS. Lịch sử commit giữ ngày thật. Chờ Kỳ đưa giới hạn từng tuần.
+- [Trước khi in báo cáo] Mở PDF gốc Quyết định 2892/QĐ-BCT; xem một hóa đơn điện thật kỳ 12/2026 để chắc VAT.
+- [UML còn thiếu, làm ở GĐ1] Đặc tả use case, activity/flowchart, sequence lập hóa đơn và trả phòng.
+- [Chưa cần, Kỳ nói 01/01] Tự khóa app sau vài phút không dùng.

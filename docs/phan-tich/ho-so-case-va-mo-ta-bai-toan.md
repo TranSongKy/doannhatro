@@ -1,8 +1,10 @@
 # Hồ sơ case và mô tả bài toán
 
+> **BẢN ĐỒNG BỘ 01/01/2027, CHỜ KỲ XEM LẠI.** Dựa trên bản Bước 1 Kỳ đã duyệt, đổi 3 việc theo quyết định sau đó của Kỳ: giá điện, 3 actor theo phương án A, và dùng dữ liệu thứ cấp thay cho khảo sát. Ngoài ra sửa 5 chỗ ở mục 5 và 6 cho khớp SRS: tự đổi mật khẩu, hạn đóng, khoản giảm và sửa sai, cấn trừ, mục tiêu 1. Khi có chỗ chi tiết khác nhau thì theo SRS.md.
+
 ## 1. Giới thiệu cơ sở
 
-> **Lưu ý:** "Nhà trọ Minh Khang" là **cơ sở giả định** do nhóm xây dựng để làm bối cảnh cho đồ án. Tên cơ sở, chủ trọ và các số liệu dưới đây không phải của cơ sở có thật. Nhóm sẽ đối chiếu và điều chỉnh theo kết quả khảo sát chủ trọ và sinh viên ở trọ.
+> **Lưu ý:** "Nhà trọ Minh Khang" là **cơ sở giả định** do nhóm xây dựng để làm bối cảnh cho đồ án. Tên cơ sở, chủ trọ và các số liệu dưới đây không phải của cơ sở có thật. Nhóm đã đối chiếu quy mô, giá phòng và đơn giá điện nước của cơ sở giả định với dữ liệu thứ cấp có trích dẫn nguồn (SOURCES.md). Nhóm không tự khảo sát; các số liệu chưa có nguồn công bố được giữ là giả định.
 
 Nhà trọ Minh Khang là cơ sở cho thuê phòng quy mô hộ gia đình tại phường Phú Lợi, TP. Hồ Chí Minh (trước đây thuộc TP. Thủ Dầu Một, tỉnh Bình Dương), gần Trường Đại học Thủ Dầu Một. Người thuê chủ yếu là sinh viên và người đi làm. Ông Nguyễn Minh Khang, 52 tuổi, vừa là chủ vừa trực tiếp quản lý, không thuê nhân viên. Ông dùng điện thoại Android, quen Zalo và biết Excel cơ bản.
 
@@ -21,11 +23,13 @@ Hiện có 18 phòng đang thuê với 40 người, 1 phòng trống (A05), 1 ph
 
 | Dịch vụ | Đơn giá | Tính theo |
 |---|---|---|
-| Điện | 2.400đ | kWh |
+| Điện | 2.091đ | kWh |
 | Nước | 15.000đ | m³ |
 | Internet | 50.000đ | phòng/tháng |
 | Rác | 30.000đ | phòng/tháng |
 | Gửi xe | 50.000đ | xe/tháng |
+
+> Đơn giá điện mặc định 2.091đ/kWh do nhóm tính từ giá điện sinh hoạt bậc 1 (1.901đ/kWh theo Quyết định 2892/QĐ-BCT) cộng thuế GTGT 10%, làm tròn xuống. Pháp luật không quy định giá tối đa theo kWh cho người thuê trọ, mà yêu cầu tổng tiền điện chủ trọ thu không vượt hóa đơn của điện lực (khoản 5 Điều 12 Thông tư 60/2025/TT-BCT). Trong hồ sơ giả định, chủ trọ đã kê khai đủ 40 người thuê, được tính 10 định mức, và hóa đơn điện lực kỳ 12/2026 tính thuế 10%. Chủ trọ phải chỉnh lại đơn giá khi giá điện hoặc thuế thay đổi.
 
 **Quy định của nhà trọ**
 1. Hợp đồng 6 hoặc 12 tháng, đặt cọc 1 tháng tiền phòng. Giá thuê được ghi trong hợp đồng; hiện các phòng đang thuê đều có giá thuê bằng giá trong bảng trên.
@@ -37,11 +41,12 @@ Hiện có 18 phòng đang thuê với 40 người, 1 phòng trống (A05), 1 ph
 
 | Đối tượng | Vai trò trong nghiệp vụ | Dùng phần mềm? |
 |---|---|---|
-| **Chủ trọ** | Quản lý phòng, hợp đồng, chốt số, thu tiền, xử lý sự cố | **Có, là actor chính và người dùng duy nhất** |
-| Người thuê | Thuê phòng, nhận hóa đơn, trả tiền, báo hỏng | Không, chỉ nhận hóa đơn qua Zalo |
+| **Admin** | Cài và trông coi ứng dụng: quản lý tài khoản, cấu hình chung, sao lưu và khôi phục, xem nhật ký. Không thu tiền, không lập hóa đơn | **Có** |
+| **Chủ trọ** | Quản lý phòng, hợp đồng, chốt số, thu tiền, xử lý sự cố | **Có, là actor chính** |
+| **Người thuê** | Thuê phòng, nhận hóa đơn, trả tiền, báo hỏng | **Có, đăng nhập trên máy của nhà trọ**, chỉ thấy dữ liệu của mình; hằng ngày vẫn nhận hóa đơn qua Zalo |
 | Thợ sửa chữa | Sửa sự cố khi chủ trọ gọi | Không |
 
-Người thuê và thợ là tác nhân nghiệp vụ, không phải actor của hệ thống, vì họ không thao tác trên ứng dụng. Use case diagram sau này chỉ có actor **Chủ trọ**.
+Hệ thống có ba actor: **Admin**, **Chủ trọ** và **Người thuê**, dùng chung ứng dụng trên một máy. Với nhà trọ nhỏ, một người có thể giữ cả tài khoản Admin và tài khoản Chủ trọ. Thợ sửa chữa là tác nhân nghiệp vụ, không phải actor của hệ thống, vì không thao tác trên ứng dụng.
 
 ## 3. Quy trình nghiệp vụ hiện tại (sổ tay + Excel)
 
@@ -63,11 +68,11 @@ Người thuê và thợ là tác nhân nghiệp vụ, không phải actor của
 | Khoản | Cách tính | Thành tiền |
 |---|---|---|
 | Tiền phòng | | 2.200.000đ |
-| Điện | (1.342 − 1.250) × 2.400 | 220.800đ |
+| Điện | (1.342 − 1.250) × 2.091 | 192.372đ |
 | Nước | (318 − 310) × 15.000 | 120.000đ |
 | Internet, rác | 50.000 + 30.000 | 80.000đ |
 | Gửi xe | 2 × 50.000 | 100.000đ |
-| **Tổng** | | **2.720.800đ** |
+| **Tổng** | | **2.692.372đ** |
 
 **3.3. Thu tiền (ngày 1 đến ngày 5)**
 1. Người thuê trả tiền mặt hoặc chuyển khoản, có thể trả một phần.
@@ -96,13 +101,15 @@ Người thuê và thợ là tác nhân nghiệp vụ, không phải actor của
 
 Nhà trọ Minh Khang (cơ sở giả định) có nhu cầu xây dựng một ứng dụng trên điện thoại Android giúp chủ trọ quản lý toàn bộ hoạt động cho thuê phòng, thay cho sổ tay và Excel.
 
-Để bảo vệ dữ liệu, chủ trọ phải đăng nhập bằng **tài khoản** trước khi sử dụng. Nhà trọ gồm nhiều **dãy trọ**, mỗi dãy có nhiều **phòng**. Mỗi phòng có mã phòng, giá niêm yết và một trong ba trạng thái: trống, đang thuê hoặc bảo trì. Hợp đồng chỉ được lập cho phòng trống. Phòng tự chuyển sang đang thuê khi chủ trọ lập hợp đồng và tự trở về trống khi hợp đồng kết thúc. Trạng thái bảo trì do chủ trọ tự bật, tắt và chỉ áp dụng cho phòng không có hợp đồng còn hiệu lực. Chủ trọ có thể thêm, sửa, xóa và tìm kiếm phòng.
+Để bảo vệ dữ liệu, mọi người dùng phải đăng nhập bằng **tài khoản** trước khi sử dụng. Mỗi tài khoản có một vai trò là Admin, Chủ trọ hoặc Người thuê, và chỉ thấy, làm được những việc thuộc quyền của vai trò đó. Khi mở lần đầu, ứng dụng tạo tài khoản Admin. Admin tạo tài khoản cho chủ trọ và người thuê, khóa hoặc mở khóa tài khoản, đặt lại mật khẩu, cấu hình thông tin nhà trọ, sao lưu và khôi phục dữ liệu, xem **nhật ký hoạt động**. Người dùng ở cả ba vai trò tự đổi được mật khẩu của mình.
+
+Nhà trọ gồm nhiều **dãy trọ**, mỗi dãy có nhiều **phòng**. Mỗi phòng có mã phòng, giá niêm yết và một trong ba trạng thái: trống, đang thuê hoặc bảo trì. Hợp đồng chỉ được lập cho phòng trống. Phòng tự chuyển sang đang thuê khi chủ trọ lập hợp đồng và tự trở về trống khi hợp đồng kết thúc. Trạng thái bảo trì do chủ trọ tự bật, tắt và chỉ áp dụng cho phòng không có hợp đồng còn hiệu lực. Chủ trọ có thể thêm, sửa, xóa và tìm kiếm phòng.
 
 Khi có khách thuê, chủ trọ lưu thông tin **người thuê** gồm họ tên, số điện thoại, số giấy tờ tùy thân, phòng ở, ngày vào và ngày rời. Người chưa có ngày rời là người đang ở, người đã có ngày rời là người đã rời đi. Một phòng có thể có nhiều người ở, nhưng chỉ một người đại diện đứng tên **hợp đồng**. Hợp đồng ghi phòng thuê, ngày bắt đầu, ngày kết thúc, giá thuê đã thỏa thuận, cách thu tiền phòng (trả sau hoặc trả trước), tiền cọc, số xe gửi và chỉ số điện nước ban đầu. Cách thu tiền phòng do người thuê chọn khi ký hợp đồng và được chủ trọ ghi nhận vào ứng dụng. Giá niêm yết của phòng chỉ là giá gợi ý khi lập hợp đồng mới. Hóa đơn luôn tính theo giá thuê trong hợp đồng, nên việc đổi giá niêm yết không ảnh hưởng đến khách đang ở. Tại một thời điểm, mỗi phòng chỉ có tối đa một hợp đồng còn hiệu lực, còn các hợp đồng cũ được giữ lại để tra cứu.
 
 Hợp đồng còn từ 30 ngày trở xuống phải được cảnh báo để chủ trọ chủ động gia hạn hoặc tìm khách mới. Khi gia hạn, chủ trọ cập nhật ngày kết thúc mới trên chính hợp đồng đang có, không lập hợp đồng mới. Nếu hai bên thỏa thuận lại giá thuê, chủ trọ ghi giá mới kèm tháng bắt đầu áp dụng. Tiền phòng của các tháng trước tháng đó vẫn tính theo giá cũ, tiền phòng từ tháng đó trở đi tính theo giá mới, không phụ thuộc ngày lập hóa đơn. Tháng áp dụng phải là tháng mà tiền phòng chưa được lập hóa đơn. Khi giá mới chưa được dùng trên hóa đơn nào, chủ trọ có thể sửa lại giá đó nhưng chưa thể ghi thêm một lần đổi giá khác.
 
-Cách thu tiền phòng không đổi trong suốt hợp đồng. Muốn đổi, chủ trọ kết thúc hợp đồng vào ngày cuối tháng và lập hợp đồng mới từ ngày 1 tháng sau. Hợp đồng chỉ hết hiệu lực khi chủ trọ kết thúc hợp đồng trên ứng dụng. Vì vậy, nếu đã qua ngày kết thúc mà khách vẫn ở và chưa gia hạn, hợp đồng vẫn còn hiệu lực và được cảnh báo là quá hạn, phòng vẫn ở trạng thái đang thuê, hóa đơn vẫn được lập hằng tháng theo giá thuê trong hợp đồng.
+Cách thu tiền phòng không đổi trong suốt hợp đồng. Muốn đổi, chủ trọ kết thúc hợp đồng vào ngày cuối tháng và lập hợp đồng mới từ ngày 1 tháng sau. Hợp đồng chỉ hết hiệu lực khi chủ trọ kết thúc hợp đồng trên ứng dụng. Vì vậy, nếu đã qua ngày kết thúc mà khách vẫn ở và chưa gia hạn, hợp đồng vẫn còn hiệu lực và được cảnh báo là hết hạn, phòng vẫn ở trạng thái đang thuê, hóa đơn vẫn được lập hằng tháng theo giá thuê trong hợp đồng.
 
 Chủ trọ tự cấu hình đơn giá các **dịch vụ** gồm điện, nước, internet, rác và gửi xe. Ngày 1 hằng tháng, chủ trọ ghi **chỉ số điện nước** mới của từng phòng đang thuê, mỗi lần ghi gắn với hợp đồng còn hiệu lực của phòng. Ở kỳ đầu tiên của hợp đồng, chỉ số cũ là chỉ số ban đầu do chủ trọ nhập khi lập hợp đồng. Từ kỳ thứ hai, chỉ số cũ được lấy tự động từ kỳ trước của cùng hợp đồng. Chỉ số mới không được nhỏ hơn chỉ số cũ.
 
@@ -114,9 +121,11 @@ Hóa đơn gồm nhiều dòng **chi tiết hóa đơn**, mỗi dòng ghi tên k
 
 Với hợp đồng trả trước, tiền phòng tháng đầu được thu bằng một hóa đơn nhận phòng, lập một lần duy nhất khi lập hợp đồng. Hóa đơn này chỉ gồm tiền phòng của tháng có ngày bắt đầu hợp đồng, không có điện nước và dịch vụ, nên không tính vào kỳ nào. Khi khách trả phòng, hóa đơn cuối của hợp đồng trả trước không có dòng tiền phòng, vì tiền phòng của tháng đó đã nằm trên một hóa đơn lập trước. Đó là hóa đơn của kỳ liền trước, hoặc hóa đơn nhận phòng nếu khách vào và trả phòng trong cùng một tháng.
 
-Nếu khách trả trước rời đi trước ngày cuối tháng, ứng dụng tính tiền phòng của những ngày còn lại, là các ngày từ ngày liền sau ngày trả phòng đến hết tháng. Số tiền này bằng giá thuê áp dụng cho tháng đó nhân với số ngày còn lại, chia cho số ngày thực tế của tháng, rồi làm tròn đến nghìn đồng gần nhất. Chủ trọ có thể sửa lại theo thỏa thuận, nhưng không vượt quá tiền phòng đã ghi trên hóa đơn chứa tiền phòng của tháng đó. Ứng dụng trừ số tiền này vào phần chưa trả của chính hóa đơn đó, dù là hóa đơn theo kỳ hay hóa đơn nhận phòng. Nếu số tiền này lớn hơn phần chưa trả, hóa đơn được coi là đã thu đủ, còn phần vượt quá được hiển thị là số cần hoàn cho khách và việc hoàn thực hiện ngoài ứng dụng. Khoản giảm được ghi riêng trên hóa đơn, không phải là thanh toán và không tính vào doanh thu. Đây là trường hợp duy nhất được giảm tiền trên hóa đơn đã lưu.
+Nếu khách trả trước rời đi trước ngày cuối tháng, ứng dụng tính tiền phòng của những ngày còn lại, là các ngày từ ngày liền sau ngày trả phòng đến hết tháng. Số tiền này bằng giá thuê áp dụng cho tháng đó nhân với số ngày còn lại, chia cho số ngày thực tế của tháng, rồi làm tròn đến nghìn đồng gần nhất. Chủ trọ có thể sửa lại theo thỏa thuận, nhưng không vượt quá tiền phòng đã ghi trên hóa đơn chứa tiền phòng của tháng đó. Ứng dụng trừ số tiền này vào phần chưa trả của chính hóa đơn đó, dù là hóa đơn theo kỳ hay hóa đơn nhận phòng. Nếu số tiền này lớn hơn phần chưa trả, hóa đơn được coi là đã thu đủ, còn phần vượt quá được hiển thị là số cần hoàn cho khách và việc hoàn thực hiện ngoài ứng dụng. Khoản giảm được ghi riêng trên hóa đơn, không phải là thanh toán và không tính vào doanh thu. Khoản giảm chỉ là phần trừ được vào số chưa trả, số cần hoàn được ghi riêng. Ngoài việc tính lại do sửa chỉ số nhập sai, đây là trường hợp duy nhất được giảm tiền trên hóa đơn đã lưu. Nếu khách còn hóa đơn chưa trả, chủ trọ có thể cấn trừ bằng số cần hoàn của cùng hợp đồng. Khoản cấn trừ không tính vào doanh thu.
 
-Khi người thuê trả tiền, chủ trọ ghi nhận **thanh toán** gồm số tiền, ngày trả và hình thức trả. Một hóa đơn có thể trả nhiều lần. Số tiền còn lại của hóa đơn bằng tổng tiền trừ khoản giảm khi trả phòng, nếu có, và trừ các lần thanh toán. Từ đó, ứng dụng xác định hóa đơn chưa thu, thu một phần hay đã thu đủ. Hạn đóng là ngày 5 của tháng lập hóa đơn. Riêng hóa đơn nhận phòng đến hạn vào ngày bắt đầu hợp đồng, hóa đơn cuối đến hạn ngay trong ngày trả phòng. Nợ là số tiền còn lại của hóa đơn đã qua hạn đóng, tính từ ngày liền sau hạn đóng. Danh sách phòng còn nợ được lập theo từng hợp đồng, ghi rõ phòng và người đại diện, kể cả hợp đồng đã kết thúc, nên nợ của khách cũ không bị tính sang khách mới.
+Khi phát hiện chỉ số nhập sai, chủ trọ sửa lại chỉ số nếu chưa có hóa đơn sau dùng chỉ số đó, và ứng dụng tính lại hóa đơn. Nếu sai khoản khác, chủ trọ xóa hóa đơn mới nhất chưa có thanh toán rồi lập lại. Lần thanh toán nhập sai có thể được xóa để ghi lại.
+
+Khi người thuê trả tiền, chủ trọ ghi nhận **thanh toán** gồm số tiền, ngày trả và hình thức trả. Một hóa đơn có thể trả nhiều lần. Số tiền còn lại của hóa đơn bằng tổng tiền trừ khoản giảm khi trả phòng, nếu có, và trừ các lần thanh toán. Từ đó, ứng dụng xác định hóa đơn chưa thu, thu một phần hay đã thu đủ. Hạn đóng là ngày 5 của tháng liền sau kỳ. Riêng hóa đơn nhận phòng đến hạn vào ngày bắt đầu hợp đồng, hóa đơn cuối đến hạn ngay trong ngày trả phòng. Nợ là số tiền còn lại của hóa đơn đã qua hạn đóng, tính từ ngày liền sau hạn đóng. Danh sách phòng còn nợ được lập theo từng hợp đồng, ghi rõ phòng và người đại diện, kể cả hợp đồng đã kết thúc, nên nợ của khách cũ không bị tính sang khách mới.
 
 Khi khách trả phòng, chủ trọ ghi chỉ số điện nước cuối và lập hóa đơn cuối ngay trong ngày trả phòng, không chờ đến ngày 1 tháng sau. Với hợp đồng trả trước, khoản giảm tiền phòng nói trên được trừ trước, sau đó mới xét đến tiền cọc. Nếu các hóa đơn còn tiền chưa trả, chủ trọ có thể ghi nhận thanh toán với hình thức trừ vào tiền cọc, phần vượt quá tiền cọc vẫn được theo dõi là nợ. Việc tính tiền bồi thường hư hỏng và hoàn trả phần cọc còn lại do hai bên thực hiện trực tiếp, ngoài ứng dụng. Sau đó, chủ trọ kết thúc hợp đồng, còn thông tin hợp đồng và người thuê được giữ lại để tra cứu.
 
@@ -124,9 +133,11 @@ Khi kết thúc hợp đồng, chủ trọ chọn lý do là khách trả phòng
 
 Khi phòng có hư hỏng, chủ trọ ghi nhận **sự cố** gồm phòng, mô tả, ảnh nếu có, ngày báo và trạng thái xử lý. Cuối cùng, chủ trọ xem được báo cáo doanh thu theo tháng, số phòng trống và tổng nợ. Doanh thu của một tháng là tổng số tiền thanh toán hóa đơn có ngày trả trong tháng đó, kể cả khoản trừ vào tiền cọc, nhưng không gồm tiền cọc nhận khi ký hợp đồng. Tổng nợ là tổng các khoản nợ của tất cả hợp đồng.
 
+Người thuê có tài khoản đăng nhập trên máy của nhà trọ để xem phòng đang ở, gửi báo hỏng và theo dõi trạng thái xử lý sự cố mình đã gửi. Người đại diện xem thêm được hợp đồng, hóa đơn, các lần thanh toán và số còn nợ của hợp đồng mình đứng tên. Người thuê không xem được dữ liệu của người khác và không sửa được dữ liệu thu tiền.
+
 ## 6. Mục tiêu
 
-1. Giảm ít nhất 50% thời gian tính tiền cho 20 phòng so với làm tay.
+1. Giảm ít nhất 50% thời gian chốt điện nước và tính tiền cho 18 phòng đang thuê so với làm tay.
 2. Hóa đơn tính đúng 100% trên bộ dữ liệu kiểm thử.
 3. Liệt kê đủ các phòng còn nợ và các hợp đồng còn từ 30 ngày trở xuống.
 4. Tập trung dữ liệu vào một nơi, dùng được khi không có mạng.
@@ -135,8 +146,8 @@ Mục tiêu 1 được đo bằng usability test ở Giai đoạn 3, mục tiêu
 
 ## 7. Phạm vi
 
-**Trong phạm vi:** 10 chức năng lõi: đăng nhập; dãy/phòng; người thuê; hợp đồng; bảng giá dịch vụ; chốt điện nước; hóa đơn; thu tiền; báo cáo; sự cố. Ứng dụng Android viết bằng Java, dữ liệu lưu SQLite trên máy, một người dùng.
+**Trong phạm vi:** 10 chức năng lõi: đăng nhập; dãy/phòng; người thuê; hợp đồng; bảng giá dịch vụ; chốt điện nước; hóa đơn; thu tiền; báo cáo; sự cố. Thêm phân quyền, phần Admin (tài khoản, cấu hình chung, sao lưu và khôi phục, nhật ký) và phần Người thuê (xem phòng, hợp đồng, hóa đơn, thanh toán, nợ của mình; báo hỏng). Ứng dụng Android viết bằng Java, dữ liệu lưu SQLite trên máy, ba vai trò dùng chung một máy.
 
-**Ngoài phạm vi:** tài khoản cho người thuê, thanh toán trực tuyến, ký hợp đồng điện tử, tính tiền bồi thường hư hỏng, hoàn trả tiền cọc và phần tiền phòng khách đã trả dư khi trả phòng, khai báo tạm trú, kê khai thuế, quản lý nhiều cơ sở, bản iOS và web.
+**Ngoài phạm vi:** người thuê dùng ứng dụng trên máy riêng, thanh toán trực tuyến, ký hợp đồng điện tử, tính tiền bồi thường hư hỏng, hoàn trả tiền cọc và phần tiền phòng khách đã trả dư khi trả phòng, khai báo tạm trú, kê khai thuế, quản lý nhiều cơ sở, bản iOS và web.
 
-**Mở rộng nếu còn thời gian:** thông báo nhắc lịch, sao lưu/khôi phục, xuất PDF, đồng bộ Firebase.
+**Mở rộng nếu còn thời gian:** thông báo nhắc lịch, xuất PDF. **Hướng phát triển:** đồng bộ Firebase để người thuê dùng máy riêng.
