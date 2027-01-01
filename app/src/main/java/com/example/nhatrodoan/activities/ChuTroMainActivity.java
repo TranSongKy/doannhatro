@@ -19,5 +19,7 @@ public class ChuTroMainActivity extends BaseMainActivity {
         }
         findViewById(R.id.btnDayPhong).setOnClickListener(
                 v -> startActivity(new Intent(this, PhongListActivity.class)));
+        findViewById(R.id.btnNguoiThue).setOnClickListener(
+                v -> startActivity(new Intent(this, NguoiThueListActivity.class)));
     }
 }

@@ -1,5 +1,6 @@
 package com.example.nhatrodoan.utils;
 
+import android.graphics.Rect;
 import android.view.View;
 import android.widget.TextView;
 
@@ -32,12 +33,22 @@ public class FormErrors {
         } else {
             o.setError(thongBao);
             o.requestFocus();
+            scrollTo(o);
         }
     }
 
     public void showMessage(String thongBao) {
         tvLoi.setText(thongBao);
         tvLoi.setVisibility(View.VISIBLE);
+        scrollTo(tvLoi);
+    }
+
+    /**
+     * Cuộn cho thấy trọn câu lỗi. Dùng post để chờ xếp chỗ xong: lúc vừa đặt lỗi, ô chưa cao thêm
+     * nên cuộn ngay thì câu lỗi vẫn khuất.
+     */
+    private static void scrollTo(View v) {
+        v.post(() -> v.requestRectangleOnScreen(new Rect(0, 0, v.getWidth(), v.getHeight())));
     }
 
     public void clear() {

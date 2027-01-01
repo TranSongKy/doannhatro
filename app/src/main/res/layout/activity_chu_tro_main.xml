@@ -38,6 +38,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/cach_thuong"
                     android:text="@string/day_va_phong" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnNguoiThue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cach_vua"
+                    android:text="@string/nguoi_thue" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
