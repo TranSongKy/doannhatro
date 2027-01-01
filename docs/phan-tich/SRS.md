@@ -129,7 +129,7 @@ Tiêu chí chấp nhận:
 
 Tiêu chí chấp nhận:
 - FR11.1 Chỉ xóa được người chưa từng đứng tên hợp đồng, chưa có tài khoản và chưa gửi sự cố. (cũ FR12, Q-10)
-- FR11.2 Chỉ ghi được ngày rời riêng cho người không đứng tên hợp đồng còn hiệu lực. (cũ FR15, Q-08)
+- FR11.2 Chỉ ghi được ngày rời riêng hoặc chuyển sang phòng khác cho người không đứng tên hợp đồng còn hiệu lực. Người đang đứng tên thì phải đổi người đại diện trước (FR21), vì người đại diện phải đang ở phòng của hợp đồng (KT7). (cũ FR15, Q-08)
 - FR13.1 Người chưa có ngày rời nằm ở nhóm "đang ở", người có ngày rời nằm ở nhóm "đã rời". (cũ FR14)
 
 ### CN4. Hợp đồng
@@ -230,6 +230,7 @@ Tiêu chí chấp nhận:
 - FR58.1 Số tiền lớn hơn số còn lại của hóa đơn thì bị từ chối. (cũ FR59, Q-03)
 - FR58.2 Số còn lại = tổng tiền − khoản giảm − các lần thanh toán, thấp nhất là 0đ. (cũ FR60)
 - FR58.3 Còn lại 0đ là "đã thu đủ"; còn lại và đã có thanh toán là "thu một phần"; trường hợp khác là "chưa thu". (cũ FR61)
+- FR58.4 Nhãn của hóa đơn trên màn hình: "Đã thu" khi số còn lại là 0đ; "Quá hạn" khi số còn lại lớn hơn 0đ và ngày hiện tại sau hạn đóng (FR63.1); "Nợ" khi số còn lại lớn hơn 0đ và ngày hiện tại chưa qua hạn đóng. Hóa đơn "thu một phần" (FR58.3) hiện thêm số đã đóng và số còn lại. Nghĩa của "Nợ" và "Quá hạn" chờ Kỳ xem lại.
 - FR63.1 Hạn đóng là ngày 5 của tháng liền sau kỳ với hóa đơn theo kỳ, ngày bắt đầu hợp đồng với hóa đơn nhận phòng, ngày trả phòng với hóa đơn cuối. Nợ tính từ ngày liền sau hạn. (cũ FR62)
 - FR65.1 Chỉ cấn trừ được giữa các hóa đơn của cùng một hợp đồng. (Q-02)
 - FR65.2 Việc sửa chỉ số, xóa thanh toán hoặc xóa hóa đơn mà làm số cần hoàn còn lại nhỏ hơn 0đ thì bị từ chối. (cũ FR97, Q-04)
@@ -240,10 +241,14 @@ Tiêu chí chấp nhận:
 | Mã | Yêu cầu | Ưu tiên | Nguồn | KC | Nhóm |
 |---|---|---|---|---|---|
 | FR67 | Hệ thống phải tính doanh thu tháng bằng tổng các lần thanh toán có ngày trả trong tháng, gồm khoản trừ vào tiền cọc, không gồm tiền cọc nhận khi ký và khoản cấn trừ. | Cao | Case: C-11, KK6 | T: T6, S1, M7, M8 | MD10; cần MD02, MD08 |
-| FR68 | Khi chủ trọ mở trang chính, hệ thống phải hiện số phòng trống và tổng nợ, là tổng số còn lại của mọi hóa đơn đã qua hạn đóng, tại thời điểm xem. | TB | Case: mục 5, KK6, C-10 | T: T6 | MD10; cần MD02, MD08 |
+| FR68 | Khi chủ trọ mở trang chính, hệ thống phải hiện số phòng trống và tổng nợ, là tổng số còn lại của mọi hóa đơn đã qua hạn đóng, tại thời điểm xem. | TB | Case: mục 5, KK6, C-10 | T: T6 | MD10; cần MD02, MD04, MD08 |
 
 Tiêu chí chấp nhận:
 - FR67.1 Chọn một năm thì thấy biểu đồ doanh thu 12 tháng của năm đó. (cũ FR69)
+- FR68.1 Trang chính hiện thêm số phòng đang thuê, số phòng bảo trì, và mỗi phòng một hình cửa theo trạng thái trống, đang thuê hoặc bảo trì (FR09), xếp theo dãy.
+- FR68.2 Cạnh tổng nợ hiện số phòng có hóa đơn đã qua hạn đóng và nút mở danh sách nợ (FR63). Nhãn của tổng này là "Khách nợ quá hạn". Chữ của nhãn chờ Kỳ xem lại.
+- FR68.3 Khi có ít nhất một hợp đồng sắp hết hạn theo FR19, trang chính hiện số hợp đồng đó. Không có thì không hiện.
+- FR68.4 Trang chính hiện biểu đồ cột tiền thu 12 tháng, cùng cách tính với FR67.1.
 
 ### CN10. Sự cố
 
@@ -266,7 +271,7 @@ Tiêu chí chấp nhận:
 | KT1 | Mọi trường ở FR01, FR04, FR05, FR11, FR16, FR35, FR50, FR58, FR70, FR102, FR105, FR112 phải có giá trị, trừ ngày rời và ảnh sự cố |
 | KT2 | Tên dãy, mã phòng, tên đăng nhập không trùng. Tên dãy và mã phòng không phân biệt chữ hoa và chữ thường: "A01" và "a01" là trùng, "Dãy A" và "dãy a" là trùng |
 | KT3 | Mật khẩu của mọi tài khoản có ít nhất 6 ký tự |
-| KT4 | Ngày kết thúc sau ngày bắt đầu; ngày trả phòng không trước ngày bắt đầu; ngày rời không trước ngày vào; ngày trả phòng và ngày trả tiền không sau ngày hiện tại |
+| KT4 | Ngày kết thúc sau ngày bắt đầu; ngày trả phòng không trước ngày bắt đầu; ngày rời không trước ngày vào và không sau ngày hiện tại; ngày trả phòng và ngày trả tiền không sau ngày hiện tại |
 | KT5 | Giá phòng, giá thuê, số tiền thanh toán lớn hơn 0; tiền cọc, đơn giá, số xe, chỉ số từ 0 trở lên |
 | KT6 | Đủ 5 đơn giá dịch vụ trước khi lập hóa đơn theo kỳ hoặc hóa đơn cuối |
 | KT7 | Người đại diện là người đang ở phòng của hợp đồng |
@@ -516,7 +521,7 @@ Mỗi lần trình bày chọn một hoặc vài module, với điều kiện c�
 | MD07 Hóa đơn | FR40, 45, 47, 49, 57, 94 | MD04, MD05, MD06 | Lập hóa đơn, xem trước, chia sẻ |
 | MD08 Thu tiền | FR58, 63, 66 | MD07 | Thu một phần, danh sách nợ |
 | MD09 Trả phòng | FR27, 50, 51, 64, 65 | MD07, MD08 | Hóa đơn cuối, trừ cọc, cấn trừ, kết thúc hợp đồng |
-| MD10 Báo cáo | FR67, 68 | MD02, MD08 | Doanh thu, phòng trống, tổng nợ |
+| MD10 Báo cáo | FR67, 68 | MD02, MD04, MD08 | Doanh thu, phòng trống, tổng nợ |
 | MD11 Sự cố | FR70, 71 | MD02 | Ghi và theo dõi sự cố |
 | MD12 Người thuê sử dụng | FR109, 110, 111, 112 | MD01, MD03, MD04, MD07, MD08, MD11 | Người thuê chỉ thấy dữ liệu của mình |
 | MD13 Admin | FR103, 104, 105, 106, 107, 108 | MD01 | Khóa tài khoản, sao lưu, nhật ký |
@@ -643,3 +648,4 @@ Ghi chú khi trình diễn từng phần:
 | Lần 4, bổ sung ngày lập, 01/01/2027 | Kỳ chọn thêm ngày lập hóa đơn: thêm FR40.8, FR57.2, FR110.2, sửa FR38.3, ca T1, S2 và mục 12. Kỳ chốt giữ quy tắc FR94.3, 13 bảng. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD01, 01/01/2027 | Thêm FR02.6, FR101.2, sửa ca P9. Không thêm FR, màn hình hay bảng |
 | Lần 4, khớp code MD02, 01/01/2027 | KT2 ghi rõ tên dãy và mã phòng không phân biệt chữ hoa và chữ thường. Không thêm FR, màn hình hay bảng |
+| Lần 4, khớp code MD03 và thiết kế hướng C, 01/01/2027 | Thêm FR58.4, FR68.1 đến FR68.4. FR11.2 thêm luật chuyển phòng của người đứng tên hợp đồng. KT4 chặn ngày rời sau ngày hiện tại. MD10 cần thêm MD04. Chờ Kỳ xem lại: nghĩa nhãn "Nợ", "Quá hạn", chữ "Khách nợ quá hạn", luật mới ở KT4. Không thêm FR, màn hình hay bảng |

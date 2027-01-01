@@ -599,7 +599,7 @@ sequenceDiagram
 
 Tên lớp, tên thuộc tính trùng tên bảng, tên cột ở mục 4. Kiểu viết hoa (`Long`, `Integer`) là thuộc tính được để trống. Getter và setter không ghi.
 
-Dấu `/` đứng trước tên là thuộc tính tính ra lúc đọc, không phải cột nên không có trong ERD và từ điển dữ liệu: `Phong.tenDay` lấy từ dãy của phòng, `Phong.trangThai` tính từ hợp đồng còn hiệu lực và cờ bảo trì (FR09), `DayTro.dsPhong` là các phòng của dãy để hiện ở MH03.
+Dấu `/` đứng trước tên là thuộc tính tính ra lúc đọc, không phải cột nên không có trong ERD và từ điển dữ liệu: `Phong.tenDay` lấy từ dãy của phòng, `Phong.trangThai` tính từ hợp đồng còn hiệu lực và cờ bảo trì (FR09), `DayTro.dsPhong` là các phòng của dãy để hiện ở MH03, `NguoiThue.maPhong` lấy từ phòng đang ở để hiện và tìm ở MH05. `NguoiThue.isDaRoi()` trả về true khi đã có ngày rời (FR13.1).
 
 **Ảnh:** `uml/CD1.png`. DichVu, NhatKyHoatDong và CauHinh đứng riêng, lý do ở mục 4.2.
 
@@ -639,6 +639,8 @@ classDiagram
     -String soGiayTo
     -String ngayVao
     -String ngayRoi
+    -String /maPhong
+    +isDaRoi() boolean
   }
   class HopDong {
     -long id
@@ -811,6 +813,7 @@ classDiagram
   PhongListActivity ..> DayTroDialog
   PhongListActivity ..> ConfirmDeleteDialog
   PhongDetailActivity ..> ConfirmDeleteDialog
+  NguoiThueDetailActivity ..> ConfirmDeleteDialog
   DayTroDialog ..> NhaTroManager
   ChuTroMainActivity ..> DichVuDialog
   DichVuDialog ..> HoaDonManager
@@ -956,6 +959,7 @@ classDiagram
     +deletePhong(long id) void
     +updateBaoTri(long idPhong, boolean baoTri) void
     +searchNguoiThue(String tuKhoa) List~NguoiThue~
+    +getNguoiThue(long id) NguoiThue
     +saveNguoiThue(NguoiThue n) void
     +deleteNguoiThue(long id) void
     +searchSuCo(Long idPhong, String trangThai) List~SuCo~
@@ -1058,14 +1062,15 @@ classDiagram
 |---|---|---|
 | InputValidator | `requireText()`, `requirePassword()`, `requirePositive()`, `requireDateOrder()` | Kiểm nhập liệu KT1 đến KT5 (FR73). KT6 kiểm trong HoaDonManager, KT7 trong HopDongManager vì phải đọc CSDL |
 | DateUtils | `today()`, `countDays()`, `getNextMonth()` | Tính số ngày ở, tháng kế tiếp. Không dùng class Android |
-| FormatUtils | `formatMoney()`, `parseMoney()`, `formatDate()` | Hiện 2.692.372đ và 31/12/2026 (NFR08), đổi chữ đã gõ thành số tiền |
+| FormatUtils | `formatMoney()`, `parseMoney()`, `formatDate()`, `toNgay()` | Hiện 2.692.372đ và 31/12/2026 (NFR08), đổi chữ đã gõ thành số tiền, ghép năm, tháng, ngày chọn trong lịch thành 2026-12-31 để lưu |
+| DateField | `getNgay()`, `setNgay()`, `reopenCalendar()`, `closeCalendar()` | Ô ngày trên form: chạm vào thì mở lịch, không gõ tay. Dùng ở MH06, MD04 dùng lại |
 | BackgroundTask | `load()`, `run()` | Chạy việc đọc, ghi CSDL ở luồng nền rồi trả kết quả về luồng giao diện, để màn hình không đơ |
 | InputException, StateException | `getIdThongBao()`, `getTruong()` (chỉ InputException) | Kế thừa IllegalArgumentException và IllegalStateException, mang theo câu thông báo. InputException còn cho biết ô nào sai |
 | FormErrors | `addField()`, `show()`, `clear()` | Đặt câu lỗi ngay dưới ô bị sai |
 | UiText | `getVaiTro()`, `getTrangThai()`, `getLoi()` | Đổi mã trong CSDL và ngoại lệ thành câu tiếng Việt trong `strings.xml` |
 | TextChangeWatcher | `afterTextChanged()` | Chạy một việc mỗi khi chữ trong ô đổi: tìm khi đang gõ, hiện lại số tiền dưới ô giá |
 
-Các lớp trong bảng này không vẽ trên CD2c vì nhỏ và dùng ở nhiều nơi. `getNguoiThueChuaCoTaiKhoan()` của TaiKhoanManager viết ở MD03. `updateTrangThai()`, `resetPassword()` và `TaiKhoanActivity.onToggleClick()` viết ở MD13. Các hàm người thuê và sự cố của NhaTroManager viết ở MD03 và MD11, `formatDate()` viết ở module đầu tiên cần hiện ngày.
+Các lớp trong bảng này không vẽ trên CD2c vì nhỏ và dùng ở nhiều nơi. `updateTrangThai()`, `resetPassword()` và `TaiKhoanActivity.onToggleClick()` viết ở MD13. Các hàm sự cố của NhaTroManager viết ở MD11.
 
 - **HoaDonCalculator** chứa toàn bộ QT3 đến QT8, số còn lại, trạng thái thu và hạn đóng. Lớp này chỉ nhận đối tượng và trả số, không dùng class Android và không đọc CSDL, nên chạy được bằng JUnit trên máy tính.
 - **Lập hóa đơn cuối** gồm hai bước. `previewCuoi()` và `calcTienPhongNgayConLai()` cho chủ trọ xem và sửa số. `insertCuoi()` nhận bản đã sửa, ngày trả phòng và tiền phòng những ngày còn lại (NULL với hợp đồng trả sau hoặc khi trả phòng đúng ngày cuối tháng), rồi ghi tất cả trong một transaction: hóa đơn cuối và các dòng, chỉ số cuối, ngày trả phòng trên HopDong, tienPhongNgayConLai và khoanGiam trên hóa đơn chứa tiền phòng tháng đó.
@@ -1077,6 +1082,8 @@ Các lớp trong bảng này không vẽ trên CD2c vì nhỏ và dùng ở nhi�
 Mỗi bảng một DAO. Hình ghi các hàm chính.
 
 `PhongDao` không có hàm tìm theo chữ: `getAll()` đọc hết phòng rồi NhaTroManager lọc, vì `LIKE` của SQLite không đổi được chữ hoa có dấu. Bốn hàm `has...()` để kiểm điều kiện trước khi xóa dãy, xóa phòng (FR04.1, FR05.1).
+
+`NguoiThueDao` cũng vậy: `getAll()` rồi lọc trong NhaTroManager. Các hàm `has...()` kiểm điều kiện xóa, ghi ngày rời và chuyển phòng (FR11.1, FR11.2), nên NhaTroManager không cần TaiKhoanDao. `getDangOChuaCoTaiKhoan()` chỉ đọc mã, họ tên và phòng, vì Admin không được xem số điện thoại và số giấy tờ. `getDangOByPhong()` viết ở MD04.
 
 **Ảnh:** `uml/CD2d.png`. DatabaseHelper kế thừa SQLiteOpenHelper có sẵn của Android.
 
@@ -1153,12 +1160,17 @@ classDiagram
     +hasSuCo(long idPhong) boolean
   }
   class NguoiThueDao {
+    +getAll() List~NguoiThue~
     +getById(long id) NguoiThue
     +getDangOByPhong(long idPhong) List~NguoiThue~
-    +search(String tuKhoa) List~NguoiThue~
+    +getDangOChuaCoTaiKhoan() List~NguoiThue~
     +insert(NguoiThue n) long
     +update(NguoiThue n) void
     +delete(long id) void
+    +hasHopDong(long idNguoiThue) boolean
+    +hasHopDongConHieuLuc(long idNguoiThue) boolean
+    +hasTaiKhoan(long idNguoiThue) boolean
+    +hasSuCo(long idNguoiThue) boolean
   }
   class SuCoDao {
     +getByTaiKhoan(long idTaiKhoan) List~SuCo~
@@ -1202,7 +1214,7 @@ classDiagram
 |---|---|
 | TaiKhoanManager | TaiKhoanDao, NguoiThueDao |
 | HeThongManager | CauHinhDao, NhatKyHoatDongDao |
-| NhaTroManager | DayTroDao, PhongDao, NguoiThueDao, HopDongDao, SuCoDao, TaiKhoanDao |
+| NhaTroManager | DayTroDao, PhongDao, NguoiThueDao, HopDongDao, SuCoDao |
 | HopDongManager | HopDongDao, HoaDonDao, ChiTietHoaDonDao, NguoiThueDao, PhongDao |
 | HoaDonManager | HoaDonDao, ChiTietHoaDonDao, ChiSoDienNuocDao, DichVuDao, HopDongDao, CauHinhDao |
 | ThuTienManager | ThanhToanDao, HoaDonDao, HopDongDao, PhongDao |
@@ -1234,7 +1246,7 @@ classDiagram
 | MH15 Tài khoản | TaiKhoanActivity | TaiKhoanAdapter | TaiKhoanManager |
 | MH16 Cấu hình và sao lưu | CauHinhActivity | Không | HeThongManager |
 
-Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14), `TaiKhoanDialog` (tạo tài khoản, sửa vai trò, MH15), `DayTroDialog` (thêm, sửa dãy, MH03), `ConfirmDeleteDialog` (hỏi lại trước khi xóa, MH03, MH04) và `DichVuDialog` (bảng giá, MH02). Các hộp thoại nhỏ khác như ghi thanh toán, nhập ngày trả phòng dựng ngay trong Activity.
+Hộp thoại không tính là màn hình: `ChangePasswordDialog` (đổi mật khẩu, dùng ở MH01, MH02, MH13, MH14), `TaiKhoanDialog` (tạo tài khoản, sửa vai trò, MH15), `DayTroDialog` (thêm, sửa dãy, MH03), `ConfirmDeleteDialog` (hỏi lại trước khi xóa, MH03, MH04, MH06) và `DichVuDialog` (bảng giá, MH02). Các hộp thoại nhỏ khác như ghi thanh toán, nhập ngày trả phòng dựng ngay trong Activity.
 
 Mỗi màn hình là một `Activity`, không dùng `Fragment`, để luồng chuyển trang dễ giải thích. Khi chia sẻ hóa đơn dạng ảnh, `HoaDonDetailActivity` chụp phần nội dung hóa đơn đang hiện; dạng chữ lấy từ `buildShareText()`.
 
@@ -1551,7 +1563,7 @@ Thứ tự code: phân quyền, các module chủ trọ, người thuê, rồi A
 | 7. MD07 Hóa đơn | UC23, UC24, UC25 | HoaDonListActivity, HoaDonDetailActivity, HoaDonManager, HoaDonCalculator | HoaDon, ChiTietHoaDon | MD04, MD05, MD06 |
 | 8. MD08 Thu tiền | UC26, UC29, UC30 | HoaDonDetailActivity, ThuTienManager | ThanhToan | MD07 |
 | 9. MD09 Trả phòng | UC18, UC19, UC27, UC28 | HopDongDetailActivity, HoaDonManager, HopDongManager, ThuTienManager | HopDong, HoaDon, ThanhToan, NguoiThue | MD07, MD08 |
-| 10. MD10 Báo cáo | UC31 | ChuTroMainActivity, ThuTienManager | ThanhToan, HoaDon, Phong | MD02, MD08 |
+| 10. MD10 Báo cáo | UC31 | ChuTroMainActivity, ThuTienManager | ThanhToan, HoaDon, Phong | MD02, MD04, MD08 |
 | 11. MD11 Sự cố | UC13 | SuCoActivity, NhaTroManager | SuCo | MD02 |
 | 12. MD12 Người thuê sử dụng | UC32, UC33, UC34, UC35 | NguoiThueMainActivity, CongNguoiThueManager | NguoiThue, HopDong, HoaDon, ThanhToan, SuCo | MD01, MD03, MD04, MD07, MD08, MD11 |
 | 13. MD13 Admin | UC05, UC06, UC07, UC08, UC09, UC10 | AdminMainActivity, TaiKhoanActivity, CauHinhActivity, TaiKhoanManager, HeThongManager | TaiKhoan, CauHinh, NhatKyHoatDong | MD01 |
@@ -1605,7 +1617,7 @@ Kết quả script đối chiếu với SRS lần 4:
 | Mỗi sơ đồ use case tối đa 12 use case | Đạt | nhiều nhất 12 |
 | ERD đúng 13 bảng | Đạt | 13 |
 | Cột ERD trùng thuộc tính CD1 | Đạt | 84 cột |
-| Thuộc tính tính ra chỉ có ở CD1, không có trong ERD | Đạt | 3 thuộc tính |
+| Thuộc tính tính ra chỉ có ở CD1, không có trong ERD | Đạt | 4 thuộc tính |
 | Từ điển dữ liệu trùng ERD | Đạt | 13 bảng |
 | Mỗi khóa ngoại có một quan hệ trên ERD và CD1 | Đạt | 11 khóa ngoại, 11 và 11 quan hệ |
 | Lớp và hàm trong SQ1 đến SQ3 có trong class diagram | Đạt | 44 lời gọi |
@@ -1620,7 +1632,7 @@ Kết quả script đối chiếu với SRS lần 4:
 
 **SRS chưa nói, đã vẽ theo cách ghi dưới đây, không tự thêm bảng hay chức năng:**
 
-1. **Người thuê quay lại hoặc chuyển phòng.** NguoiThue chỉ giữ một phòng, một ngày vào, một ngày rời. Đang vẽ theo cách: người đã rời quay lại thì thêm hồ sơ mới, nên số giấy tờ không đặt ràng buộc không trùng. Người chuyển phòng thì sửa idPhong, không còn dấu vết phòng cũ.
+1. **Người thuê quay lại hoặc chuyển phòng.** NguoiThue chỉ giữ một phòng, một ngày vào, một ngày rời. Đang vẽ theo cách: người đã rời quay lại thì thêm hồ sơ mới, nên số giấy tờ không đặt ràng buộc không trùng. Người chuyển phòng thì sửa idPhong, không còn dấu vết phòng cũ. Người đang đứng tên hợp đồng không chuyển được (FR11.2).
 2. **Hình thức trả thường.** FR58 không liệt kê. Đang dùng tiền mặt và chuyển khoản theo hồ sơ case mục 3.
 3. **Chỉ số điện nước là số nguyên.** SRS không nói có số lẻ hay không, mọi ca kiểm tra đều dùng số nguyên.
 4. **Ngày chốt khi Admin chưa lưu cấu hình.** SRS không nói. Đang hiểu là trang chính chủ trọ không hiện lời nhắc.
@@ -1634,6 +1646,6 @@ Kết quả script đối chiếu với SRS lần 4:
 **Phỏng đoán:**
 
 8. Ký hiệu UML theo chuẩn chung (P8), thư viện và SQLiteOpenHelper (P5), quy tắc tiền (P7), công tơ không bị thay (P13).
-9. Phần MD01 và MD02 đã sửa theo code. Tên hàm của các module còn lại là thiết kế trước khi viết code, code đổi tên hàm nào thì sửa lại sơ đồ đó.
+9. Phần MD01, MD02 và MD03 đã sửa theo code. Tên hàm của các module còn lại là thiết kế trước khi viết code, code đổi tên hàm nào thì sửa lại sơ đồ đó.
 
 Chưa làm trong lần này: đặc tả use case, activity diagram, sequence cho các chức năng của chủ trọ như lập hóa đơn và trả phòng.
