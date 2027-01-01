@@ -20,10 +20,13 @@ import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibilit
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static com.example.nhatrodoan.activities.ManHinhHelper.checkDisabled;
+import static com.example.nhatrodoan.activities.ManHinhHelper.closeAllScreens;
 import static com.example.nhatrodoan.activities.ManHinhHelper.getResumed;
 import static com.example.nhatrodoan.activities.ManHinhHelper.holdBackground;
 import static com.example.nhatrodoan.activities.ManHinhHelper.inDialog;
 import static com.example.nhatrodoan.activities.ManHinhHelper.recreateScreen;
+import static com.example.nhatrodoan.activities.ManHinhHelper.rotateToLandscape;
+import static com.example.nhatrodoan.activities.ManHinhHelper.rotateToPortrait;
 import static com.example.nhatrodoan.activities.ManHinhHelper.scrollClick;
 import static com.example.nhatrodoan.activities.ManHinhHelper.scrollInList;
 import static com.example.nhatrodoan.activities.ManHinhHelper.type;
@@ -35,6 +38,8 @@ import static com.example.nhatrodoan.activities.ManHinhHelper.waitVisible;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.hasToString;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertSame;
 
 import android.app.Activity;
 import android.content.Context;
@@ -78,9 +83,11 @@ public class DayPhongTest {
 
     @After
     public void tearDown() {
+        closeAllScreens();
         if (scenario != null) {
             scenario.close();
         }
+        rotateToPortrait();
         mau.clearAll();
         SessionManager.getInstance().clear();
     }
@@ -317,6 +324,68 @@ public class DayPhongTest {
         waitUntil(() -> assertEquals(0, mau.count("Phong", null)));
     }
 
+    // ----- Xoay máy đúng lúc đang ghi (M2-01) -----
+
+    @Test
+    public void xoayKhiDangThemPhong_luuXongVanDongForm() {
+        mau.insertDay("Dãy A");
+        openFormThemPhong("A01");
+        CountDownLatch khoa = holdBackground();
+        scrollClick(R.id.btnLuu);
+        rotateToLandscape();
+        khoa.countDown();
+        waitActivity(PhongListActivity.class);
+        assertEquals(1, mau.count("Phong", "maPhong = 'A01'"));
+    }
+
+    @Test
+    public void xoayKhiDangThemPhong_loiThiGiuChuVaLoi_roiXoayDuoc() {
+        mau.insertPhong(mau.insertDay("Dãy A"), "A01", 1_800_000);
+        openFormThemPhong("a01");
+        Activity truoc = getResumed();
+        CountDownLatch khoa = holdBackground();
+        scrollClick(R.id.btnLuu);
+        rotateToLandscape();
+        assertSame("Đang ghi thì chưa được xoay", truoc, getResumed());
+        khoa.countDown();
+        waitUntil(() -> assertNotSame("Ghi xong thì phải xoay được", truoc, getResumed()));
+        waitVisible(R.string.loi_trung_ma_phong);
+        onView(withId(R.id.edtMaPhong)).check(matches(withText("a01")));
+        onView(withId(R.id.edtGia)).check(matches(withText("1800000")));
+    }
+
+    @Test
+    public void xoayKhiDangThemDay_luuXongVanDongHop() {
+        openList();
+        waitVisible(R.string.chua_co_day);
+        onView(withId(R.id.btnThemDay)).perform(click());
+        inDialog(R.id.edtTenDay).perform(replaceText("Dãy A"), closeSoftKeyboard());
+        CountDownLatch khoa = holdBackground();
+        inDialog(android.R.id.button1).perform(click());
+        rotateToLandscape();
+        khoa.countDown();
+        waitUntil(() -> assertEquals(1, mau.count("DayTro", null)));
+        waitUntil(() -> onView(withId(R.id.edtTenDay)).check(doesNotExist()));
+        waitUntil(() -> onView(allOf(withId(R.id.tvTenDay), withText("Dãy A")))
+                .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+    }
+
+    @Test
+    public void xoayKhiDangXoaPhong_khongDungLaiManHinh() {
+        mau.insertPhong(mau.insertDay("Dãy A"), "A01", 1_800_000);
+        openList();
+        openPhong("A01");
+        scrollClick(R.id.btnXoa);
+        Activity truoc = getResumed();
+        CountDownLatch khoa = holdBackground();
+        inDialog(android.R.id.button1).perform(click());
+        rotateToLandscape();
+        assertSame("Đang xóa thì chưa được xoay", truoc, getResumed());
+        khoa.countDown();
+        waitActivity(PhongListActivity.class);
+        assertEquals(0, mau.count("Phong", null));
+    }
+
     @Test
     public void khongPhaiChuTro_khongMoDuocManHinh() {
         mau.loginAs(TaiKhoan.VAI_TRO_ADMIN);
@@ -328,6 +397,15 @@ public class DayPhongTest {
 
     private void openList() {
         scenario = ActivityScenario.launch(new Intent(context, PhongListActivity.class));
+    }
+
+    /** Mở form thêm phòng ở dãy đầu tiên, điền sẵn mã và giá đúng. */
+    private void openFormThemPhong(String ma) {
+        openList();
+        clickDescription(R.string.them_phong_vao, "Dãy A");
+        waitActivity(PhongDetailActivity.class);
+        type(R.id.edtMaPhong, ma);
+        type(R.id.edtGia, "1800000");
     }
 
     private void openPhong(String ma) {

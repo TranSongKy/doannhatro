@@ -16,8 +16,12 @@ import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
 
 import android.app.Activity;
+import android.app.UiAutomation;
 import android.graphics.Rect;
+import android.hardware.display.DisplayManager;
 import android.os.SystemClock;
+import android.view.Display;
+import android.view.Surface;
 import android.view.View;
 
 import androidx.test.espresso.UiController;
@@ -33,6 +37,7 @@ import com.example.nhatrodoan.utils.BackgroundTask;
 
 import org.hamcrest.Matcher;
 
+import java.util.EnumSet;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
@@ -131,6 +136,52 @@ final class ManHinhHelper {
             if (getResumed() == dangMo) {
                 throw new AssertionError("Màn hình chưa dựng lại xong");
             }
+        });
+    }
+
+    /**
+     * Xoay máy thật (màn hình ngang), khác recreateScreen() ở chỗ Activity có quyền khóa không cho xoay.
+     * Chờ tối đa 5 giây cho màn hình dựng lại, khóa xoay đúng thì hết giờ mà vẫn là màn hình cũ.
+     */
+    static void rotateToLandscape() {
+        Activity truoc = getResumed();
+        setRotation(UiAutomation.ROTATION_FREEZE_90);
+        long hetGio = SystemClock.uptimeMillis() + 5_000;
+        while (SystemClock.uptimeMillis() < hetGio && !truoc.isDestroyed()) {
+            SystemClock.sleep(100);
+        }
+    }
+
+    /** Chờ máy về màn hình dọc hẳn, không thì test sau bấm trúng lúc màn hình đang xoay. */
+    static void rotateToPortrait() {
+        setRotation(UiAutomation.ROTATION_FREEZE_0);
+        DisplayManager manHinh = InstrumentationRegistry.getInstrumentation().getTargetContext()
+                .getSystemService(DisplayManager.class);
+        waitUntil(() -> assertEquals(Surface.ROTATION_0,
+                manHinh.getDisplay(Display.DEFAULT_DISPLAY).getRotation()));
+    }
+
+    private static void setRotation(int huong) {
+        InstrumentationRegistry.getInstrumentation().getUiAutomation().setRotation(huong);
+    }
+
+    /**
+     * Đóng mọi màn hình còn mở, gọi trước khi xóa phiên. Còn sót màn hình nào thì nó thấy mất phiên,
+     * tự mở LoginActivity, và LoginActivity lại đăng xuất luôn phiên của test kế tiếp.
+     */
+    static void closeAllScreens() {
+        waitUntil(() -> {
+            int[] conMo = new int[1];
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                for (Stage giaiDoan : EnumSet.complementOf(EnumSet.of(Stage.DESTROYED))) {
+                    for (Activity a : ActivityLifecycleMonitorRegistry.getInstance()
+                            .getActivitiesInStage(giaiDoan)) {
+                        a.finish();
+                        conMo[0]++;
+                    }
+                }
+            });
+            assertEquals("Còn màn hình chưa đóng", 0, conMo[0]);
         });
     }
 
